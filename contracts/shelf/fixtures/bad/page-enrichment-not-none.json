@@ -1,0 +1,25 @@
+{
+  "id": "01JZ0000000000000000000007",
+  "kind": "page",
+  "state": "kept",
+  "title": "Builder report: sample feature",
+  "body": "## Done\n\n- Built the sample part.\n- Tests: 12 passing.",
+  "ticket": "APP-289",
+  "images": [
+    "https://example.com/shot-390.png"
+  ],
+  "savers": [
+    {
+      "by": "workers",
+      "at": "2030-01-05T09:00:00Z",
+      "for": []
+    }
+  ],
+  "visibility": "private",
+  "enrichment": {
+    "state": "pending"
+  },
+  "tags": [],
+  "createdAt": "2030-01-05T09:00:00Z",
+  "updatedAt": "2030-01-05T09:00:00Z"
+}

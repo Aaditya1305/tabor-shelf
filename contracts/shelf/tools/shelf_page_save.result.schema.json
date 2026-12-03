@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_page_save.result.schema.json",
+  "title": "ShelfPageSaveResult",
+  "description": "The new page's id and its link, for the message to carry.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "url"],
+  "properties": {
+    "id": { "$ref": "../common.schema.json#/$defs/ulid" },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "maxLength": 2048,
+      "description": "The page's link: <the shelf's public address>/p/<id>. It opens on his signed-in shelf page."
+    },
+    "ticket": { "$ref": "../common.schema.json#/$defs/ticketKey" }
+  }
+}

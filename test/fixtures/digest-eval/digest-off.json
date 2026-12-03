@@ -1,0 +1,16 @@
+{
+  "hook": "Something else entirely",
+  "beats": [
+    { "start": 0.4, "end": 7, "text": "Start" },
+    { "start": 7, "end": 14, "text": "Middle" },
+    { "start": 21.5, "end": 30, "text": "End" }
+  ],
+  "onScreenText": [
+    { "time": 3, "text": "HELLO" },
+    { "time": 45, "text": "after the end" },
+    { "time": -1, "text": "before the start" },
+    { "time": null, "text": "no time" },
+    { "time": 5, "text": "  " }
+  ],
+  "transcript": "Blue boats, blue boats! The kettle's lid"
+}

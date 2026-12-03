@@ -1,0 +1,16 @@
+{
+  "hook": "A kettle that keeps time",
+  "beats": [
+    { "start": 0, "end": 4.2, "text": "Opening on the kettle" },
+    { "start": 4.5, "end": 10, "text": "Paper boats" },
+    { "start": 10.8, "end": 18.5, "text": "The pond at noon" },
+    { "start": 18.4, "end": 25, "text": "Close-up" },
+    { "start": 25, "end": 30, "text": "Wave goodbye" }
+  ],
+  "onScreenText": [
+    { "time": 1.5, "text": "NOON" },
+    { "time": 12, "text": "boat no. 7" },
+    { "time": 29.9, "text": "the end" }
+  ],
+  "transcript": "the blue kettle sings at noon seven paper boats cross the pond"
+}

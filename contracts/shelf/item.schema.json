@@ -1,0 +1,512 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/item.schema.json",
+  "title": "ShelfItem",
+  "description": "One thing on the shelf: a link, a bare idea, or a page (an agent's written report). Who saved it, for whom, its tags, state, review and visibility are written by people and agents (savers, tags, text, notes). What the tool inferred lives apart: title, description, classifiers and enrichment are written by the enrichment worker, and a link's title, description and classifiers.why come from or describe other people's content.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "state",
+    "savers",
+    "visibility",
+    "enrichment",
+    "tags",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/ulid"
+    },
+    "kind": {
+      "$ref": "common.schema.json#/$defs/kind"
+    },
+    "state": {
+      "$ref": "common.schema.json#/$defs/itemState"
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "url": {
+      "$ref": "common.schema.json#/$defs/url",
+      "description": "Links only: the canonical URL (spec part 6), kept for display. The identity is urlKey."
+    },
+    "urlKey": {
+      "description": "Links only: the SHA-256, lowercase hex, of the link's identity key (spec part 6): the platform's post id for a post on X, Threads, Instagram, TikTok or YouTube (x:status:<id>, threads:post:<code>, instagram:media:<code>, tiktok:post:<id>, youtube:video:<id>), else the normalized URL. The idempotency key: one item per urlKey.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "title": {
+      "description": "Written by the tool. For a link, the page or post title as fetched (third-party words); for an idea, a short title the tool made from its text. For a page, the title its saver gave it (1 to 200 characters on one line).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "text": {
+      "description": "Ideas only: the idea in the saver's own words. Written by a person or agent.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "body": {
+      "description": "Pages only: the report in Markdown, written by the agent that saved it. Shown as text rendered through an allow-list (headings, lists, tables, code, http(s) links, the page's own images), never as raw HTML.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000
+    },
+    "ticket": {
+      "$ref": "common.schema.json#/$defs/ticketKey",
+      "description": "Pages only: the ticket the report belongs to (APP-289)."
+    },
+    "images": {
+      "description": "Pages only: up to 3 https image URLs the body may show. An image in the body whose URL is not listed here is not shown.",
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "minLength": 9,
+        "maxLength": 2048,
+        "pattern": "^https://[^\\s;,'\"]+$"
+      }
+    },
+    "savers": {
+      "description": "Written by people and agents: one entry per saver, first saver first. The same saver twice is a no-op, so a handle appears once.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/saver"
+      }
+    },
+    "visibility": {
+      "$ref": "common.schema.json#/$defs/visibility"
+    },
+    "enrichment": {
+      "$ref": "#/$defs/enrichment"
+    },
+    "description": {
+      "description": "Written by the tool: its one paragraph on what the thing is. Generated from third-party content for a link.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "classifiers": {
+      "$ref": "#/$defs/classifiers"
+    },
+    "tags": {
+      "description": "Written by people and agents: who the item is tagged to. Each tag also sends that handle a mention (spec part 5).",
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/tag"
+      }
+    },
+    "boards": {
+      "description": "The current boards the item is filed in (spec part 10), each {id, name}; only boards the reading key may see. Absent when it is in none. Filed by the janitor agent or on the owner's approval of a board set, never by the tool that describes items.",
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/boardRef"
+      }
+    },
+    "createdAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "digest": {
+      "$ref": "digest.schema.json"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "file.schema.json"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "link"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "url",
+          "urlKey"
+        ],
+        "properties": {
+          "text": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "idea"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "url": false,
+          "urlKey": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "page"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "title",
+          "body"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+          },
+          "enrichment": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "none"
+              }
+            }
+          },
+          "url": false,
+          "urlKey": false,
+          "text": false,
+          "description": false,
+          "classifiers": false,
+          "boards": false
+        }
+      },
+      "else": {
+        "properties": {
+          "body": false,
+          "ticket": false,
+          "images": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "enrichment": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "done"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "enrichment"
+        ]
+      },
+      "then": {
+        "required": [
+          "classifiers"
+        ],
+        "if": {
+          "properties": {
+            "enrichment": {
+              "properties": {
+                "model": {
+                  "const": "metadata"
+                }
+              },
+              "required": [
+                "model"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "description"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "suggested"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "review": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "tossed"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "review"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "saver": {
+      "title": "Saver",
+      "description": "One save of the item, written by the person or agent who saved it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "at",
+        "for"
+      ],
+      "properties": {
+        "by": {
+          "$ref": "common.schema.json#/$defs/handle"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        },
+        "for": {
+          "$ref": "common.schema.json#/$defs/handles",
+          "description": "Who the saver meant it for (may be empty). Each handle gets a mention."
+        },
+        "via": {
+          "$ref": "common.schema.json#/$defs/handle",
+          "description": "Set when another agent recorded this save on the saver's behalf (an import with a shelf:import:<source> key): that agent's handle. Absent when the saver saved it itself."
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,31}$",
+          "description": "Where the save came from, as a short slug (x-bookmarks, ig-saved). Absent on a plain save."
+        }
+      }
+    },
+    "tag": {
+      "title": "Tag",
+      "description": "A tag of the item to a handle, written by the person or agent who tagged it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "handle",
+        "by",
+        "at"
+      ],
+      "properties": {
+        "handle": {
+          "$ref": "common.schema.json#/$defs/handle"
+        },
+        "by": {
+          "$ref": "common.schema.json#/$defs/handle"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/note"
+        }
+      }
+    },
+    "enrichment": {
+      "title": "Enrichment",
+      "description": "Written by the tool: where the fetch, describe and embed steps stand. A save starts pending. A page is never enriched: its state is none.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "pending",
+            "done",
+            "failed",
+            "none"
+          ]
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp",
+          "description": "When it last finished or failed."
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "The describe model, or metadata when descriptions were disabled."
+        },
+        "error": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$",
+          "description": "A failure's reason code (fetch-timeout, describe-invalid-json). Never a stack or payload."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "failed"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "error",
+              "at"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "done"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "at"
+            ],
+            "properties": {
+              "error": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "pending"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "error": false
+            }
+          }
+        }
+      ]
+    },
+    "classifiers": {
+      "title": "Classifiers",
+      "description": "Written by the tool: what it inferred about the item. Saver, audience and tags are not here; they live on the item.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "topics",
+        "source",
+        "why"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "common.schema.json#/$defs/type"
+        },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/topic"
+          }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "The platform or host (x.com, youtube.com, example.com)."
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "One line on why it was likely saved, inferred by the tool from the notes and content."
+        }
+      }
+    },
+    "review": {
+      "title": "Review",
+      "description": "Written when the owner keeps or tosses the item in review (shelf_review). Absent on an item still suggested, and on an owner's own save, which is kept from the start.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "by",
+        "at"
+      ],
+      "properties": {
+        "by": {
+          "$ref": "common.schema.json#/$defs/handle"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      }
+    }
+  }
+}

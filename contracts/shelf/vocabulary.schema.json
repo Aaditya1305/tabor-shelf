@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/vocabulary.schema.json",
+  "title": "ShelfVocabulary",
+  "description": "The shared vocabulary: every item type and topic slug, each with its one-line meaning. vocabulary.json is the one copy; its slugs must match common.schema.json's type and topic enums exactly (the contract tests check both ways).",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["types", "topics"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "VocabularyType",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "meaning"],
+        "properties": {
+          "slug": { "$ref": "common.schema.json#/$defs/type" },
+          "meaning": { "$ref": "#/$defs/meaning" }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "VocabularyTopic",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "meaning"],
+        "properties": {
+          "slug": { "$ref": "common.schema.json#/$defs/topic" },
+          "meaning": { "$ref": "#/$defs/meaning" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "meaning": { "type": "string", "minLength": 3, "maxLength": 200, "description": "One line on what the slug covers." }
+  }
+}

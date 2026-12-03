@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save to Tabor: options</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { max-width: 520px; margin: 24px auto; padding: 0 16px; }
+    .row { display: flex; gap: 8px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Save to Tabor</h1>
+    <form id="form" autocomplete="off">
+      <label for="base">Shelf address</label>
+      <input id="base" type="url" placeholder="http://localhost:8787" required>
+      <div class="hint">Include the shelf's path if it has one, e.g. https://host/shelf. Plain http only for this machine or a Tailscale address; anything else needs https. The extension asks for access to this one address and no other site.</div>
+
+      <label for="key">Key</label>
+      <input id="key" type="password" spellcheck="false">
+      <div class="hint" id="key-hint">Paste your shelf key. It stays in this browser and only goes to the address above.</div>
+
+      <label for="handles">"For" handles</label>
+      <textarea id="handles" rows="3" spellcheck="false"></textarea>
+      <div class="hint">Shown as chips in the popup. Commas or spaces between them.</div>
+
+      <div class="row">
+        <button class="primary" type="submit">Save settings</button>
+        <button type="button" id="test">Test connection</button>
+      </div>
+    </form>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <p class="hint">Shortcut: Alt+Shift+S saves the page you're on. Change it at chrome://extensions/shortcuts.</p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

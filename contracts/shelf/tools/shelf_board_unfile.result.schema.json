@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_board_unfile.result.schema.json",
+  "title": "ShelfBoardUnfileResult",
+  "description": "Which items moved and which were skipped and why. Ids and codes only, so there is no thirdParty block.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["board", "changed", "skipped"],
+  "properties": {
+    "board": { "$ref": "../common.schema.json#/$defs/boardRef" },
+    "changed": { "type": "array", "maxItems": 100, "items": { "$ref": "../common.schema.json#/$defs/ulid" } },
+    "skipped": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "title": "ShelfBoardUnfileSkipped",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "reason"],
+        "properties": {
+          "id": { "$ref": "../common.schema.json#/$defs/ulid" },
+          "reason": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$", "description": "not-found (no item this key can see), already-filed or not-filed." }
+        }
+      }
+    }
+  }
+}

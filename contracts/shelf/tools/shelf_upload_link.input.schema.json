@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_upload_link.input.schema.json",
+  "title": "ShelfUploadLinkInput",
+  "description": "Get a one-use 15-minute raw upload link for a local video or image.",
+  "x-scope": "shelf:write",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common.schema.json#/$defs/ulid"
+    }
+  },
+  "x-schemaVersion": 1
+}

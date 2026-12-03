@@ -1,0 +1,334 @@
+{
+  "$comment": "Each bad fixture by its reason (the file name): the schema it is checked against, and the ajv keyword and instance path it must fail at. Every other error must sit at or under that path, or be an if/oneOf/anyOf wrapper, so a fixture can't pass by failing for another reason.",
+  "board-access-mode-unknown": {
+    "schema": "board",
+    "keyword": "enum",
+    "path": "/access/mode"
+  },
+  "board-name-too-long": {
+    "schema": "board",
+    "keyword": "maxLength",
+    "path": "/name"
+  },
+  "context-input-limit-too-high": {
+    "schema": "tools/shelf_context.input",
+    "keyword": "maximum",
+    "path": "/limit"
+  },
+  "created-at-not-date-time": {
+    "schema": "item",
+    "keyword": "format",
+    "path": "/createdAt"
+  },
+  "decide-input-decision-unknown": {
+    "schema": "tools/shelf_proposal_decide.input",
+    "keyword": "enum",
+    "path": "/decision"
+  },
+  "done-without-classifiers": {
+    "schema": "item",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "classifiers"
+  },
+  "failed-without-error": {
+    "schema": "item",
+    "keyword": "required",
+    "path": "/enrichment",
+    "missingProperty": "error"
+  },
+  "file-input-no-items": {
+    "schema": "tools/shelf_board_file.input",
+    "keyword": "minItems",
+    "path": "/itemIds"
+  },
+  "generated-field-in-saver": {
+    "schema": "item",
+    "keyword": "additionalProperties",
+    "path": "/savers/0"
+  },
+  "get-result-item-and-not-found": {
+    "schema": "tools/shelf_get.result",
+    "keyword": "oneOf",
+    "path": ""
+  },
+  "handle-starts-with-digit": {
+    "schema": "item",
+    "keyword": "pattern",
+    "path": "/savers/0/by"
+  },
+  "handle-too-long": {
+    "schema": "item",
+    "keyword": "maxLength",
+    "path": "/savers/0/for/0"
+  },
+  "handle-uppercase": {
+    "schema": "item",
+    "keyword": "pattern",
+    "path": "/tags/0/handle"
+  },
+  "id-not-ulid": {
+    "schema": "item",
+    "keyword": "pattern",
+    "path": "/id"
+  },
+  "idea-with-body": {
+    "schema": "item",
+    "keyword": "false schema",
+    "path": "/body"
+  },
+  "idea-with-url": {
+    "schema": "item",
+    "keyword": "false schema",
+    "path": "/url"
+  },
+  "idea-without-text": {
+    "schema": "item",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "text"
+  },
+  "kind-unknown": {
+    "schema": "item",
+    "keyword": "enum",
+    "path": "/kind"
+  },
+  "link-with-text": {
+    "schema": "item",
+    "keyword": "false schema",
+    "path": "/text"
+  },
+  "link-without-url-key": {
+    "schema": "item",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "urlKey"
+  },
+  "no-savers": {
+    "schema": "item",
+    "keyword": "minItems",
+    "path": "/savers"
+  },
+  "page-enrichment-not-none": {
+    "schema": "item",
+    "keyword": "const",
+    "path": "/enrichment/state"
+  },
+  "page-image-not-https": {
+    "schema": "item",
+    "keyword": "pattern",
+    "path": "/images/0"
+  },
+  "page-save-input-too-many-images": {
+    "schema": "tools/shelf_page_save.input",
+    "keyword": "maxItems",
+    "path": "/images"
+  },
+  "page-save-input-without-body": {
+    "schema": "tools/shelf_page_save.input",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "body"
+  },
+  "page-ticket-not-key": {
+    "schema": "item",
+    "keyword": "pattern",
+    "path": "/ticket"
+  },
+  "page-title-too-long": {
+    "schema": "item",
+    "keyword": "maxLength",
+    "path": "/title"
+  },
+  "page-with-url": {
+    "schema": "item",
+    "keyword": "false schema",
+    "path": "/url"
+  },
+  "page-without-body": {
+    "schema": "item",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "body"
+  },
+  "pending-with-error": {
+    "schema": "item",
+    "keyword": "false schema",
+    "path": "/enrichment/error"
+  },
+  "proposal-approved-without-decided": {
+    "schema": "proposal",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "decided"
+  },
+  "proposal-pending-with-decided": {
+    "schema": "proposal",
+    "keyword": "false schema",
+    "path": "/decided"
+  },
+  "propose-input-too-many-boards": {
+    "schema": "tools/shelf_board_propose.input",
+    "keyword": "maxItems",
+    "path": "/boards"
+  },
+  "recent-input-since-not-date": {
+    "schema": "tools/shelf_recent.input",
+    "keyword": "anyOf",
+    "path": "/since"
+  },
+  "result-without-third-party": {
+    "schema": "tools/shelf_search.result",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "thirdParty"
+  },
+  "review-input-action-unknown": {
+    "schema": "tools/shelf_review.input",
+    "keyword": "enum",
+    "path": "/action"
+  },
+  "review-input-too-many-ids": {
+    "schema": "tools/shelf_review.input",
+    "keyword": "maxItems",
+    "path": "/ids"
+  },
+  "save-input-for-duplicate": {
+    "schema": "tools/shelf_save.input",
+    "keyword": "uniqueItems",
+    "path": "/for"
+  },
+  "save-input-unknown-field": {
+    "schema": "tools/shelf_save.input",
+    "keyword": "additionalProperties",
+    "path": ""
+  },
+  "save-many-input-too-many": {
+    "schema": "tools/shelf_save_many.input",
+    "keyword": "maxItems",
+    "path": "/items"
+  },
+  "save-result-outcome-unknown": {
+    "schema": "tools/shelf_save.result",
+    "keyword": "enum",
+    "path": "/outcome"
+  },
+  "saver-note-empty": {
+    "schema": "item",
+    "keyword": "minLength",
+    "path": "/savers/0/note"
+  },
+  "saver-source-not-slug": {
+    "schema": "item",
+    "keyword": "pattern",
+    "path": "/savers/0/source"
+  },
+  "search-input-limit-too-high": {
+    "schema": "tools/shelf_search.input",
+    "keyword": "maximum",
+    "path": "/limit"
+  },
+  "search-input-mode-unknown": {
+    "schema": "tools/shelf_search.input",
+    "keyword": "enum",
+    "path": "/mode"
+  },
+  "search-input-state-unknown": {
+    "schema": "tools/shelf_search.input",
+    "keyword": "enum",
+    "path": "/state/0"
+  },
+  "search-input-without-q": {
+    "schema": "tools/shelf_search.input",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "q"
+  },
+  "set-visibility-input-unknown": {
+    "schema": "tools/shelf_set_visibility.input",
+    "keyword": "enum",
+    "path": "/visibility"
+  },
+  "state-missing": {
+    "schema": "item",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "state"
+  },
+  "state-unknown": {
+    "schema": "item",
+    "keyword": "enum",
+    "path": "/state"
+  },
+  "suggested-with-review": {
+    "schema": "item",
+    "keyword": "false schema",
+    "path": "/review"
+  },
+  "tag-input-no-handles": {
+    "schema": "tools/shelf_tag.input",
+    "keyword": "minItems",
+    "path": "/handles"
+  },
+  "third-party-without-fields": {
+    "schema": "tools/shelf_get.result",
+    "keyword": "minItems",
+    "path": "/thirdParty/fields"
+  },
+  "topic-unknown": {
+    "schema": "item",
+    "keyword": "enum",
+    "path": "/classifiers/topics/1"
+  },
+  "tossed-without-review": {
+    "schema": "item",
+    "keyword": "required",
+    "path": "",
+    "missingProperty": "review"
+  },
+  "type-unknown": {
+    "schema": "item",
+    "keyword": "enum",
+    "path": "/classifiers/type"
+  },
+  "unknown-field": {
+    "schema": "item",
+    "keyword": "additionalProperties",
+    "path": ""
+  },
+  "url-key-not-sha256": {
+    "schema": "item",
+    "keyword": "pattern",
+    "path": "/urlKey"
+  },
+  "url-not-http": {
+    "schema": "item",
+    "keyword": "pattern",
+    "path": "/url"
+  },
+  "visibility-unknown": {
+    "schema": "item",
+    "keyword": "enum",
+    "path": "/visibility"
+  },
+  "vocabulary-slug-unknown": {
+    "schema": "vocabulary",
+    "keyword": "enum",
+    "path": "/topics/0/slug"
+  },
+  "typed-page-answer-too-long": {
+    "schema": "pages/page",
+    "keyword": "maxLength",
+    "path": "/answer"
+  },
+  "typed-page-title-too-long": {
+    "schema": "pages/page",
+    "keyword": "maxLength",
+    "path": "/title"
+  },
+  "typed-summary-with-body": {
+    "schema": "pages/page-summary",
+    "keyword": "additionalProperties",
+    "path": ""
+  }
+}

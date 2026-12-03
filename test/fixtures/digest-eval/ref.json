@@ -1,0 +1,21 @@
+{
+  "id": "SYNTHETIC0000000000000REF01",
+  "platform": "tiktok",
+  "bucket": "tiktok",
+  "madeAt": "2026-01-01T00:00:00.000Z",
+  "duration": 30,
+  "clipped": false,
+  "sourceDuration": 30,
+  "vertical": true,
+  "cuts": { "detector": "pyscenedetect", "settings": "ContentDetector(threshold=27)", "times": [4.2, 10, 18.5, 25] },
+  "transcript": {
+    "source": "captions:auto:en",
+    "segments": [
+      { "start": 0, "end": 4, "text": "the blue kettle sings at noon" },
+      { "start": 4, "end": 10, "text": "seven paper boats cross the pond" }
+    ],
+    "text": "the blue kettle sings at noon seven paper boats cross the pond",
+    "words": 12
+  },
+  "frames": []
+}

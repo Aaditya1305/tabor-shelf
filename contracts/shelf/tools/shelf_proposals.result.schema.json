@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_proposals.result.schema.json",
+  "title": "ShelfProposalsResult",
+  "description": "Proposals newest first. Names, intentions and notes are the janitor agent's words; item ids only, so there is no thirdParty block.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposals"],
+  "properties": {
+    "proposals": { "type": "array", "maxItems": 50, "items": { "$ref": "../proposal.schema.json" } }
+  }
+}

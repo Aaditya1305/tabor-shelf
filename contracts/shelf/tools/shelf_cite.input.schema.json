@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_cite.input.schema.json",
+  "title": "ShelfCiteInput",
+  "description": "Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what his shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:write",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "work",
+    "itemIds"
+  ],
+  "properties": {
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The work that used the items: ticket (a key such as APP-20), url, or both.",
+      "properties": {
+        "ticket": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]{0,15}-[1-9][0-9]{0,8}$",
+          "description": "A ticket key, such as APP-20."
+        },
+        "url": {
+          "$ref": "../common.schema.json#/$defs/url",
+          "description": "The work's page."
+        }
+      }
+    },
+    "itemIds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/ulid"
+      },
+      "description": "The items the work drew on (1 to 50)."
+    },
+    "note": {
+      "$ref": "../common.schema.json#/$defs/note",
+      "description": "Your own note on how they were used."
+    }
+  }
+}

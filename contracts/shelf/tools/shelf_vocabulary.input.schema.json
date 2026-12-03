@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_vocabulary.input.schema.json",
+  "title": "ShelfVocabularyInput",
+  "description": "The shelf's item types and topic slugs, each with its meaning. Use these slugs in shelf_search and shelf_recent filters.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:read",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {}
+}

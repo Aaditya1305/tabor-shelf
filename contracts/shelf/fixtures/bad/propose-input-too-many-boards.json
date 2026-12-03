@@ -1,0 +1,109 @@
+{
+  "boards": [
+    {
+      "name": "Board 0",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 1",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 2",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 3",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 4",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 5",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 6",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 7",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 8",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 9",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 10",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 11",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 12",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 13",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 14",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 15",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 16",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 17",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 18",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 19",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    },
+    {
+      "name": "Board 20",
+      "intention": "A synthetic board.",
+      "itemIds": []
+    }
+  ]
+}

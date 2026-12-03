@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/digest-put.schema.json",
+  "title": "DigestPut",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lease",
+    "digest"
+  ],
+  "properties": {
+    "lease": {
+      "type": "string",
+      "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+    },
+    "digest": {
+      "$ref": "digest-input.schema.json"
+    }
+  }
+}

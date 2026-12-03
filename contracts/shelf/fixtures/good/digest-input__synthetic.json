@@ -1,0 +1,25 @@
+{
+  "digestVersion": 1,
+  "model": "synthetic",
+  "fps": 1,
+  "tokens": 10,
+  "seconds": 3,
+  "sourceAccess": "watched",
+  "hook": "A fictional opener",
+  "beats": [
+    {
+      "start": 0,
+      "end": 3,
+      "text": "Said: sample. Seen: a blue card."
+    }
+  ],
+  "onScreenText": [
+    {
+      "time": 0,
+      "text": "Sample"
+    }
+  ],
+  "format": "explainer",
+  "whyItWorks": "One clear point",
+  "transcript": "Synthetic automobile example"
+}

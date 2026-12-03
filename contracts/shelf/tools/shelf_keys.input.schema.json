@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_keys.input.schema.json",
+  "title": "ShelfKeysInput",
+  "description": "Every key on the shelf with its handle, scopes, dates and how much it has been used: when it was last used and how many calls it made in the last 7 days. Owner only. Never a key or its hash.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:owner",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {}
+}

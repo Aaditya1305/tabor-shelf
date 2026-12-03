@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_cite.result.schema.json",
+  "title": "ShelfCiteResult",
+  "description": "How many citations were recorded, and which ids were skipped and why. Ids only, so there is no thirdParty block.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recorded",
+    "skipped"
+  ],
+  "properties": {
+    "recorded": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "skipped": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "title": "ShelfCiteSkipped",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "../common.schema.json#/$defs/ulid"
+          },
+          "reason": {
+            "enum": [
+              "not-found",
+              "already-cited"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_page_save.input.schema.json",
+  "title": "ShelfPageSaveInput",
+  "description": "Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from his taste: it never shows in shelf_context, his review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on his page at the link.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:page",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "body"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
+      "description": "The page's title, 1 to 200 characters on one line."
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000,
+      "description": "The report in Markdown, up to 100,000 characters: headings, lists, tables, code and http(s) links render; raw HTML shows as text."
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/ticketKey",
+      "description": "The ticket the report belongs to, such as APP-289."
+    },
+    "images": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "minLength": 9,
+        "maxLength": 2048,
+        "pattern": "^https://[^\\s;,'\"]+$"
+      },
+      "description": "Up to 3 https image URLs the body may show with ![alt](url). An image whose URL is not listed here is not shown."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_search.input.schema.json",
+  "title": "ShelfSearchInput",
+  "description": "Search the shelf by words and by meaning, best match first. Filters only narrow.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:read",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "q"
+  ],
+  "properties": {
+    "q": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "What to look for, in words."
+    },
+    "mode": {
+      "enum": [
+        "hybrid",
+        "word",
+        "meaning"
+      ],
+      "default": "hybrid",
+      "description": "hybrid (default) merges word and meaning search; word is exact-word search; meaning is embedding search."
+    },
+    "kind": {
+      "$ref": "../common.schema.json#/$defs/kind",
+      "description": "Only links, only ideas, or only pages. Pages (agents' reports) appear only when asked for this way."
+    },
+    "type": {
+      "$ref": "../common.schema.json#/$defs/type",
+      "description": "Only items the tool classified as this type (see shelf_vocabulary)."
+    },
+    "topic": {
+      "$ref": "../common.schema.json#/$defs/topic",
+      "description": "Only items with this topic (see shelf_vocabulary)."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Only items from this platform or host (x.com, youtube.com)."
+    },
+    "savedBy": {
+      "$ref": "../common.schema.json#/$defs/handle",
+      "description": "Only items this handle saved."
+    },
+    "notSavedBy": {
+      "$ref": "../common.schema.json#/$defs/handle",
+      "description": "Only items this handle did not save (what others saved)."
+    },
+    "for": {
+      "$ref": "../common.schema.json#/$defs/handle",
+      "description": "Only items a saver meant for this handle."
+    },
+    "taggedTo": {
+      "$ref": "../common.schema.json#/$defs/handle",
+      "description": "Only items tagged to this handle."
+    },
+    "board": {
+      "$ref": "../common.schema.json#/$defs/boardSelector",
+      "description": "Only items filed in this board: its id, or a current board's name (see shelf_boards). A board this key may not see answers not-found."
+    },
+    "since": {
+      "$ref": "../common.schema.json#/$defs/dateOrTime",
+      "description": "Only items saved on or after this date or time. A bare date (YYYY-MM-DD) is an America/Los_Angeles day."
+    },
+    "until": {
+      "$ref": "../common.schema.json#/$defs/dateOrTime",
+      "description": "Only items saved before this date or time. A bare date (YYYY-MM-DD) is an America/Los_Angeles day, until included."
+    },
+    "state": {
+      "$ref": "../common.schema.json#/$defs/stateFilter",
+      "description": "Only items in these states (suggested, kept, tossed). Default suggested and kept."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10,
+      "description": "At most this many hits. Default 10."
+    }
+  }
+}

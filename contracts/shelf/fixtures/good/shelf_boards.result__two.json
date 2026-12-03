@@ -1,0 +1,34 @@
+{
+  "boards": [
+    {
+      "id": "01JZ00000000000000000B0001",
+      "name": "Motion references",
+      "intention": "Easing curves, transitions and timing studies to pull from before animating a card or a page.",
+      "createdAt": "2030-02-01T10:00:00Z",
+      "createdBy": "janitor",
+      "access": {
+        "mode": "open",
+        "handles": []
+      },
+      "itemCount": 2,
+      "proposalId": "01JZ00000000000000000P0001",
+      "generation": 1
+    },
+    {
+      "id": "01JZ00000000000000000B0002",
+      "name": "Hiring research",
+      "intention": "Notes and posts on hiring and job search, for a job-search project.",
+      "createdAt": "2030-02-01T10:00:00Z",
+      "createdBy": "janitor",
+      "access": {
+        "mode": "restricted",
+        "handles": [
+          "alpha-lead"
+        ]
+      },
+      "itemCount": 1,
+      "proposalId": "01JZ00000000000000000P0001",
+      "generation": 1
+    }
+  ]
+}

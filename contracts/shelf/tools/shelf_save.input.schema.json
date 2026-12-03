@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_save.input.schema.json",
+  "title": "ShelfSaveInput",
+  "description": "Save a link (url) or a bare idea (text) to the shared shelf, stamped with your key's handle. Give exactly one of url or text; the server refuses both or neither. Saving a link someone already saved adds you as a saver; saving it again yourself answers already-saved.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:write",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "url": {
+      "$ref": "../common.schema.json#/$defs/url",
+      "description": "The link to save. The server normalizes it."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000,
+      "description": "A bare idea, in your own words, saved with no link."
+    },
+    "note": {
+      "$ref": "../common.schema.json#/$defs/note",
+      "description": "Your own note on why you saved it."
+    },
+    "for": {
+      "$ref": "../common.schema.json#/$defs/handles",
+      "description": "Handles you saved it for; each gets a mention."
+    },
+    "tags": {
+      "$ref": "../common.schema.json#/$defs/handles",
+      "description": "Handles to tag on the item, as shelf_tag does; each gets a mention."
+    },
+    "source": {
+      "$ref": "../common.schema.json#/$defs/sourceSlug",
+      "description": "A short slug for where the save came from (x-bookmarks). Needed with onBehalfOf."
+    },
+    "onBehalfOf": {
+      "$ref": "../common.schema.json#/$defs/handle",
+      "description": "Imports only: record the save as the owner's (owner), with your handle as via. Refused unless your key holds shelf:import:<source> for this source."
+    },
+    "importRun": {
+      "$ref": "../common.schema.json#/$defs/ulid",
+      "description": "Imports only: the import run this save belongs to, so it can be rolled back together. Leave it out with onBehalfOf and the server starts a run and answers its id as importRun."
+    }
+  }
+}

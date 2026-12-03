@@ -1,0 +1,36 @@
+{
+  "provider": "codex",
+  "ticket": "APP-291",
+  "type": "concept",
+  "title": "A reading path with a clear next step",
+  "answer": "Show the current step and keep the next action close to the answer.",
+  "body": {
+    "figure": {
+      "clip": "https://example.com/clip.mp4",
+      "caption": "Synthetic clip."
+    },
+    "steps": [
+      {
+        "state": "done",
+        "text": "Place the answer before the supporting details."
+      },
+      {
+        "state": "done",
+        "text": "Keep the current step visible."
+      },
+      {
+        "state": "todo",
+        "text": "Try the next step with another reader."
+      }
+    ],
+    "setAside": [
+      {
+        "what": "A separate summary screen.",
+        "why": "It makes readers change screens before they can act."
+      }
+    ],
+    "open": [
+      "Does the action stay easy to find on a longer report?"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_board_items.input.schema.json",
+  "title": "ShelfBoardItemsInput",
+  "description": "One board and its items, newest first, through the same read filter as every other read: a key other than the owner's never gets a private or tossed item. A board this key may not see answers not-found.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:read",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["board"],
+  "properties": {
+    "board": { "$ref": "../common.schema.json#/$defs/boardSelector", "description": "The board's id, or a current board's name (ignoring case)." },
+    "state": { "$ref": "../common.schema.json#/$defs/stateFilter", "description": "Only items in these states (suggested, kept, tossed). Default suggested and kept." },
+    "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20, "description": "At most this many items. Default 20." }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_vocabulary.result.schema.json",
+  "title": "ShelfVocabularyResult",
+  "description": "Every type and topic, as in vocabulary.json. All of it is the shelf's own words, so there is no thirdParty block.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["types", "topics"],
+  "properties": {
+    "types": { "$ref": "../vocabulary.schema.json#/properties/types" },
+    "topics": { "$ref": "../vocabulary.schema.json#/properties/topics" }
+  }
+}

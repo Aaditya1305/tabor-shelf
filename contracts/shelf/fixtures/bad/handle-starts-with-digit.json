@@ -1,0 +1,24 @@
+{
+  "id": "01JZ0000000000000000000001",
+  "kind": "link",
+  "state": "suggested",
+  "url": "https://example.com/posts/motion-easing-notes",
+  "urlKey": "4d825b1b3288fdddcfc79aa80194a67a0a6477d556dddf15f15834244e9bb18e",
+  "savers": [
+    {
+      "by": "1grok",
+      "at": "2030-01-02T10:00:00Z",
+      "note": "Good reference for springy easing.",
+      "for": [
+        "writer"
+      ]
+    }
+  ],
+  "visibility": "shared",
+  "enrichment": {
+    "state": "pending"
+  },
+  "tags": [],
+  "createdAt": "2030-01-02T10:00:00Z",
+  "updatedAt": "2030-01-02T10:00:00Z"
+}

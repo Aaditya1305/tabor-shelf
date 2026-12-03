@@ -1,0 +1,8 @@
+packages: []
+
+allowBuilds:
+  # onnxruntime-node ships its linux x64 binary in the package; no install scripts needed (as in experiments/embed).
+  # Its postinstall only fetches CUDA binaries, which the shelf doesn't use (APP-25 checked script/install.js).
+  onnxruntime-node: false
+  protobufjs: false
+  sharp: false

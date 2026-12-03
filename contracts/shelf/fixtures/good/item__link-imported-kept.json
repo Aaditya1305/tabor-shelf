@@ -1,0 +1,23 @@
+{
+  "id": "01JZ0000000000000000000007",
+  "kind": "link",
+  "state": "kept",
+  "url": "https://example.com/notes/imported-bookmark",
+  "urlKey": "5f2b4f1c7a0e9d8b6c3a2e1f0d9c8b7a6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b",
+  "savers": [
+    {
+      "by": "owner",
+      "at": "2030-01-05T08:00:00Z",
+      "for": [],
+      "via": "researcher",
+      "source": "x-bookmarks"
+    }
+  ],
+  "visibility": "shared",
+  "enrichment": {
+    "state": "pending"
+  },
+  "tags": [],
+  "createdAt": "2030-01-05T08:00:00Z",
+  "updatedAt": "2030-01-05T08:00:00Z"
+}

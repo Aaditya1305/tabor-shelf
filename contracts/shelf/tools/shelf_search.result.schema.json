@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_search.result.schema.json",
+  "title": "ShelfSearchResult",
+  "description": "Hits, best first, each with its fused score.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "hits",
+    "thirdParty"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "hybrid",
+        "word",
+        "meaning"
+      ]
+    },
+    "hits": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "title": "ShelfSearchHit",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item",
+          "score"
+        ],
+        "properties": {
+          "item": {
+            "$ref": "../item.schema.json"
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Higher is better; comparable only within one result."
+          },
+          "snippet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "The matching words in context, from the word index (word and hybrid modes). May hold other people's words."
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many visible items matched, before the limit."
+    },
+    "meaningUnavailable": {
+      "const": true,
+      "description": "Set when hybrid ran with no embedder and fell back to word search."
+    },
+    "thirdParty": {
+      "$ref": "../common.schema.json#/$defs/thirdParty"
+    }
+  }
+}

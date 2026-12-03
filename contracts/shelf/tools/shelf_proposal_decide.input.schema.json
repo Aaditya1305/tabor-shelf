@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_proposal_decide.input.schema.json",
+  "title": "ShelfProposalDecideInput",
+  "description": "Owner key only: approve or reject one pending board set proposal, by its id (which pins its exact content). Approving makes its boards the current set and files their items; the boards it replaces are archived with their items, never deleted, and any other pending proposal is superseded. A proposal that is no longer pending answers conflict.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:owner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "decision"],
+  "properties": {
+    "id": { "$ref": "../common.schema.json#/$defs/ulid", "description": "The proposal's id." },
+    "decision": { "enum": ["approve", "reject"], "description": "approve or reject." }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/digest-edit.schema.json",
+  "title": "DigestEdit",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [],
+  "properties": {
+    "hook": {
+      "$ref": "digest-content.schema.json#/properties/hook"
+    },
+    "beats": {
+      "$ref": "digest-content.schema.json#/properties/beats"
+    },
+    "onScreenText": {
+      "$ref": "digest-content.schema.json#/properties/onScreenText"
+    },
+    "format": {
+      "$ref": "digest-content.schema.json#/properties/format"
+    },
+    "whyItWorks": {
+      "$ref": "digest-content.schema.json#/properties/whyItWorks"
+    },
+    "transcript": {
+      "$ref": "digest-content.schema.json#/properties/transcript"
+    }
+  },
+  "minProperties": 1,
+  "description": "Owner correction: each supplied content field is locked against re-digests."
+}

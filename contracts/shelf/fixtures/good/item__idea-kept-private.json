@@ -1,0 +1,33 @@
+{
+  "id": "01JZ0000000000000000000003",
+  "kind": "idea",
+  "state": "kept",
+  "title": "Shelf page on the phone",
+  "text": "A sample idea: open the shelf from a phone home-screen shortcut.",
+  "savers": [
+    {
+      "by": "owner",
+      "at": "2030-01-04T08:00:00Z",
+      "for": []
+    }
+  ],
+  "visibility": "private",
+  "enrichment": {
+    "state": "done",
+    "at": "2030-01-04T08:00:30Z",
+    "model": "sample-model-1"
+  },
+  "description": "An idea to reach the shelf page quickly from a phone.",
+  "classifiers": {
+    "type": "idea",
+    "topics": [
+      "product",
+      "ux"
+    ],
+    "source": "shelf",
+    "why": "Saved as a feature idea for the shelf page."
+  },
+  "tags": [],
+  "createdAt": "2030-01-04T08:00:00Z",
+  "updatedAt": "2030-01-04T08:00:30Z"
+}

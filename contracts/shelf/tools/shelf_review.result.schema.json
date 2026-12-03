@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_review.result.schema.json",
+  "title": "ShelfReviewResult",
+  "description": "Which items moved, and which were skipped and why. Carries ids and states only, so there is no thirdParty block.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "updated",
+    "skipped"
+  ],
+  "properties": {
+    "updated": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "title": "ShelfReviewUpdated",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "../common.schema.json#/$defs/ulid"
+          },
+          "state": {
+            "$ref": "../common.schema.json#/$defs/itemState"
+          }
+        }
+      }
+    },
+    "skipped": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "title": "ShelfReviewSkipped",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "../common.schema.json#/$defs/ulid"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,63}$",
+            "description": "A reason code: not-found, or already-kept / already-tossed when the item was in that state."
+          }
+        }
+      }
+    }
+  }
+}

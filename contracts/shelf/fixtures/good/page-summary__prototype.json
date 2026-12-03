@@ -1,0 +1,13 @@
+{
+  "provider": "codex",
+  "ticket": "APP-291",
+  "type": "prototype",
+  "title": "Try the next step in place",
+  "answer": "Read the answer, then advance through the sample steps without losing your place.",
+  "id": "01JZ0000000000000000000007",
+  "url": "https://example.com/p/01JZ0000000000000000000007",
+  "version": 1,
+  "publishedAt": "2030-01-05T09:00:00Z",
+  "updatedAt": "2030-01-05T09:00:00Z",
+  "visibility": "private"
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_save_many.input.schema.json",
+  "title": "ShelfSaveManyInput",
+  "description": "Save 1 to 100 links or ideas in one call, each stamped with your key's handle, each with its own outcome or error; one refused save doesn't stop the others. Each entry gives exactly one of url or text (the server refuses both or neither). source, onBehalfOf and importRun apply to every entry.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:write",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "description": "The saves, 1 to 100.",
+      "items": {
+        "title": "ShelfSaveManyEntry",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "$ref": "../common.schema.json#/$defs/url",
+            "description": "The link to save. The server normalizes it."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "description": "A bare idea, in your own words."
+          },
+          "note": {
+            "$ref": "../common.schema.json#/$defs/note",
+            "description": "Your own note on why you saved it."
+          },
+          "for": {
+            "$ref": "../common.schema.json#/$defs/handles",
+            "description": "Handles you saved it for; each gets a mention."
+          },
+          "tags": {
+            "$ref": "../common.schema.json#/$defs/handles",
+            "description": "Handles to tag on the item; each gets a mention."
+          }
+        }
+      }
+    },
+    "source": {
+      "$ref": "../common.schema.json#/$defs/sourceSlug",
+      "description": "A short slug for where the saves came from (x-bookmarks). Needed with onBehalfOf."
+    },
+    "onBehalfOf": {
+      "$ref": "../common.schema.json#/$defs/handle",
+      "description": "Imports only: record every save as the owner's (owner), with your handle as via. Refused unless your key holds shelf:import:<source> for this source."
+    },
+    "importRun": {
+      "$ref": "../common.schema.json#/$defs/ulid",
+      "description": "Imports only: the import run these saves belong to. Leave it out with onBehalfOf and the server starts a run and answers its id as importRun; pass that id on the next batch of the same import."
+    }
+  }
+}

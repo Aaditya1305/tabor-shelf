@@ -1,0 +1,14 @@
+{
+  "types": [
+    {
+      "slug": "post",
+      "meaning": "A single social post."
+    }
+  ],
+  "topics": [
+    {
+      "slug": "design",
+      "meaning": "Design practice."
+    }
+  ]
+}

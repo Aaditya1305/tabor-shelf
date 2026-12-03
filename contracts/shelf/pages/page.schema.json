@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/pages/page.schema.json",
+  "title": "WorkerPage",
+  "description": "Tabor typed page input for the store and REST publish/republish routes. Worker text is data; only a prototype bundle executes, inside its isolated frame. The store enforces nonblank body strings, source indices, comparison relationships and at most three images. REST allows 512 KiB per non-prototype request and 2,500,000 bytes per prototype request. Markdown reports use the existing shelf_page_save tool contract.",
+  "x-schemaVersion": 1,
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "answer",
+        "provider",
+        "body"
+      ],
+      "properties": {
+        "type": {
+          "const": "research"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A short heading for a typed page.",
+          "maxLength": 120
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer shown before the body. The store also requires nonblank text and at most three sentences.",
+          "maxLength": 400
+        },
+        "provider": {
+          "$ref": "#/$defs/provider"
+        },
+        "ticket": {
+          "$ref": "../common.schema.json#/$defs/ticketKey"
+        },
+        "body": {
+          "$ref": "#/$defs/research"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "answer",
+        "provider",
+        "body"
+      ],
+      "properties": {
+        "type": {
+          "const": "concept"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A short heading for a typed page.",
+          "maxLength": 120
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer shown before the body. The store also requires nonblank text and at most three sentences.",
+          "maxLength": 400
+        },
+        "provider": {
+          "$ref": "#/$defs/provider"
+        },
+        "ticket": {
+          "$ref": "../common.schema.json#/$defs/ticketKey"
+        },
+        "body": {
+          "$ref": "#/$defs/concept"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "answer",
+        "provider",
+        "body"
+      ],
+      "properties": {
+        "type": {
+          "const": "comparison"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A short heading for a typed page.",
+          "maxLength": 120
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer shown before the body. The store also requires nonblank text and at most three sentences.",
+          "maxLength": 400
+        },
+        "provider": {
+          "$ref": "#/$defs/provider"
+        },
+        "ticket": {
+          "$ref": "../common.schema.json#/$defs/ticketKey"
+        },
+        "body": {
+          "$ref": "#/$defs/comparison"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "answer",
+        "provider",
+        "body"
+      ],
+      "properties": {
+        "type": {
+          "const": "prototype"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A short heading for a typed page.",
+          "maxLength": 120
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer shown before the body. The store also requires nonblank text and at most three sentences.",
+          "maxLength": 400
+        },
+        "provider": {
+          "$ref": "#/$defs/provider"
+        },
+        "ticket": {
+          "$ref": "../common.schema.json#/$defs/ticketKey"
+        },
+        "body": {
+          "$ref": "#/$defs/prototype"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "provider": {
+      "title": "PageProvider",
+      "enum": [
+        "claude",
+        "codex",
+        "gemini",
+        "grok",
+        "other"
+      ],
+      "description": "The provider label displayed with a page or comparison option."
+    },
+    "research": {
+      "title": "ResearchPageBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findings",
+        "unknowns"
+      ],
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claim",
+              "evidence"
+            ],
+            "properties": {
+              "claim": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+              },
+              "source": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Zero-based index into sources; the store checks that it exists."
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "unknowns": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "url"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+              },
+              "url": {
+                "$ref": "../common.schema.json#/$defs/url"
+              }
+            }
+          }
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "image",
+              "caption"
+            ],
+            "properties": {
+              "image": {
+                "type": "string",
+                "minLength": 1,
+                "description": "An HTTPS URL or bucket locator for a figure. The renderer displays a link until it can resolve a bucket locator.",
+                "maxLength": 2048,
+                "pattern": "^(https://|bucket://)"
+              },
+              "caption": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+              }
+            }
+          },
+          "maxItems": 3
+        }
+      }
+    },
+    "concept": {
+      "title": "ConceptPageBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "figure"
+      ],
+      "properties": {
+        "figure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "caption"
+          ],
+          "properties": {
+            "image": {
+              "type": "string",
+              "minLength": 1,
+              "description": "An HTTPS URL or bucket locator for a figure. The renderer displays a link until it can resolve a bucket locator.",
+              "maxLength": 2048,
+              "pattern": "^(https://|bucket://)"
+            },
+            "clip": {
+              "type": "string",
+              "minLength": 1,
+              "description": "An HTTPS URL or bucket locator for a figure. The renderer displays a link until it can resolve a bucket locator.",
+              "maxLength": 2048,
+              "pattern": "^(https://|bucket://)"
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "image"
+              ]
+            },
+            {
+              "required": [
+                "clip"
+              ]
+            }
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "text"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "done",
+                  "todo"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+              }
+            }
+          }
+        },
+        "setAside": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "what",
+              "why"
+            ],
+            "properties": {
+              "what": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+              }
+            }
+          }
+        },
+        "open": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+          }
+        }
+      }
+    },
+    "comparison": {
+      "title": "ComparisonPageBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "options",
+        "verdict",
+        "decides"
+      ],
+      "properties": {
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "rows"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+              },
+              "provider": {
+                "$ref": "#/$defs/provider"
+              },
+              "rows": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+                },
+                "description": "Criteria mapped to displayed values. The store requires identical keys on every option."
+              }
+            }
+          },
+          "minItems": 2
+        },
+        "verdict": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "winner"
+          ],
+          "properties": {
+            "winner": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+            }
+          },
+          "description": "The store requires this to name exactly one option; option names must be unique."
+        },
+        "decides": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+        }
+      }
+    },
+    "prototype": {
+      "title": "PrototypePageBody",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tryThis",
+        "answers",
+        "bundle"
+      ],
+      "properties": {
+        "tryThis": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+          },
+          "minItems": 1
+        },
+        "answers": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Worker text rendered as escaped content; the store also rejects whitespace-only strings."
+        },
+        "bundle": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Executable HTML kept separately from the stored body and served only in a sandbox. The store enforces 2,000,000 UTF-8 bytes and counts static img elements.",
+          "maxLength": 2000000
+        }
+      }
+    }
+  }
+}

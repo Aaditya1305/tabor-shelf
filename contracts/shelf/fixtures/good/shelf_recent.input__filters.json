@@ -1,0 +1,13 @@
+{
+  "kind": "link",
+  "type": "post",
+  "taggedTo": "kit-lead",
+  "for": "writer",
+  "source": "x.com",
+  "state": [
+    "suggested",
+    "kept",
+    "tossed"
+  ],
+  "limit": 20
+}

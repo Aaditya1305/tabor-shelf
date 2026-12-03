@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_tag.input.schema.json",
+  "title": "ShelfTagInput",
+  "description": "Tag an item to one or more handles. Each new tag sends that handle a mention naming the item.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:write",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "handles"],
+  "properties": {
+    "id": { "$ref": "../common.schema.json#/$defs/ulid", "description": "The item's id." },
+    "handles": { "$ref": "../common.schema.json#/$defs/handles", "type": "array", "minItems": 1, "description": "Handles to tag (1 to 20)." },
+    "note": { "$ref": "../common.schema.json#/$defs/note", "description": "Your own note to the tagged handles." }
+  }
+}

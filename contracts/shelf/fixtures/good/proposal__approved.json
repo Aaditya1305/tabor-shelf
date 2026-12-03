@@ -1,0 +1,28 @@
+{
+  "id": "01JZ00000000000000000P0001",
+  "version": 1,
+  "createdAt": "2030-03-01T09:00:00Z",
+  "createdBy": "janitor",
+  "state": "approved",
+  "boards": [
+    {
+      "name": "Motion references",
+      "intention": "Easing curves, transitions and timing studies.",
+      "itemIds": [
+        "01JZ0000000000000000000001",
+        "01JZ0000000000000000000002"
+      ]
+    },
+    {
+      "name": "Hiring research",
+      "intention": "Hiring and job search notes.",
+      "itemIds": [
+        "01JZ0000000000000000000003"
+      ]
+    }
+  ],
+  "decided": {
+    "by": "owner",
+    "at": "2030-02-01T10:00:00Z"
+  }
+}

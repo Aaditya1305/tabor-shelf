@@ -1,0 +1,5 @@
+{
+  "url": "https://example.com/posts/bookmarked",
+  "source": "x-bookmarks",
+  "onBehalfOf": "owner"
+}

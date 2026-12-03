@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/digest-job.schema.json",
+  "title": "DigestJob",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "itemId",
+    "state",
+    "attempts",
+    "failureReason"
+  ],
+  "properties": {
+    "itemId": {
+      "$ref": "common.schema.json#/$defs/ulid"
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "leased",
+        "done",
+        "failed"
+      ]
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "failureReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 64
+    }
+  },
+  "description": "Queue state and safe reason code; never model error payloads."
+}

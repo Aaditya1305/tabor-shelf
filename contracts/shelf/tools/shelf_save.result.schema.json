@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_save.result.schema.json",
+  "title": "ShelfSaveResult",
+  "description": "The saved item and what the save did. Enrichment runs after the answer, so a new item comes back pending. When the link is already on the shelf but your key may not see it, the answer is an echo instead of the item: outcome created, and only what you sent, with no id.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "outcome",
+    "thirdParty"
+  ],
+  "properties": {
+    "outcome": {
+      "description": "created: a new item. added-saver: the link was already on the shelf and you are now a saver. already-saved: you had saved it before; nothing changed.",
+      "enum": [
+        "created",
+        "added-saver",
+        "already-saved"
+      ]
+    },
+    "item": {
+      "$ref": "../item.schema.json"
+    },
+    "mentions": {
+      "$ref": "../common.schema.json#/$defs/mentions"
+    },
+    "echo": {
+      "$ref": "../common.schema.json#/$defs/saveEcho"
+    },
+    "importRun": {
+      "$ref": "../common.schema.json#/$defs/ulid",
+      "description": "The import run the save went into, when it was made on the owner's behalf."
+    },
+    "thirdParty": {
+      "$ref": "../common.schema.json#/$defs/thirdParty"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "item"
+      ],
+      "properties": {
+        "echo": false
+      }
+    },
+    {
+      "required": [
+        "echo"
+      ],
+      "properties": {
+        "item": false
+      }
+    }
+  ]
+}

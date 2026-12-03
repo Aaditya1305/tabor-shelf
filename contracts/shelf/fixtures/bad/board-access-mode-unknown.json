@@ -1,0 +1,14 @@
+{
+  "id": "01JZ00000000000000000B0001",
+  "name": "Motion references",
+  "intention": "Easing curves, transitions and timing studies to pull from before animating a card or a page.",
+  "createdAt": "2030-02-01T10:00:00Z",
+  "createdBy": "janitor",
+  "access": {
+    "mode": "secret",
+    "handles": []
+  },
+  "itemCount": 2,
+  "proposalId": "01JZ00000000000000000P0001",
+  "generation": 1
+}

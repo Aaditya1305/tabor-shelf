@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/digest.schema.json",
+  "title": "ShelfDigest",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "itemId",
+    "data",
+    "lockedFields",
+    "updatedAt",
+    "thirdParty",
+    "failureReason"
+  ],
+  "properties": {
+    "itemId": {
+      "$ref": "common.schema.json#/$defs/ulid"
+    },
+    "data": {
+      "$ref": "digest-input.schema.json"
+    },
+    "lockedFields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "hook",
+          "beats",
+          "onScreenText",
+          "format",
+          "whyItWorks",
+          "transcript"
+        ]
+      }
+    },
+    "updatedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "thirdParty": {
+      "$ref": "common.schema.json#/$defs/thirdParty"
+    },
+    "failureReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 64
+    }
+  }
+}

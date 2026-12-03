@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/digest-claim.schema.json",
+  "title": "DigestClaim",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "url",
+    "lease",
+    "leaseExpiresAt",
+    "attempt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/ulid"
+    },
+    "url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "lease": {
+      "type": "string"
+    },
+    "leaseExpiresAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    }
+  },
+  "description": "Claim hides this item until leaseExpiresAt. Three failed or expired leases move it aside."
+}

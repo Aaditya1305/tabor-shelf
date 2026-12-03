@@ -1,0 +1,6 @@
+{"event":"init","conversation_id":"00000000-0000-0000-0000-000000000000","init":{"cwd":"/synthetic/run","tools":["read_file","view_file"],"permission_mode":"request-review"}}
+{"event":"step_update","step_update":{"step_index":0,"state":"DONE","step_type":"user_input"}}
+not json at all
+{"event":"step_update","step_update":{"step_index":2,"state":"ACTIVE","step_type":"tool","tool_name":"read_file","tool_info":{"name":"read_file","parameters":{"Path":"/synthetic/run/video.mp4"}}}}
+{"event":"step_update","step_update":{"step_index":2,"state":"DONE","step_type":"tool","tool_name":"read_file","tool_info":{"name":"read_file","parameters":{"Path":"/synthetic/run/video.mp4"}}}}
+{"event":"result","result":{"status":"SUCCESS","response":"```json\n{\"hook\":\"A kettle whistles over a blue title.\",\"beats\":[{\"start\":0,\"end\":4,\"text\":\"kettle\"},{\"start\":4,\"end\":10,\"text\":\"boats\"}],\"onScreenText\":[{\"time\":1,\"text\":\"BLUE\"}],\"transcript\":\"the blue boats\",\"sourceAccess\":{\"watchedFrames\":true,\"heardAudio\":true,\"how\":\"read_file attached the video at 1 frame a second\"},\"fps\":1}\n```","duration_seconds":12.5,"usage":{"input_tokens":1000,"output_tokens":200,"thinking_tokens":150,"cache_read_tokens":500,"total_tokens":1200}}}

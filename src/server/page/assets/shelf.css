@@ -1,0 +1,251 @@
+/* Shelf layout uses the roles and controls in fallback-css.ts, served under the existing asset names. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--kit-surface-canvas);
+  color: var(--kit-text-primary);
+  font: 14px/1.45 var(--kit-font-ui);
+  padding-bottom: 96px;
+}
+/* Not the kit's parts (data-slot): this sheet is unlayered, so it would beat kit-sdk.css' layered tab colors. :where keeps
+   it as weak as a bare `a`, so .brand and .bchip still set their own. */
+a:where(:not([data-slot])) { color: var(--kit-action-text); }
+:focus-visible { outline: 2px solid var(--kit-focus-ring); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--kit-text-muted); }
+.small { font-size: 12px; }
+.pad { padding: 0 var(--kit-space-16); }
+kbd {
+  font: 11px/1 var(--kit-font-data);
+  border: 1px solid var(--kit-border-default);
+  padding: 2px 4px;
+  margin-left: var(--kit-space-8);
+  color: var(--kit-text-muted);
+}
+@media (hover: none) and (pointer: coarse) { kbd, .keys { display: none; } }
+
+/* A key hint inside a kit button: the button's gap spaces it; on a filled button it takes the label's color. */
+.kit-button kbd { margin-left: 0; }
+.kit-button[data-style="primary"] kbd { color: inherit; border-color: currentColor; }
+
+/* sign in */
+.signin { max-width: 420px; margin: 12vh auto 0; padding: 0 var(--kit-space-16); }
+.signin h1 { font-size: 20px; margin: 0 0 var(--kit-space-8); }
+.signin form { display: grid; gap: var(--kit-space-8); margin-top: var(--kit-space-24); }
+.err {
+  margin: var(--kit-space-12) var(--kit-space-16);
+  padding: var(--kit-space-8) var(--kit-space-12);
+  background: var(--kit-status-danger-bg);
+  color: var(--kit-status-danger-text);
+}
+.signin .err { margin: var(--kit-space-16) 0 0; }
+
+/* shell */
+.bar, .tabs, .find, .batch, .list, .empty, .next, .keys, .err, .pad { max-width: 960px; margin-left: auto; margin-right: auto; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: var(--kit-space-8) var(--kit-space-16) 0; }
+.brand { color: inherit; text-decoration: none; font-weight: 600; letter-spacing: 0.02em; }
+/* The tab bar is the kit's (kit-sdk.css: tabs-list and tabs-tab, the current tab's line an inset shadow). Here: links
+   laid out as tabs, and sideways scrolling only. overflow-x: auto makes overflow-y auto too, so nothing may stick out
+   below the bar, or on a phone it also scrolls up and down (APP-64): the bar's line is its own border and the current
+   tab's line is inset, both inside the box. Tabs are touch height (44 px) on a phone. */
+.tabs {
+  padding: var(--kit-space-8) var(--kit-space-16) 0;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { display: inline-flex; align-items: center; gap: var(--kit-space-8); flex: none; text-decoration: none; white-space: nowrap; }
+@media (pointer: coarse) { .tabs a { min-block-size: 2.75rem; } }
+.tabs .n { font: 12px/1 var(--kit-font-data); padding: 3px 6px; background: var(--kit-surface-sunken); }
+
+.find { padding: var(--kit-space-12) var(--kit-space-16); display: grid; gap: var(--kit-space-8); }
+/* Search and filters are kit fields; at touch height so they line up with the Search button. */
+.find .kit-field__input { min-block-size: 2.75rem; }
+/* iOS zooms the page when a focused input's text is under 16px; on a touch screen the shelf's fields use 16px. */
+@media (pointer: coarse) { .kit-field__input { font-size: 16px; } }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--kit-space-8); align-items: center; }
+.filters .clear { align-self: center; padding: 0 var(--kit-space-8); }
+@media (min-width: 760px) {
+  .find { grid-template-columns: minmax(220px, 1fr) auto; align-items: center; }
+  .filters { grid-template-columns: repeat(4, minmax(0, 140px)) auto auto; }
+}
+
+.batch {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--kit-space-12);
+  padding: var(--kit-space-8) var(--kit-space-16);
+  position: sticky; top: 0; z-index: 2;
+  background: var(--kit-surface-canvas);
+  border-bottom: 1px solid var(--kit-border-default);
+}
+
+/* rows */
+.list { list-style: none; margin: 0 auto; padding: 0; }
+.row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--kit-space-12);
+  padding: var(--kit-space-12) var(--kit-space-16);
+  border-bottom: 1px solid var(--kit-border-default);
+  background: var(--kit-surface-canvas);
+  touch-action: pan-y;
+  transition: transform 160ms ease, opacity 160ms ease, background 120ms;
+  position: relative;
+}
+.row.cur { background: var(--kit-surface-selected); box-shadow: inset 3px 0 0 var(--kit-action-primary); }
+.row.swipe-keep { background: var(--kit-status-ok-bg); }
+.row.swipe-toss { background: var(--kit-status-danger-bg); }
+.row.gone { opacity: 0; transform: translateX(var(--gone-x, 0)); }
+.row details { min-width: 0; }
+.row summary { list-style: none; cursor: pointer; display: grid; gap: var(--kit-space-4); }
+.row summary::-webkit-details-marker { display: none; }
+.line1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--kit-space-4) var(--kit-space-8); }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.title .path { font-weight: 400; color: var(--kit-text-muted); }
+.tp {
+  font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--kit-text-muted); border: 1px dotted var(--kit-border-default); padding: 0 4px; white-space: nowrap;
+}
+.meta { font-size: 12px; color: var(--kit-text-muted); }
+.meta .who { color: var(--kit-text-primary); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--kit-space-4); }
+.chip { font: 11px/1.6 var(--kit-font-data); padding: 0 6px; background: var(--kit-surface-sunken); }
+.why { font-size: 13px; color: var(--kit-text-muted); }
+.why .tp { margin-right: var(--kit-space-4); }
+.badge { font-size: 11px; padding: 0 4px; }
+.badge.priv { background: var(--kit-status-warn-bg); color: var(--kit-status-warn-text); }
+.st-kept { background: var(--kit-status-ok-bg); color: var(--kit-status-ok-text); }
+.st-tossed { background: var(--kit-status-danger-bg); color: var(--kit-status-danger-text); }
+.st-suggested { background: var(--kit-status-info-bg); color: var(--kit-status-info-text); }
+
+.more { padding-top: var(--kit-space-12); display: grid; gap: var(--kit-space-8); }
+.more p { margin: 0; }
+.more h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--kit-text-muted); margin: var(--kit-space-4) 0 0; }
+.desc .tp { margin-left: var(--kit-space-4); }
+.idea { white-space: pre-wrap; }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kit-space-8); }
+.notes .note { margin: 2px 0 0; padding-left: var(--kit-space-8); border-left: 2px solid var(--kit-border-default); white-space: pre-wrap; overflow-wrap: anywhere; }
+.link a, .link span { overflow-wrap: anywhere; }
+.toggle { justify-self: start; }
+.toggle[aria-pressed="true"] { background: var(--kit-status-warn-bg); }
+
+.acts { display: flex; flex-direction: column; gap: var(--kit-space-8); }
+.acts form { margin: 0; }
+.acts .kit-button { width: 100%; min-width: 72px; }
+@media (min-width: 760px) {
+  .acts { flex-direction: row; align-items: flex-start; }
+  .acts .kit-button { min-width: 96px; }
+}
+
+.empty { padding: var(--kit-space-32) var(--kit-space-16); color: var(--kit-text-muted); }
+.next { padding: var(--kit-space-24) var(--kit-space-16); }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--kit-space-16) + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 32px));
+  display: flex; align-items: center; justify-content: space-between; gap: var(--kit-space-12);
+  padding: var(--kit-space-8) var(--kit-space-8) var(--kit-space-8) var(--kit-space-16);
+  background: var(--kit-text-primary); color: var(--kit-surface-canvas);
+  z-index: 10;
+}
+/* The toast is inverted (text color on canvas), so its kit button's strong border is the canvas color. */
+.toast .kit-button { border-color: var(--kit-surface-canvas); color: inherit; }
+.toast kbd { color: inherit; border-color: currentColor; }
+.toast[hidden] { display: none; }
+
+.keys { padding: var(--kit-space-16); font-size: 12px; color: var(--kit-text-muted); }
+.keys kbd { margin: 0 2px; }
+
+@media (prefers-reduced-motion: reduce) { .row { transition: none; } }
+
+/* boards and the janitor's proposal (spec part 10) */
+.proposal, .boards, .sub { max-width: 960px; margin-left: auto; margin-right: auto; }
+.proposal {
+  margin-top: var(--kit-space-12);
+  padding: var(--kit-space-16);
+  background: var(--kit-surface-raised);
+  border: 1px solid var(--kit-border-strong);
+  border-left: 3px solid var(--kit-action-primary);
+  display: grid; gap: var(--kit-space-12);
+}
+@media (min-width: 992px) { .proposal { border-radius: var(--kit-radius-control); } }
+.proposal h2 { font-size: 17px; line-height: 1.3; margin: 0; }
+.prop-head { display: grid; gap: var(--kit-space-4); }
+.prop-head p { margin: 0; }
+.eyebrow { font: 12px/1.4 var(--kit-font-data); color: var(--kit-text-muted); }
+.eyebrow .who, .meta .who { color: var(--kit-text-primary); }
+.prop-note { padding-left: var(--kit-space-8); border-left: 2px solid var(--kit-border-default); white-space: pre-wrap; overflow-wrap: anywhere; }
+.prop-boards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kit-space-8); }
+@media (min-width: 760px) { .prop-boards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } }
+.pb, .board { display: grid; align-content: start; gap: var(--kit-space-4); padding: var(--kit-space-12); background: var(--kit-surface-canvas); border: 1px solid var(--kit-border-default); min-width: 0; }
+.pb-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--kit-space-8); }
+.pb h3, .board h3 { font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+.pb-head .n { font: 12px/1 var(--kit-font-data); padding: 3px 6px; background: var(--kit-surface-sunken); white-space: nowrap; }
+.pb-int { margin: 0; color: var(--kit-text-muted); overflow-wrap: anywhere; }
+.pb-ex { margin: var(--kit-space-4) 0 0; padding-left: var(--kit-space-16); font-size: 13px; display: grid; gap: 2px; }
+.pb-ex li { overflow-wrap: anywhere; }
+.pb-ex .path { color: var(--kit-text-muted); }
+.prop-more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--kit-action-text); }
+.prop-more .prop-boards { margin-top: var(--kit-space-8); }
+.prop-acts { display: flex; gap: var(--kit-space-8); }
+.prop-acts form { margin: 0; flex: 1; }
+.prop-acts .kit-button { width: 100%; }
+@media (min-width: 760px) { .prop-acts form { flex: 0 0 auto; } .prop-acts .kit-button { min-width: 160px; } }
+.boards { list-style: none; padding: var(--kit-space-12) var(--kit-space-16); margin-top: 0; margin-bottom: 0; display: grid; gap: var(--kit-space-8); }
+@media (min-width: 760px) { .boards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } }
+.board.archived { opacity: 0.75; }
+.board .meta { margin: 0; }
+.sub { font-size: 13px; margin-top: var(--kit-space-16); margin-bottom: 0; color: var(--kit-text-muted); }
+.bchip { text-decoration: none; color: var(--kit-text-primary); border: 1px solid var(--kit-border-default); background: transparent; }
+/* five filters with the board: the search field takes its own row so none is cut short */
+@media (min-width: 760px) { .find { grid-template-columns: 1fr; } .filters { grid-template-columns: repeat(5, minmax(0, 1fr)) auto auto; } }
+
+/* a page (APP-72): an agent's report, its Markdown rendered server-side (markdown.ts). A reading column; wide tables and
+   code scroll sideways inside their own box, so the page itself never does. */
+.page-report { padding-bottom: var(--kit-space-32); }
+.page-report .bar { max-width: 760px; }
+.report { max-width: 760px; margin: 0 auto; padding: var(--kit-space-16); min-width: 0; }
+.report h1 { font-size: 22px; line-height: 1.25; margin: var(--kit-space-4) 0 var(--kit-space-8); overflow-wrap: anywhere; }
+.report .eyebrow { margin: 0; }
+.report .eyebrow a { color: var(--kit-action-text); }
+.report .tp-line { margin: 0 0 var(--kit-space-16); font-size: 12px; color: var(--kit-text-muted); }
+.report .tp-line .tp { margin-right: var(--kit-space-4); }
+.md { font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; min-width: 0; }
+.md > :first-child { margin-top: 0; }
+.md h2, .md h3, .md h4, .md h5, .md h6 { line-height: 1.3; margin: var(--kit-space-24) 0 var(--kit-space-8); }
+.md h2 { font-size: 18px; padding-bottom: var(--kit-space-4); border-bottom: 1px solid var(--kit-border-default); }
+.md h3 { font-size: 16px; }
+.md h4, .md h5, .md h6 { font-size: 14px; }
+.md p, .md ul, .md ol, .md blockquote, .md pre, .md .table { margin: 0 0 var(--kit-space-12); }
+.md ul, .md ol { padding-left: var(--kit-space-24); }
+.md li > ul, .md li > ol { margin: var(--kit-space-4) 0 0; }
+.md li + li { margin-top: var(--kit-space-4); }
+.md .task { font-family: var(--kit-font-data); }
+.md blockquote { padding: 0 var(--kit-space-12); border-left: 3px solid var(--kit-border-strong); color: var(--kit-text-muted); }
+.md code { font: 0.9em/1.4 var(--kit-font-data); background: var(--kit-surface-sunken); padding: 1px 4px; }
+.md pre { background: var(--kit-surface-sunken); padding: var(--kit-space-12); overflow-x: auto; border: 1px solid var(--kit-border-default); }
+.md pre code { background: none; padding: 0; font-size: 13px; line-height: 1.5; white-space: pre; overflow-wrap: normal; }
+.md hr { border: 0; border-top: 1px solid var(--kit-border-default); margin: var(--kit-space-24) 0; }
+.md .table { overflow-x: auto; border: 1px solid var(--kit-border-default); }
+/* Columns take their natural width (a cell wraps past 28em) and the box scrolls sideways, so no column is squeezed into a
+   tall sliver on a phone. */
+.md table { border-collapse: collapse; width: max-content; min-width: 100%; font-size: 14px; }
+.md td { max-width: 28em; }
+.md th, .md td { text-align: left; vertical-align: top; padding: var(--kit-space-8) var(--kit-space-12); border-bottom: 1px solid var(--kit-border-default); overflow-wrap: normal; }
+.md th { background: var(--kit-surface-sunken); font-weight: 600; white-space: nowrap; }
+.md tr:last-child td { border-bottom: 0; }
+.md [data-align="right"] { text-align: right; }
+.md [data-align="center"] { text-align: center; }
+.md img { display: block; max-width: 100%; height: auto; border: 1px solid var(--kit-border-default); margin: var(--kit-space-8) 0; }
+.md .img-off { font-size: 12px; color: var(--kit-text-muted); }
+.md a { overflow-wrap: anywhere; }
+@media (min-width: 760px) { .report { padding-top: var(--kit-space-24); } .report h1 { font-size: 26px; } }
+
+/* Digest failures use a small native disclosure beside the existing shelf notices. */
+.digest-note { margin: var(--kit-space-16); color: var(--kit-text-primary); overflow-wrap: anywhere; }
+.digest-note summary { cursor: pointer; min-height: 44px; align-content: center; }
+.digest-note p { margin-block: var(--kit-space-8); }
+.digest-note a { color: var(--kit-action-primary); text-underline-offset: 0.2em; }
+.digest-note summary:focus-visible { outline: 2px solid var(--kit-action-primary); outline-offset: 2px; }
+
+.item-file { margin: 1rem 0; min-width: 0; }
+.item-file video, .item-file img { display: block; max-width: 100%; width: auto; max-height: 70vh; border-radius: var(--kit-radius-md, 8px); }
+.item-file figcaption { margin-top: .5rem; }

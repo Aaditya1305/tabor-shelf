@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_proposal_decide.result.schema.json",
+  "title": "ShelfProposalDecideResult",
+  "description": "The decided proposal; on approval, the new current boards, how many boards were archived, and how many of the proposal's item ids were gone from the shelf by then and so not filed.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal"],
+  "properties": {
+    "proposal": { "$ref": "../proposal.schema.json" },
+    "boards": { "type": "array", "maxItems": 20, "items": { "$ref": "../board.schema.json" } },
+    "archived": { "type": "integer", "minimum": 0 },
+    "missingItems": { "type": "integer", "minimum": 0 }
+  }
+}

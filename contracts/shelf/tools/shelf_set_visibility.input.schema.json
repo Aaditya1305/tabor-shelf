@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_set_visibility.input.schema.json",
+  "title": "ShelfSetVisibilityInput",
+  "description": "Owner key only: mark an item private (only the owner sees it) or shared again.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:owner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "visibility"],
+  "properties": {
+    "id": { "$ref": "../common.schema.json#/$defs/ulid", "description": "The item's id." },
+    "visibility": { "$ref": "../common.schema.json#/$defs/visibility", "description": "shared or private." }
+  }
+}

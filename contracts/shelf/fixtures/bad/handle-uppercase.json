@@ -1,0 +1,53 @@
+{
+  "id": "01JZ0000000000000000000002",
+  "kind": "link",
+  "state": "kept",
+  "review": {
+    "by": "owner",
+    "at": "2030-01-03T09:00:00Z"
+  },
+  "url": "https://x.com/sampleuser/status/1000000000000000001",
+  "urlKey": "0969fd256c465cacb7f194605f7afa3db051bbb8a9764550b9c879dd26c57bb8",
+  "title": "A sample post about agent memory",
+  "savers": [
+    {
+      "by": "researcher",
+      "at": "2030-01-02T11:00:00Z",
+      "for": []
+    },
+    {
+      "by": "writer",
+      "at": "2030-01-02T12:00:00Z",
+      "note": "Same idea as our shelf.",
+      "for": [
+        "kit-lead"
+      ]
+    }
+  ],
+  "visibility": "shared",
+  "enrichment": {
+    "state": "done",
+    "at": "2030-01-02T11:01:00Z",
+    "model": "sample-model-1"
+  },
+  "description": "A short sample post describing how a shared memory lets several agents find what a person saved.",
+  "classifiers": {
+    "type": "post",
+    "topics": [
+      "agents",
+      "productivity"
+    ],
+    "source": "x.com",
+    "why": "Saved as a reference for shared agent memory."
+  },
+  "tags": [
+    {
+      "handle": "Beta-lead",
+      "by": "writer",
+      "at": "2030-01-02T12:01:00Z",
+      "note": "For the shelf design."
+    }
+  ],
+  "createdAt": "2030-01-02T11:00:00Z",
+  "updatedAt": "2030-01-03T09:00:00Z"
+}

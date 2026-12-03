@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_recent.result.schema.json",
+  "title": "ShelfRecentResult",
+  "description": "Items, newest first.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "thirdParty"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "$ref": "../item.schema.json"
+      }
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many visible items match the filters, before the limit."
+    },
+    "thirdParty": {
+      "$ref": "../common.schema.json#/$defs/thirdParty"
+    }
+  }
+}

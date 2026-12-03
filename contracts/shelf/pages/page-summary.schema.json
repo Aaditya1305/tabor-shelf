@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/pages/page-summary.schema.json",
+  "title": "PageSummary",
+  "description": "Metadata returned for a typed page; never includes its body or bundle. Legacy report summaries retain their existing REST shape outside this typed contract.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "url",
+    "type",
+    "title",
+    "answer",
+    "provider",
+    "version",
+    "publishedAt",
+    "updatedAt",
+    "visibility"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../common.schema.json#/$defs/ulid"
+    },
+    "url": {
+      "$ref": "../common.schema.json#/$defs/url"
+    },
+    "type": {
+      "enum": [
+        "research",
+        "concept",
+        "comparison",
+        "prototype"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A short heading for a typed page.",
+      "maxLength": 120
+    },
+    "answer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The answer shown before the body. The store also requires nonblank text and at most three sentences.",
+      "maxLength": 400
+    },
+    "provider": {
+      "$ref": "page.schema.json#/$defs/provider"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "page.schema.json#/$defs/provider"
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "description": "For comparisons: page provider, then option providers, without repeats; omitted on other types."
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/ticketKey"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "publishedAt": {
+      "$ref": "../common.schema.json#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "../common.schema.json#/$defs/timestamp"
+    },
+    "republishedAt": {
+      "$ref": "../common.schema.json#/$defs/timestamp"
+    },
+    "visibility": {
+      "$ref": "../common.schema.json#/$defs/visibility"
+    }
+  }
+}

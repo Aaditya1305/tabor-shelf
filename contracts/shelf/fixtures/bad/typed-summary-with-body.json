@@ -1,0 +1,14 @@
+{
+  "provider": "codex",
+  "ticket": "APP-291",
+  "type": "research",
+  "title": "Where the sample reading flow slows down",
+  "answer": "A clear answer at the top helps readers find the decision. Keep the supporting evidence below it.",
+  "id": "01JZ0000000000000000000007",
+  "url": "https://example.com/p/01JZ0000000000000000000007",
+  "version": 1,
+  "publishedAt": "2030-01-05T09:00:00Z",
+  "updatedAt": "2030-01-05T09:00:00Z",
+  "visibility": "private",
+  "body": {}
+}

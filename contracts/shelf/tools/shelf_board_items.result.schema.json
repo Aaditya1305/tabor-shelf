@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_board_items.result.schema.json",
+  "title": "ShelfBoardItemsResult",
+  "description": "The board, its items newest first, and how many of its items this key may see before the limit.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["board", "items", "total", "thirdParty"],
+  "properties": {
+    "board": { "$ref": "../board.schema.json" },
+    "items": { "type": "array", "maxItems": 50, "items": { "$ref": "../item.schema.json" } },
+    "total": { "type": "integer", "minimum": 0 },
+    "thirdParty": { "$ref": "../common.schema.json#/$defs/thirdParty" }
+  }
+}

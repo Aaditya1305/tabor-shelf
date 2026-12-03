@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Save to Tabor</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { width: 340px; padding: 12px; }
+    .page { padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); }
+    .page-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .page-url { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip { padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+    .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+    .row .spacer { flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-title" id="title">…</div>
+    <div class="page-url muted" id="url"></div>
+  </div>
+  <label for="note">Note <span class="muted">(optional)</span></label>
+  <textarea id="note" maxlength="2000" placeholder="Why you're keeping it"></textarea>
+  <label>For</label>
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <button class="primary" id="save" type="button">Save</button>
+    <span class="hint">Enter saves · Shift+Enter new line · Esc closes</span>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="hint" id="queue"></div>
+  <div class="row"><span class="spacer"></span><a href="#" id="options" class="hint">Options</a></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

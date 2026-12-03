@@ -1,0 +1,20 @@
+{
+  "boards": [
+    {
+      "name": "Motion references",
+      "intention": "Easing curves, transitions and timing studies.",
+      "itemIds": [
+        "01JZ0000000000000000000001",
+        "01JZ0000000000000000000002"
+      ]
+    },
+    {
+      "name": "Hiring research",
+      "intention": "Hiring and job search notes.",
+      "itemIds": [
+        "01JZ0000000000000000000003"
+      ]
+    }
+  ],
+  "note": "Split the old design board in two; motion has grown."
+}

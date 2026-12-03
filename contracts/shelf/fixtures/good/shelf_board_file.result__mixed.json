@@ -1,0 +1,15 @@
+{
+  "board": {
+    "id": "01JZ00000000000000000B0001",
+    "name": "Motion references"
+  },
+  "changed": [
+    "01JZ0000000000000000000001"
+  ],
+  "skipped": [
+    {
+      "id": "01JZ0000000000000000000002",
+      "reason": "already-filed"
+    }
+  ]
+}

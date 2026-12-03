@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_upload_link.result.schema.json",
+  "title": "ShelfUploadLinkResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "uploadUrl",
+    "expiresAt",
+    "curl"
+  ],
+  "properties": {
+    "uploadUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "curl": {
+      "type": "string"
+    }
+  },
+  "x-schemaVersion": 1
+}

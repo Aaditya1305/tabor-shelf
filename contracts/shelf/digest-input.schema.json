@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/digest-input.schema.json",
+  "title": "DigestInput",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "digestVersion",
+    "model",
+    "fps",
+    "tokens",
+    "seconds",
+    "sourceAccess",
+    "hook",
+    "beats",
+    "onScreenText",
+    "format",
+    "whyItWorks",
+    "transcript"
+  ],
+  "properties": {
+    "digestVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "fps": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "sourceAccess": {
+      "enum": [
+        "watched",
+        "audio",
+        "captions",
+        "metadata"
+      ]
+    },
+    "hook": {
+      "$ref": "digest-content.schema.json#/properties/hook"
+    },
+    "beats": {
+      "$ref": "digest-content.schema.json#/properties/beats"
+    },
+    "onScreenText": {
+      "$ref": "digest-content.schema.json#/properties/onScreenText"
+    },
+    "format": {
+      "$ref": "digest-content.schema.json#/properties/format"
+    },
+    "whyItWorks": {
+      "$ref": "digest-content.schema.json#/properties/whyItWorks"
+    },
+    "transcript": {
+      "$ref": "digest-content.schema.json#/properties/transcript"
+    }
+  },
+  "description": "One generated log. fps null means unknown. tokens is total model usage; seconds is video duration. Times need not coincide with cuts."
+}

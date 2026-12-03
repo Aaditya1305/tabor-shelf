@@ -1,0 +1,6 @@
+{
+  "title": "Builder report: sample feature",
+  "body": "## Done\n\n- Built the sample part.\n- Tests: 12 passing.\n\n| Check | Result |\n|---|---|\n| typecheck | green |\n\nSee [the sample](https://example.com/sample).",
+  "ticket": "APP-289",
+  "images": ["https://example.com/shot-390.png"]
+}

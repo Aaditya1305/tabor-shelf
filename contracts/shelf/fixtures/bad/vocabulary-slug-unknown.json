@@ -1,0 +1,14 @@
+{
+  "types": [
+    {
+      "slug": "post",
+      "meaning": "A post."
+    }
+  ],
+  "topics": [
+    {
+      "slug": "cooking",
+      "meaning": "Food."
+    }
+  ]
+}

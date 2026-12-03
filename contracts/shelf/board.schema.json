@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/board.schema.json",
+  "title": "ShelfBoard",
+  "description": "One board on the shared shelf (spec part 10): a named group of items with an intention. Boards come only from a board set the owner approved; the janitor agent proposed the set and files new items into its boards. name and intention are the janitor's words. itemCount counts only the items the reading key may see.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "intention", "createdAt", "createdBy", "access", "itemCount"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/ulid" },
+    "name": { "$ref": "common.schema.json#/$defs/boardName" },
+    "intention": { "$ref": "common.schema.json#/$defs/boardIntention" },
+    "createdAt": { "$ref": "common.schema.json#/$defs/timestamp", "description": "When the owner's approval made the board." },
+    "createdBy": { "$ref": "common.schema.json#/$defs/handle", "description": "The handle that proposed the board (the janitor)." },
+    "access": {
+      "title": "BoardAccess",
+      "description": "Who may see the board. open: every key that reads the shelf. restricted: the owner and the handles listed. Only the owner changes it. A board the key may not see is never listed or named to it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "handles"],
+      "properties": {
+        "mode": { "enum": ["open", "restricted"] },
+        "handles": { "$ref": "common.schema.json#/$defs/handles", "description": "restricted only: the handles that may see it. Empty when open." }
+      }
+    },
+    "itemCount": { "type": "integer", "minimum": 0, "description": "The board's items this key may see (suggested and kept; a non-owner never counts a private or tossed item)." },
+    "proposalId": { "$ref": "common.schema.json#/$defs/ulid", "description": "The approved proposal the board came from." },
+    "generation": { "type": "integer", "minimum": 1, "description": "Which approved board set it belongs to: 1 for the first approval, counting up." },
+    "archivedAt": { "$ref": "common.schema.json#/$defs/timestamp", "description": "Set when a later approved set replaced this one. An archived board is kept with its items, never deleted, and only the owner sees it." }
+  }
+}

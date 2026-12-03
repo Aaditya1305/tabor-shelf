@@ -1,0 +1,6 @@
+{
+  "id": "SYNTHETIC0000000000000REF02",
+  "duration": 12,
+  "cuts": { "detector": "ffmpeg-scene", "settings": "select='gt(scene,0.3)'", "times": [] },
+  "transcript": { "source": "none" }
+}

@@ -1,0 +1,18 @@
+# Only what the image needs goes in the build context. Source, schemas and assets must stay in.
+.git
+.github
+node_modules
+**/node_modules
+models
+data
+*.db
+*.db-wal
+*.db-shm
+.env*
+*.key
+docs
+test
+clients
+experiments
+README.md
+CLAUDE.md

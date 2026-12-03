@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_save_many.result.schema.json",
+  "title": "ShelfSaveManyResult",
+  "description": "One result per entry, in order. An entry whose link is on the shelf in a form your key may not see answers an echo of your own save (outcome created, no id), as shelf_save does.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "results",
+    "thirdParty"
+  ],
+  "properties": {
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "title": "ShelfSaveManyEntryResult",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "ok"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99,
+            "description": "The entry's position in items, from 0."
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "outcome": {
+            "enum": [
+              "created",
+              "added-saver",
+              "already-saved"
+            ]
+          },
+          "item": {
+            "$ref": "../item.schema.json"
+          },
+          "echo": {
+            "$ref": "../common.schema.json#/$defs/saveEcho"
+          },
+          "mentions": {
+            "$ref": "../common.schema.json#/$defs/mentions"
+          },
+          "error": {
+            "$ref": "../common.schema.json#/$defs/saveError"
+          }
+        }
+      }
+    },
+    "importRun": {
+      "$ref": "../common.schema.json#/$defs/ulid",
+      "description": "The import run the saves went into, when they were made on the owner's behalf."
+    },
+    "thirdParty": {
+      "$ref": "../common.schema.json#/$defs/thirdParty"
+    }
+  }
+}

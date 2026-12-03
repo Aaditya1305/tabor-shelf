@@ -1,0 +1,27 @@
+{
+  "provider": "codex",
+  "ticket": "APP-291",
+  "type": "research",
+  "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "answer": "A clear answer at the top helps readers find the decision. Keep the supporting evidence below it.",
+  "body": {
+    "findings": [
+      {
+        "claim": "The answer is easier to find when it comes first.",
+        "evidence": "In a synthetic walkthrough, all six readers found the decision before opening a source.",
+        "source": 0
+      },
+      {
+        "claim": "The narrow screen needs the same order.",
+        "evidence": "The phone layout keeps the answer, evidence and uncertainty in a single reading path."
+      }
+    ],
+    "unknowns": "This sample does not measure real reader behavior or the quality of future reports.",
+    "sources": [
+      {
+        "title": "Synthetic reading notes",
+        "url": "https://example.com/reading-notes"
+      }
+    ]
+  }
+}

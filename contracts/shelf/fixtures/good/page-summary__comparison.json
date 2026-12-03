@@ -1,0 +1,17 @@
+{
+  "provider": "codex",
+  "ticket": "APP-291",
+  "type": "comparison",
+  "title": "Two ways to show the same decision",
+  "answer": "Answer first gives readers a shorter path to the decision.",
+  "id": "01JZ0000000000000000000007",
+  "url": "https://example.com/p/01JZ0000000000000000000007",
+  "version": 1,
+  "publishedAt": "2030-01-05T09:00:00Z",
+  "updatedAt": "2030-01-05T09:00:00Z",
+  "visibility": "private",
+  "providers": [
+    "codex",
+    "gemini"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_board_propose.input.schema.json",
+  "title": "ShelfBoardProposeInput",
+  "description": "The janitor's tool (shelf:curate): propose a fresh board set for the whole shelf, from what is really on it. The set waits for the owner's one approval; nothing changes before that. A proposal can't be edited: send a new one, which supersedes any older pending proposal. 1 to 20 boards, each with a name (unique, ignoring case), an intention and the ids of the items to file in it, at most 2000 ids in all; every id must be an item this key can see.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:curate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["boards"],
+  "properties": {
+    "boards": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "description": "The boards of the set, in the order to show them.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "intention", "itemIds"],
+        "properties": {
+          "name": { "$ref": "../common.schema.json#/$defs/boardName", "description": "The board's name, 1 to 60 characters." },
+          "intention": { "$ref": "../common.schema.json#/$defs/boardIntention", "description": "What the board is for, 1 to 300 characters." },
+          "itemIds": {
+            "type": "array",
+            "maxItems": 2000,
+            "uniqueItems": true,
+            "items": { "$ref": "../common.schema.json#/$defs/ulid" },
+            "description": "The items to file in it on approval."
+          }
+        }
+      }
+    },
+    "note": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "A note to the owner on the set as a whole: what changed and why." }
+  }
+}

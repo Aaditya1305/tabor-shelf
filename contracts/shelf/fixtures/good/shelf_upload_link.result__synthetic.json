@@ -1,0 +1,5 @@
+{
+  "uploadUrl": "https://example.com/v1/items/01J00000000000000000000000/files/upload/synthetic",
+  "expiresAt": "2026-12-03T12:15:00Z",
+  "curl": "curl --fail --request PUT --data-binary @file 'https://example.com/synthetic'"
+}

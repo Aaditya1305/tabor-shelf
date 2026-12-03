@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_board_propose.result.schema.json",
+  "title": "ShelfBoardProposeResult",
+  "description": "The new proposal, pending, and the ids of older pending proposals it superseded.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal", "superseded"],
+  "properties": {
+    "proposal": { "$ref": "../proposal.schema.json" },
+    "superseded": { "type": "array", "maxItems": 500, "items": { "$ref": "../common.schema.json#/$defs/ulid" } }
+  }
+}

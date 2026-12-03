@@ -1,0 +1,15 @@
+{
+  "id": "01JZ00000000000000000B0009",
+  "name": "Old motion",
+  "intention": "An earlier set's motion board, kept.",
+  "createdAt": "2030-02-01T10:00:00Z",
+  "createdBy": "janitor",
+  "access": {
+    "mode": "open",
+    "handles": []
+  },
+  "itemCount": 3,
+  "proposalId": "01JZ00000000000000000P0001",
+  "generation": 1,
+  "archivedAt": "2030-03-01T10:00:00Z"
+}

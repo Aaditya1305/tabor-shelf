@@ -1,0 +1,6 @@
+{
+  "itemId": "01M8R0Y3FPD3SCJPAHEJXTWXQ5",
+  "state": "failed",
+  "attempts": 3,
+  "failureReason": "lease-expired"
+}

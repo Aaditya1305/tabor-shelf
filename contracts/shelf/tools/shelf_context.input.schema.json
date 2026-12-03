@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_context.input.schema.json",
+  "title": "ShelfContextInput",
+  "description": "A compact taste pack to load before you start work: the owner's kept items only (never suggestions), each with its title, link, description, why it was saved, topics, who saved it and the owner's own notes. Narrow it by topic or words; for puts items meant for or tagged to that handle first.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:read",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "topic": {
+      "$ref": "../common.schema.json#/$defs/topic",
+      "description": "Only items with this topic (see shelf_vocabulary)."
+    },
+    "q": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "Words for what the work is about; ranks by word and meaning. Leave it out for the newest kept items."
+    },
+    "for": {
+      "$ref": "../common.schema.json#/$defs/handle",
+      "description": "The handle the pack is for: items saved for it or tagged to it come first."
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 40,
+      "default": 20,
+      "description": "At most this many items. Default 20."
+    },
+    "includeDigest": {
+      "type": "boolean",
+      "default": false,
+      "description": "Include versioned hook, beats and transcript with provenance and thirdParty markings. Omit for the compact taste pack."
+    }
+  }
+}

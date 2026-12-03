@@ -1,0 +1,6 @@
+{
+  "keys": [
+    { "name": "owner", "handle": "owner", "scopes": ["shelf:read", "shelf:write", "shelf:owner"], "createdAt": "2026-11-01T10:00:00.000Z", "revoked": false, "lastUsedAt": "2026-11-29T18:30:00.000Z", "callsLast7d": 42, "citedWorkLast7d": 3 },
+    { "name": "sample-lead", "handle": "sample-lead", "scopes": ["shelf:read"], "createdAt": "2026-11-02T10:00:00.000Z", "revoked": true, "lastUsedAt": null, "callsLast7d": 0 }
+  ]
+}

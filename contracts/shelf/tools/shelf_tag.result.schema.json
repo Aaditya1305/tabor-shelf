@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_tag.result.schema.json",
+  "title": "ShelfTagResult",
+  "description": "The item after tagging, which handles were newly tagged, and the mentions.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item", "added", "mentions", "thirdParty"],
+  "properties": {
+    "item": { "$ref": "../item.schema.json" },
+    "added": { "$ref": "../common.schema.json#/$defs/handles", "description": "Handles tagged by this call; a handle already tagged is left out." },
+    "mentions": { "$ref": "../common.schema.json#/$defs/mentions" },
+    "thirdParty": { "$ref": "../common.schema.json#/$defs/thirdParty" }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_get.result.schema.json",
+  "title": "ShelfGetResult",
+  "description": "The item, or notFound: true when no item with that id is visible to this key.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["thirdParty"],
+  "properties": {
+    "item": { "$ref": "../item.schema.json" },
+    "id": { "$ref": "../common.schema.json#/$defs/ulid" },
+    "notFound": { "const": true },
+    "thirdParty": { "$ref": "../common.schema.json#/$defs/thirdParty" }
+  },
+  "oneOf": [
+    { "required": ["item"], "properties": { "notFound": false, "id": false } },
+    { "required": ["id", "notFound"], "properties": { "item": false } }
+  ]
+}

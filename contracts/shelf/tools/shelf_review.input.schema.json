@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_review.input.schema.json",
+  "title": "ShelfReviewInput",
+  "description": "Owner key only: keep or toss items in review. Keep moves suggested or tossed items to kept; toss moves suggested or kept items to tossed. Up to 100 ids at once.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:owner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ids",
+    "action"
+  ],
+  "properties": {
+    "ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/ulid"
+      },
+      "description": "The items' ids (1 to 100)."
+    },
+    "action": {
+      "enum": [
+        "keep",
+        "toss"
+      ],
+      "description": "keep or toss."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "url": "https://example.com/a",
+      "note": "First."
+    },
+    {
+      "text": "An idea about springy easing.",
+      "for": [
+        "writer"
+      ]
+    }
+  ]
+}

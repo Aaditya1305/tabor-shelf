@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Save to Tabor",
+  "version": "0.1.0",
+  "description": "Save the page, a link or a selection to the Tabor shelf in one gesture.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "storage", "scripting", "contextMenus", "alarms"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Save to Tabor", "default_popup": "popup.html" },
+  "options_page": "options.html",
+  "commands": {
+    "save-to-tabor": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Save this page to Tabor"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "provider": "codex",
+  "ticket": "APP-291",
+  "type": "concept",
+  "title": "A reading path with a clear next step",
+  "answer": "Show the current step and keep the next action close to the answer.",
+  "id": "01JZ0000000000000000000007",
+  "url": "https://example.com/p/01JZ0000000000000000000007",
+  "version": 1,
+  "publishedAt": "2030-01-05T09:00:00Z",
+  "updatedAt": "2030-01-05T09:00:00Z",
+  "visibility": "private"
+}

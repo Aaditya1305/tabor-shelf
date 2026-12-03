@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_keys.result.schema.json",
+  "title": "ShelfKeysResult",
+  "description": "Each key's name, handle, scopes, creation time, whether it is revoked, its last audited call, its calls in the last 7 days, from the keys and audit tables, and the distinct pieces of work it cited in the last 7 days, from the citations table. Never a key or its hash; the shelf's own words only, so there is no thirdParty block.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["keys"],
+  "properties": {
+    "keys": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "title": "ShelfKeyUsage",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "handle", "scopes", "createdAt", "revoked", "lastUsedAt", "callsLast7d"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$", "description": "The key's name (one per agent)." },
+          "handle": { "$ref": "../common.schema.json#/$defs/handle" },
+          "scopes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": { "type": "string", "pattern": "^shelf:[a-z][a-z0-9:-]{1,63}$" }
+          },
+          "createdAt": { "$ref": "../common.schema.json#/$defs/timestamp" },
+          "revoked": { "type": "boolean" },
+          "lastUsedAt": {
+            "description": "The time of the key's newest audit row, or null when it has never made a call.",
+            "oneOf": [{ "$ref": "../common.schema.json#/$defs/timestamp" }, { "type": "null" }]
+          },
+          "callsLast7d": { "type": "integer", "minimum": 0, "description": "Audit rows for the key in the 7 days before the call." },
+          "citedWorkLast7d": { "type": "integer", "minimum": 0, "description": "Distinct pieces of work (a ticket, a URL, or the two together, as shelf_cite named them) this key cited shelf items for in the 7 days before the call, from the citations table. 0 when the shelf has no citations table. Added within v1, so an older shelf may leave it out." }
+        }
+      }
+    }
+  }
+}

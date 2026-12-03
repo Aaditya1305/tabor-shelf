@@ -1,0 +1,15 @@
+{
+  "provider": "codex",
+  "ticket": "APP-291",
+  "type": "prototype",
+  "title": "Try the next step in place",
+  "answer": "Read the answer, then advance through the sample steps without losing your place.",
+  "body": {
+    "tryThis": [
+      "Press Next to advance to the second step.",
+      "Switch between Phone and Desk to compare the reading width."
+    ],
+    "answers": "Can one visible step keep a short reading task understandable?",
+    "bundle": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{margin:0;padding:24px;background:var(--kit-surface-canvas);color:var(--kit-text-primary);font:16px/1.6 monospace}h1{font-size:26px}button{padding:12px 20px;background:var(--kit-action-primary);color:var(--kit-text-on-action);border:0;font:inherit}</style></head><body><p>Sample reading flow</p><h1 id=\"step\">Step 1: read the answer</h1><p>The next action stays in this frame.</p><button onclick=\"document.getElementById('step').textContent='Step 2: review the evidence'\">Next</button></body></html>"
+  }
+}

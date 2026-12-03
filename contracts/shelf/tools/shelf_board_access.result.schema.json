@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_board_access.result.schema.json",
+  "title": "ShelfBoardAccessResult",
+  "description": "The board with its new access, and whether anything changed.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["board", "changed"],
+  "properties": {
+    "board": { "$ref": "../board.schema.json" },
+    "changed": { "type": "boolean" }
+  }
+}

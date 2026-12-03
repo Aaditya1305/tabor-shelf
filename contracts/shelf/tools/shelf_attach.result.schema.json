@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_attach.result.schema.json",
+  "title": "ShelfAttachResult",
+  "$ref": "../file.schema.json",
+  "x-schemaVersion": 1
+}

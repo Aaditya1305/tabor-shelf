@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/proposal.schema.json",
+  "title": "ShelfBoardProposal",
+  "description": "A board set the janitor agent proposed (spec part 10). A proposal is an immutable version: its boards, items and note never change after it is made, so the owner's approval refers to exactly what he saw. Only its state moves, once, out of pending.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "createdAt", "createdBy", "state", "boards"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/ulid" },
+    "version": { "type": "integer", "minimum": 1, "description": "1 for the first proposal on the shelf, counting up." },
+    "createdAt": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "createdBy": { "$ref": "common.schema.json#/$defs/handle", "description": "The handle that proposed it (the janitor)." },
+    "state": { "$ref": "common.schema.json#/$defs/proposalState" },
+    "boards": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "title": "ShelfProposedBoard",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "intention", "itemIds"],
+        "properties": {
+          "name": { "$ref": "common.schema.json#/$defs/boardName" },
+          "intention": { "$ref": "common.schema.json#/$defs/boardIntention" },
+          "itemIds": {
+            "type": "array",
+            "maxItems": 2000,
+            "uniqueItems": true,
+            "items": { "$ref": "common.schema.json#/$defs/ulid" },
+            "description": "The items to file in the board on approval. A key other than the owner's sees only the ids it may still see."
+          }
+        }
+      }
+    },
+    "note": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "The janitor's note on the set as a whole." },
+    "decided": {
+      "title": "ShelfProposalDecision",
+      "description": "Who moved it out of pending, and when: the owner for approved and rejected; for superseded, the handle whose proposal or approval replaced it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "at"],
+      "properties": {
+        "by": { "$ref": "common.schema.json#/$defs/handle" },
+        "at": { "$ref": "common.schema.json#/$defs/timestamp" }
+      }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "state": { "const": "pending" } }, "required": ["state"] }, "then": { "properties": { "decided": false } } },
+    { "if": { "properties": { "state": { "enum": ["approved", "rejected", "superseded"] } }, "required": ["state"] }, "then": { "required": ["decided"] } }
+  ]
+}

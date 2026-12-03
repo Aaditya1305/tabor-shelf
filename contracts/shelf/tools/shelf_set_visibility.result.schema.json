@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_set_visibility.result.schema.json",
+  "title": "ShelfSetVisibilityResult",
+  "description": "The item after the change, and whether anything changed.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item", "changed", "thirdParty"],
+  "properties": {
+    "item": { "$ref": "../item.schema.json" },
+    "changed": { "type": "boolean", "description": "false when the item already had that visibility." },
+    "thirdParty": { "$ref": "../common.schema.json#/$defs/thirdParty" }
+  }
+}

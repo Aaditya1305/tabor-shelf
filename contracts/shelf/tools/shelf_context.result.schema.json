@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_context.result.schema.json",
+  "title": "ShelfContextResult",
+  "description": "Kept items, compact. title, description and why hold other people's words or were generated from them; they are listed in thirdParty.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "thirdParty"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "title": "ShelfContextItem",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "topics",
+          "savedBy",
+          "celloNotes"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "../common.schema.json#/$defs/ulid"
+          },
+          "kind": {
+            "$ref": "../common.schema.json#/$defs/kind"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Third-party: the page or post title as fetched."
+          },
+          "url": {
+            "$ref": "../common.schema.json#/$defs/url"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "description": "Ideas only: the idea in its saver's words."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Generated from the item's content."
+          },
+          "type": {
+            "$ref": "../common.schema.json#/$defs/type"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Generated: why it was saved."
+          },
+          "topics": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "$ref": "../common.schema.json#/$defs/topic"
+            }
+          },
+          "savedBy": {
+            "$ref": "../common.schema.json#/$defs/handles",
+            "description": "Who saved it."
+          },
+          "celloNotes": {
+            "type": "array",
+            "maxItems": 40,
+            "items": {
+              "$ref": "../common.schema.json#/$defs/note"
+            },
+            "description": "The owner's own notes on it, from his saves and tags."
+          },
+          "digest": {
+            "$ref": "../digest.schema.json"
+          }
+        }
+      }
+    },
+    "thirdParty": {
+      "$ref": "../common.schema.json#/$defs/thirdParty"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_boards.result.schema.json",
+  "title": "ShelfBoardsResult",
+  "description": "The boards this key may see, current first in the approved order, then (owner, includeArchived) the archived ones, newest set first. Names and intentions are the janitor agent's words, so there is no thirdParty block.",
+  "x-schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["boards"],
+  "properties": {
+    "boards": { "type": "array", "maxItems": 500, "items": { "$ref": "../board.schema.json" } }
+  }
+}

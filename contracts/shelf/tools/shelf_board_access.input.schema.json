@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_board_access.input.schema.json",
+  "title": "ShelfBoardAccessInput",
+  "description": "Owner key only: open a current board to every key that reads the shelf, or restrict it to named handles. A restricted board is left out of every list, item and search for a key whose handle isn't named. A later approved set keeps a restriction on a board of the same name.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:owner",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["board", "mode"],
+  "properties": {
+    "board": { "$ref": "../common.schema.json#/$defs/boardSelector", "description": "The board's id, or a current board's name (ignoring case)." },
+    "mode": { "enum": ["open", "restricted"], "description": "open or restricted." },
+    "handles": { "$ref": "../common.schema.json#/$defs/handles", "description": "restricted only: the handles that may see it (may be empty: the owner alone)." }
+  }
+}

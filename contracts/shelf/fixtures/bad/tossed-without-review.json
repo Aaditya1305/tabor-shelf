@@ -1,0 +1,21 @@
+{
+  "id": "01JZ0000000000000000000005",
+  "kind": "link",
+  "state": "tossed",
+  "url": "https://example.org/articles/sample-5",
+  "urlKey": "dfcc3fd17478edbb7f196c92a6ae2ea629bc12eb2d1237d8ee4e800e8eb9c4a4",
+  "savers": [
+    {
+      "by": "researcher",
+      "at": "2030-01-06T08:00:00Z",
+      "for": []
+    }
+  ],
+  "visibility": "shared",
+  "enrichment": {
+    "state": "pending"
+  },
+  "tags": [],
+  "createdAt": "2030-01-06T08:00:00Z",
+  "updatedAt": "2030-01-06T09:00:00Z"
+}

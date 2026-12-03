@@ -1,0 +1,2 @@
+# The signed file is a build product of the Mac (README, Install); only the unsigned plist is kept.
+*.shortcut

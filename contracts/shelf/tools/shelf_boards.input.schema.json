@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_boards.input.schema.json",
+  "title": "ShelfBoardsInput",
+  "description": "The shelf's current boards (from the board set the owner approved), each with its intention, access and how many of its items this key may see. Restricted boards this key isn't listed on are left out. Open one with shelf_board_items, or pass its id or name as the board filter of shelf_search or shelf_recent.",
+  "x-schemaVersion": 1,
+  "x-scope": "shelf:read",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "includeArchived": { "type": "boolean", "default": false, "description": "Owner key only: also list the boards of earlier approved sets, archived and kept. Ignored for other keys." }
+  }
+}
