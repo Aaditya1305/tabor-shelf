@@ -8,6 +8,19 @@
   var baseMeta = document.querySelector('meta[name="base"]');
   var base = baseMeta ? baseMeta.getAttribute("content") || "" : ""; // "/shelf", or "" at the root
 
+  var copyConnect = document.getElementById("copy-connect");
+  if (copyConnect) copyConnect.addEventListener("click", async function () {
+    var status = document.getElementById("connect-status");
+    copyConnect.disabled = true;
+    copyConnect.setAttribute("aria-busy", "true");
+    status.textContent = "Copying…";
+    try {
+      await navigator.clipboard.writeText(document.getElementById("connect-command").textContent);
+      status.textContent = "Copied. Run the command, then ask your agent to save one thing.";
+    } catch (_) { status.textContent = "Copy failed. Select the command above and copy it."; }
+    finally { copyConnect.disabled = false; copyConnect.removeAttribute("aria-busy"); }
+  });
+
   var list = document.querySelector(".list");
   var toast = document.getElementById("toast");
   var toastMsg = document.getElementById("toast-msg");

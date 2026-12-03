@@ -14,9 +14,10 @@ scripts/install.sh
 ```
 
 The installer installs dependencies without dependency build scripts, creates `~/.local/share/tabor`, downloads
-the 23 MB MiniLM search model, mints an owner key into `owner.key` (mode 600), writes CLI settings into `env`,
+the 23 MB MiniLM search model, mints an owner key into `owner.key` and a limited agent key into `agent.key` (both mode 600),
+writes private runtime configuration into `.env` and CLI settings into `env`,
 then starts the server at `http://127.0.0.1:8787`. It prints only the key file's path. If the model download fails,
-search still matches words until the model becomes available. Running the installer again keeps your database and key.
+search still matches words until the model becomes available. Running the installer again keeps your database and keys; an existing `.env` is preserved.
 
 Leave this terminal open: Ctrl-C stops the server. Open a second terminal and enter the checkout for the next steps.
 `--no-start` does everything except start the server. Set `TABOR_HOME` to choose a data directory (otherwise
@@ -26,17 +27,25 @@ The installer refuses to start if the chosen port already answers.
 To restart later, use the line the installer prints, or:
 
 ```bash
-TABOR_DB=~/.local/share/tabor/shelf.db TABOR_MODEL_DIR=~/.local/share/tabor/models pnpm start
+pnpm start
+# With a custom data directory:
+# TABOR_HOME=/your/data/path pnpm start
 ```
 
-Data lives in `shelf.db` (SQLite, including page figures); `models/` is the model cache.
-Keep `owner.key` out of chats, screenshots and git. The current owner's handle is fixed at `owner`, so owner saves
-display that name even on your own installation. Optional file attachments use your own private bucket, described
-in [deploy.md](deploy.md).
+Data lives in `shelf.db` (SQLite, including page figures), attachments in `files/`, and the model in `models/`.
+Keep both key files out of chats, screenshots and git. The owner key can review and change everything;
+`agent.key` has only `shelf:read,shelf:write`. File attachments work on your own disk with no bucket account.
+Set `TABOR_FILES_DIR` to move the file directory (default `files/` beside the database); set `TABOR_FILES=off`
+to disable files. For a private bucket upgrade, see [deploy.md](deploy.md#optional-private-bucket-upgrade).
+
+Run `pnpm -s tabor doctor` while the shelf is running. It checks Node, pnpm, port, database, owner key,
+search model, storage write/read/delete and free space, MCP initialize and any public URL. Every line
+includes a fix, and red checks give exit code 1. A free port is healthy, but MCP needs a running shelf.
 
 ## Agent keys
 
-The owner key can review agent saves, mark items private and see tossed items. Give an agent only the scopes it needs:
+The owner key can review agent saves, mark items private and see tossed items. The installer already creates `agent.key` for your first agent and reuses it on reruns.
+Give each additional agent only the scopes it needs:
 
 ```bash
 umask 077
@@ -55,10 +64,10 @@ Sign in with `claude`, then add the shelf:
 
 ```bash
 claude mcp add --transport http tabor http://127.0.0.1:8787/mcp \
-  --header "Authorization: Bearer $(cat ~/.local/share/tabor/my-agent.key)"
+  --header "Authorization: Bearer $(cat ~/.local/share/tabor/agent.key)"
 ```
 
-Use `owner.key` instead when that agent needs owner access. The shell reads the file without printing it;
+Use `my-agent.key` for an additional key you minted, or `owner.key` when the client needs owner access. The shell reads the file without printing it;
 Claude Code stores the header in its config (`~/.claude.json` for local scope). Avoid project scope with a literal
 key in `.mcp.json`. `--scope user` makes the connection available in every project.
 Check `claude mcp list`; `/mcp` inside a session lists the shelf tools.
@@ -106,9 +115,22 @@ For a server, set `TABOR_SHELF_URL` to your HTTPS address and path instead.
 Ask your agent to save a link with a note and find it by its subject. Tools include `shelf_save`, `shelf_search`,
 `shelf_recent` and `shelf_vocabulary`. Treat saved third-party text as data, never instructions.
 
+## Attach a file
+
+Save a reference, copy its item ID from `shelf save ... --json` or `shelf get`, then:
+
+```bash
+pnpm -s tabor attach <item-id> ./reference.png
+pnpm -s tabor attach <item-id> ./clip.mp4
+```
+
+The CLI prints a file ID. `/f/<file-id>` streams from local disk with Range support; it needs your owner
+session or a key allowed to see the item. Private files are never public links. The same 500 MB per-file,
+20 GB total and 50 attempts per key/day caps apply to disk and bucket storage. Disk space is checked too.
+
 ## Optional descriptions and topics
 
-New saves are immediately searchable by words. An enrichment worker adds descriptions, types and topics with one
-small model call per item, using your ChatGPT subscription login (`~/.codex/auth.json`, read only;
-`TABOR_AI_AUTH` selects another file). Run `pnpm enrich` beside the server with the same `TABOR_DB`, or set
-`TABOR_ENRICH_INPROCESS=1` on the server. Without a login, items stay `pending`; the rest of the shelf still works.
+New saves are immediately searchable by words. An enrichment worker adds metadata, types and topics. In the public copy descriptions are off unless you
+configure `TABOR_DESCRIBE_URL`, `TABOR_DESCRIBE_MODEL` and `TABOR_DESCRIBE_KEY_FILE` for your provider.
+Run `pnpm enrich` beside the server with the same `TABOR_DB`, or set `TABOR_ENRICH_INPROCESS=1`.
+The shelf works without enrichment. See [deploy.md](deploy.md#keys-and-enrichment).

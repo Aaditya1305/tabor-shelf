@@ -1,0 +1,20 @@
+name: Cold install and file readback
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  cold-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Start clone-to-readback clock
+        run: echo "TABOR_COLD_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.0.3
+      - name: Install, doctor, save, attach and read back within ten minutes
+        run: scripts/cold-run.sh

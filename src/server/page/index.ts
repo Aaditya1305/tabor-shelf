@@ -43,7 +43,12 @@ const ULID = /^[0-7][0-9A-HJKMNP-TV-Z]{25}$/;
 const HANDLE = /^[a-z][a-z0-9-]{1,31}$/;
 const PLATFORMS = ["x.com", "youtube.com", "github.com", "instagram.com", "threads.com", "tiktok.com", "shelf"];
 
+import { existsSync } from 'node:fs';
+import { connectLine, home } from '../../setup/config.ts';
+import { join } from 'node:path';
+
 export interface PageDeps {
+  setup?: { agentKeyFile: string; storage: string; publicUrl?: string | undefined } | undefined;
   fileOrigin?: string | undefined;
   shelf: Shelf;
   now?: (() => number) | undefined;
@@ -401,6 +406,11 @@ export function createPage(deps: PageDeps): Page {
       return html(c, shelfPage({
         tab: pageTab, q: search, filters, items, total, counts, savers, sources, csrf: s.csrf, now: now(), back, base, notice: notice ?? flash, meaningUnavailable,
         boards, boardOptions, showArchived, proposal,
+        firstRun: Number(shelf.db.prepare('SELECT count(*) n FROM items').get()!.n) === 0 ? (() => {
+          const file = deps.setup?.agentKeyFile ?? join(home(), 'agent.key');
+          return { command: existsSync(file) ? connectLine(deps.setup?.publicUrl ?? new URL(c.req.url).origin + base, file) : undefined,
+            storage: deps.setup?.storage ?? 'Your shelf is ready for notes, links and media.' };
+        })() : undefined,
         digestFailures: shelf.digestJobs(s.actor, "failed").map((j) => {
           const item = shelf.get({ actor: s.actor, id: j.itemId });
           return { ...j, label: item?.title ?? item?.url ?? j.itemId };

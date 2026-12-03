@@ -78,8 +78,10 @@ test("install.sh: parses, and passes shellcheck (warnings and errors) where it i
 
 test("install.sh never prints a key: the mint goes to a file, and only its path is echoed", () => {
   const s = read("scripts/install.sh");
-  const mint = s.split("\n").find((l) => l.includes("keys mint"))!;
-  assert.match(mint, />"\$tmp"/);
+  assert.match(s, /keys init/);
+  const init = read("src/setup/keys.ts");
+  assert.match(init, /writeFileSync\(pending, key/);
+  assert.doesNotMatch(init, /console\.log\(key/);
   assert.match(s, /umask 077/);
   assert.match(s, /chmod 600 "\$KEY_FILE"/);
   assert.doesNotMatch(s, /cat "\$KEY_FILE"|echo .*\$\(cat/);

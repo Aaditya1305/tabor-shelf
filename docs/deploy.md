@@ -8,23 +8,27 @@ Local measurements with 5,000 items used about 231–263 MiB at peak while searc
 
 ## Build and run
 
-```bash
-docker build --build-arg TABOR_COMMIT=$(git rev-parse HEAD) -t tabor-shelf:local .
-docker run -d --name tabor-shelf \
-  -p 127.0.0.1:8798:8798 -v tabor-shelf-data:/data \
-  --memory 512m --memory-swap 512m tabor-shelf:local
-curl -s http://127.0.0.1:8798/v1/health
-```
+Docker Compose is the supported server path. From your checkout:
 
-The image installs production dependencies without build scripts, removes unused macOS and Windows ONNX binaries,
-downloads the 23 MB model, and runs as uid 1000. Only `/data` is writable by the app user.
-It needs network access to package registries and Hugging Face while building, but no private registry or GitHub
-credentials: the public copy has no private workspace dependencies. The production layout has been exercised outside Docker;
-the Docker build and volume permissions still need verification on your own server.
+1. `cp .env.example .env && chmod 600 .env`. Adjust the port or public URL there if needed.
+2. `docker compose build`.
+3. Initialize private owner and agent keys on the named volume:
+   ```bash
+   docker compose run --rm shelf node --experimental-strip-types --no-warnings bin/tabor.ts keys init
+   ```
+   This prints `/data/owner.key` and `/data/agent.key`, never their contents. Repeating keeps live keys.
+4. `docker compose up -d`, then `curl --fail http://127.0.0.1:8798/v1/health`.
+5. `docker compose exec shelf node --experimental-strip-types --no-warnings bin/tabor.ts doctor`.
 
-Health returns the package version and `TABOR_COMMIT` (`unknown` if no build commit is supplied).
-The image health check follows `TABOR_PORT` and `TABOR_BASE_PATH`. Pin a known commit/image for each deployment,
-and check the returned commit after starting it. Back up the database before changing versions.
+One named volume at `/data` keeps `shelf.db`, `files/` and the private key files. The baked model is `/app/models`.
+The service binds to `127.0.0.1` by default; publish it through an HTTPS proxy. Keep the default port in `.env`
+or change `TABOR_PORT` consistently (Compose uses it for both ends of the mapping). `TABOR_BASE_PATH` is
+included in the health check. Health returns the package version and `TABOR_COMMIT` (default `unknown`).
+Pin a known source commit for upgrades and back up before rebuilding. Docker itself must be verified on your server.
+
+The image installs production dependencies without build scripts, downloads MiniLM, and runs as uid 1000.
+The named volume is initialized with uid 1000 ownership. It needs package registries and Hugging Face at build
+time, with no private registry or GitHub credentials: the public copy has no private workspace dependencies.
 
 ## Address and configuration
 
@@ -48,17 +52,15 @@ Routes outside the prefix return 404. Without a base path, everything is served 
 
 ## Keys and enrichment
 
-Mint an owner key into a private file on the host, never the terminal output:
+The initialization step creates `owner.key` and a limited `agent.key` in the volume.
+Read the owner key only in your own terminal when signing into the browser. To use a client on another machine,
+copy the appropriate key file securely there (for example `umask 077; docker compose cp shelf:/data/agent.key ./agent.key;
+chmod 600 ./agent.key`), then use its local file path and your HTTPS URL in the connect command.
+Use the owner key only for owner access. The first-run page command uses the server's key path, so run it on
+the host where that path is accessible, or substitute the private client-side copy.
 
-```bash
-umask 077
-docker exec tabor-shelf node --experimental-strip-types --no-warnings bin/tabor.ts keys mint \
-  --name owner --handle owner --scopes shelf:read,shelf:write,shelf:owner > ./tabor-owner.key
-```
-
-Mint separate agent keys with `shelf:read,shelf:write` or `shelf:read`, and a worker key with `shelf:enrich`.
-Names and scopes are visible through `keys list`, never the keys themselves.
-Connect clients using [install.md](install.md) and [clients/README.md](../clients/README.md).
+Mint additional keys with the CLI from [install.md](install.md#agent-keys), redirecting stdout to a private file.
+`keys list` shows names and scopes. Connect clients using [install.md](install.md) and [clients/README.md](../clients/README.md).
 
 Run enrichment on a separate computer with your own optional description provider and set
 `TABOR_ENRICH_URL=https://shelf.example.com` (include your base path) and `TABOR_ENRICH_KEY_FILE` to its key file,
@@ -73,7 +75,7 @@ Set `TABOR_MENTION_HANDLES` to your comma-separated service handles; the default
 ## Back up, restore and roll back
 
 ```bash
-docker exec tabor-shelf node --experimental-strip-types --no-warnings scripts/backup-db.ts --keep 14
+docker compose exec shelf node --experimental-strip-types --no-warnings scripts/backup-db.ts --keep 14
 ```
 
 Schedule this yourself if needed. It makes a consistent SQLite copy with `VACUUM INTO`, verifies integrity,
@@ -88,7 +90,15 @@ Migrations run once at startup and are forward-only. Additive changes can usuall
 If a change affects data older code reads, restore the pre-deployment database as well as the previous image.
 Keep the moved-aside data until the restore is verified. Stopping the app preserves its volume.
 
-## Optional private item files
+## Local files and backups
+
+Attachments default to `files/` beside the database, or `TABOR_FILES_DIR`. In Compose this is `/data/files`.
+`TABOR_FILES=off` disables every file route without deleting files or metadata. Back up the SQLite database
+and the local files together: pause uploads, run the database backup above, and copy that backup plus `files/`
+and private key files off the volume. A database backup alone does not contain attached file bytes.
+Restores need the matching files directory and uid 1000 ownership as well as the database.
+
+## Optional private bucket upgrade
 
 Provision your own private S3-compatible bucket (for example Cloudflare R2), with no public access or lifecycle rule.
 Use credentials scoped to that bucket and set all four variables in private runtime configuration:
@@ -100,17 +110,45 @@ Use credentials scoped to that bucket and set all four variables in private runt
 | `TABOR_R2_ACCESS_KEY_ID` | Bucket-scoped credential id |
 | `TABOR_R2_SECRET_ACCESS_KEY` | Its secret |
 
-With none set, file routes return 503, files are off. Partial configuration logs missing variable names only and
-also returns 503. Removing all four and restarting turns files off while retaining existing objects and metadata;
-existing presigned URLs expire after ten minutes. Other shelf features keep working.
+With none set, new attachments use local disk. With all four set, new attachments use the existing S3/R2 path,
+including ten-minute signed read redirects. A partial or invalid bucket configuration fails closed with 503 and
+logs missing variable names only. `TABOR_FILES=off` overrides both drivers. Removing bucket configuration never
+moves bucket bytes back to disk: bucket-backed files need those credentials to remain readable.
+
+Test a bucket before changing runtime configuration (credential files should be private, mode 600):
+
+```bash
+pnpm -s tabor storage connect --endpoint https://s3.example.com --bucket my-shelf \
+  --access-key-file /private/access-id --secret-key-file /private/secret
+```
+
+This tests a random object with write/read/delete, then prints four environment assignments. Credential assignments
+reference your files, never print credentials. You can instead supply the four `TABOR_R2_*` variables through the
+existing private environment; the command tests them and tells you to retain those private values.
+Apply the tested settings only after the check succeeds, then restart. Generic S3 endpoints can set `TABOR_R2_REGION`
+(e.g. `us-east-1`); R2 defaults to `auto`.
+
+To migrate local files, stop uploads, keep the same database and local files directory, and run with tested bucket
+configuration (in Compose use `docker compose run --rm shelf node --experimental-strip-types --no-warnings bin/tabor.ts`
+as the command prefix):
+
+```bash
+pnpm -s tabor storage move --to s3
+```
+
+Each copy streams through a temporary file, checks the source SHA-256, then reads back and checks the bucket SHA-256
+before updating that file's location. Resume by running the same command; verified files are skipped. Local copies
+remain for backup until you choose to remove them. Existing local attachments remain readable during the upgrade;
+legacy bucket files keep their existing location. Restart after migration and recheck doctor and file readback.
 
 Limits are 500 MB per file, 20 GB total (decimal bytes, retained files included; active uploads reserve capacity),
 and 50 upload attempts per key per UTC day. Failed attempts still count; deletion frees space, not daily attempts.
 Signatures identify MP4/MOV/WebM, PNG/JPEG/WebP/GIF. The service streams uploads and computes SHA-256 incrementally,
-with no transcoding or ffprobe. Configure your proxy for 500 MB streaming requests and long upload times, without
+with no transcoding or ffprobe. Local reads stream through the server with stored MIME, no-store and byte Range (206); both drivers
+require an owner session or a key allowed to see the item, otherwise 404. Configure your proxy for 500 MB streaming requests and long upload times, without
 whole-body buffering.
 
-The bucket holds the only copy of each attached file. Database backups cover metadata, source URLs, upload-link
+For attachments written directly to the bucket, the bucket holds the only copy. Database backups cover metadata, source URLs, upload-link
 hashes and quota records, **not file bytes**. URL attachments retain their source URL for possible recovery;
 local uploads cannot be recovered from a database backup. Tossing an item retains files; only explicit owner
 file deletion removes the object and row. A database restore cannot resurrect a deleted object.

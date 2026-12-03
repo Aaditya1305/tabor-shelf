@@ -23,11 +23,12 @@
 //   TABOR_ENRICH_INPROCESS=1   run the enrichment worker here
 // Migrations run at start: the store's, the mention outbox's and the citations table.
 // SIGTERM or SIGINT commits the page's waiting reviews, closes the server (10 s at most) and the store, then exits.
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
 import { knownHandles, migrateMentions, queueMentions, createSender, startMentionWorker } from "../src/mentions/index.ts";
+import { home, storageOptions } from "../src/setup/config.ts";
 import { fileConfig } from "../src/store/files.ts";
 import { createApp } from "../src/server/app.ts";
 import { checkBasePath } from "../src/server/page/index.ts";
@@ -74,7 +75,9 @@ export function build(env: Record<string, string | undefined> = process.env) {
   const corsOrigins = (env.TABOR_CORS_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   const app = createApp({
     shelf,
-    files: { config: fileConfig(env, log) },
+    files: storageOptions(env, env.TABOR_DB, log),
+    setup: { agentKeyFile: env.TABOR_AGENT_KEY_FILE ?? join(home(env), 'agent.key'), publicUrl: env.TABOR_PUBLIC_URL,
+      storage: env.TABOR_FILES === 'off' ? 'File attachments are turned off.' : fileConfig(env, () => {}) ? 'Files are stored in your private bucket.' : 'Files are stored on this machine.' },
     version,
     commit,
     basePath,
@@ -90,6 +93,8 @@ export function build(env: Record<string, string | undefined> = process.env) {
 }
 
 async function main(): Promise<void> {
+  const envFile = join(home(), '.env');
+  if (existsSync(envFile)) process.loadEnvFile(envFile);
   const env = process.env;
   const { app, shelf, worker, model, log, basePath, commit } = build(env);
   const port = Number(env.TABOR_PORT ?? 8787);

@@ -49,7 +49,11 @@ export async function fakeS3() {
         res.writeHead(200).end();
       } else if(req.method==="DELETE") {
         const path=paths.get(u.pathname); if(path) await unlink(path); paths.delete(u.pathname); res.writeHead(204).end();
-      } else {res.writeHead(paths.has(u.pathname)?200:404).end();}
+      } else {
+        const path = paths.get(u.pathname);
+        if (!path) res.writeHead(404).end();
+        else res.writeHead(200).end(await readFile(path));
+      }
     } catch (e) { failures.push(e instanceof Error ? e.message.split("\n")[0]! : "fake S3 rejected request"); res.writeHead(400).end("invalid signature"); }
   });
   const transport = memoryHttp(server); config.endpoint = "http://fake-s3.invalid";

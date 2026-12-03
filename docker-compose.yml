@@ -1,0 +1,20 @@
+services:
+  shelf:
+    build: .
+    env_file: .env
+    environment:
+      TABOR_DB: /data/shelf.db
+      TABOR_FILES_DIR: /data/files
+    ports:
+      - "127.0.0.1:${TABOR_PORT:-8798}:${TABOR_PORT:-8798}"
+    volumes:
+      - shelf-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+(process.env.TABOR_PORT||8798)+(process.env.TABOR_BASE_PATH||'')+'/v1/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped
+volumes:
+  shelf-data:

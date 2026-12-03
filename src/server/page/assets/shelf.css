@@ -249,3 +249,33 @@ kbd {
 .item-file { margin: 1rem 0; min-width: 0; }
 .item-file video, .item-file img { display: block; max-width: 100%; width: auto; max-height: 70vh; border-radius: var(--kit-radius-md, 8px); }
 .item-file figcaption { margin-top: .5rem; }
+
+/* First-run uses the shelf's role tokens and established shell width. */
+.first-run {
+  --setup-type-title: 1.25rem;
+  --setup-type-body: 1rem;
+  --setup-type-command: .875rem;
+  --setup-leading: 1.45;
+  --setup-weight-title: 600;
+  --setup-measure: 65ch;
+  --setup-shell: 960px;
+  --setup-rule: 1px;
+  --setup-control-pressed: .96;
+  max-inline-size: var(--setup-shell);
+  margin: var(--kit-space-24) auto;
+  padding: var(--kit-space-16);
+  font-size: var(--setup-type-body);
+  line-height: var(--setup-leading);
+}
+.first-run h1 { font-size: var(--setup-type-title); font-weight: var(--setup-weight-title); margin: 0 0 var(--kit-space-8); }
+.first-run h2 { font-size: var(--setup-type-body); font-weight: var(--setup-weight-title); margin: var(--kit-space-24) 0 var(--kit-space-8); }
+.first-run p { max-inline-size: var(--setup-measure); margin: var(--kit-space-8) 0; overflow-wrap: anywhere; }
+.first-run-command {
+  white-space: pre-wrap; overflow-wrap: anywhere; max-inline-size: var(--setup-measure);
+  padding: var(--kit-space-12); margin: var(--kit-space-12) 0;
+  border: var(--setup-rule) solid var(--kit-border-strong);
+  border-radius: var(--kit-radius-control);
+  background: var(--kit-surface-sunken); color: var(--kit-text-primary);
+  font-family: var(--kit-font-data); font-size: var(--setup-type-command);
+}
+#copy-connect:active { transform: scale(var(--setup-control-pressed)); }

@@ -30,6 +30,7 @@ export interface ProposalView {
 }
 
 export interface ShelfView {
+  firstRun?: { command: string | undefined; storage: string } | undefined;
   tab: PageTab;
   q: string;
   filters: { saver: string; type: string; topic: string; source: string; board: string };
@@ -55,7 +56,7 @@ export interface ShelfView {
   meaningUnavailable?: boolean | undefined;
 }
 
-const ASSET_V = "6";
+const ASSET_V = "7";
 /** The stylesheets, in cascade order: the kit's tokens, the dark-mode switch, the kit's component sheets, then the page's
  *  own layout (index.ts serves each). */
 const STYLESHEETS = ["tokens.css", "kit-mode.css", "kit-sdk.css", "kit-button.css", "kit-field.css", "shelf.css"];
@@ -250,6 +251,20 @@ ${archived.length ? `<h2 class="pad sub">Archived sets</h2><ul class="boards">${
 const PAGE_TABS: PageTab[] = ["review", "shelf", "tossed", "boards"];
 const TAB_LABEL: Record<PageTab, string> = { review: TABS.review.label, shelf: TABS.shelf.label, tossed: TABS.tossed.label, boards: "Boards" };
 
+function firstRunCard(setup: NonNullable<ShelfView['firstRun']>): string {
+  return `<section class="first-run" aria-labelledby="first-run-title">
+<h1 id="first-run-title">Your shelf is running</h1>
+<p>${esc(setup.storage)}</p>
+<h2>Connect an agent</h2>
+${setup.command ? `<p>Run this on the computer where your agent key file lives.</p>
+<pre class="first-run-command"><code id="connect-command">${esc(setup.command)}</code></pre>
+${button("primary", "Copy connect command", { type: "button", attrs: ' id="copy-connect"' })}
+<p id="connect-status" role="status" aria-live="polite"></p>` : '<p>Run <code>tabor keys init</code> on the shelf host to create your agent key file, then reload this page.</p>'}
+<h2>Save one thing to try it</h2>
+<p>Ask your agent: Save https://example.com with the note “my first reference”. Your first save will appear here.</p>
+</section>`;
+}
+
 export function shelfPage(v: ShelfView): string {
   const tabLink = (t: PageTab) => {
     const p = new URLSearchParams();
@@ -265,6 +280,7 @@ export function shelfPage(v: ShelfView): string {
 </header>
 <nav class="tabs" aria-label="Shelf" data-slot="tabs-list" data-orientation="horizontal">${PAGE_TABS.map(tabLink).join("")}</nav>
 ${v.notice ? `<p class="err" role="alert">${esc(v.notice)}</p>` : ""}
+${v.firstRun ? firstRunCard(v.firstRun) : ""}
 ${v.proposal ? proposalCard(v, v.proposal) : ""}
 ${v.digestFailures?.length ? `<details class="digest-note"><summary>Digests · ${v.digestFailures.length} failed</summary><p>These videos could not be digested after three attempts.</p><ul>${v.digestFailures.map((j) => `<li>${esc(j.label)} · ${esc(j.failureReason ?? "unavailable")}</li>`).join("")}</ul></details>` : ""}`;
   if (v.tab === "boards") {

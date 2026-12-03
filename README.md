@@ -8,45 +8,75 @@ You need Linux or macOS (Windows through WSL), git, curl, **Node 24** and **pnpm
 Allow about 550 MB of disk for dependencies and the search model, and about 300 MB of free memory for local use.
 The first install downloads about 500 MB of dependencies and a 23 MB MiniLM search model; it can take several minutes.
 
-## Install and first run
+## Laptop: install and connect
 
-1. Clone the repository from its public URL and enter the checkout:
+1. Clone and enter the public repository:
    ```bash
-   git clone <repository-url> tabor-shelf
+   git clone https://github.com/celloopa/tabor-shelf.git
    cd tabor-shelf
    ```
-2. Install and start your shelf:
+2. Install and start:
    ```bash
    scripts/install.sh
    ```
-   This installs dependencies, creates your database and **mints your own owner key** into a private file.
-   It prints the file's path, never the key. The shelf runs in this terminal at `http://127.0.0.1:8787`;
-   leave it open and use a second terminal for the next steps. Running the installer again keeps your data and key.
-3. In the second terminal, enter the checkout and load the CLI settings, then save and search:
+   Keep this terminal open. Setup creates your database, local file storage, search model, private owner key
+   and a limited agent key. It writes `$TABOR_HOME/.env` and prints a Claude Code connect command using
+   `agent.key`. Rerunning keeps your data, keys and existing `.env`.
+3. In a second terminal, enter the checkout and check the shelf:
    ```bash
    source ~/.local/share/tabor/env
-   curl -s http://127.0.0.1:8787/v1/health
-   pnpm -s shelf save https://example.com/spring-easing --note "springy card flip easing"
-   pnpm -s shelf search springy
+   pnpm -s tabor doctor
+   pnpm -s shelf save 'My first reference' --note 'saved from my laptop'
+   pnpm -s shelf search reference
    ```
-4. Connect Claude Code, signed in on this computer:
+   Doctor prints one line per check, with a fix; any red check gives a nonzero exit code.
+4. Sign in to Claude Code and run the connect command printed by the installer, or:
    ```bash
    claude mcp add --transport http tabor http://127.0.0.1:8787/mcp \
-     --header "Authorization: Bearer $(cat ~/.local/share/tabor/owner.key)"
+     --header "Authorization: Bearer $(cat ~/.local/share/tabor/agent.key)"
    ```
-   Ask it to save a link with a note and find it again. `claude mcp list` shows the connection; `/mcp` lists the
-   `shelf_*` tools. The header is stored in Claude Code's local config: keep it out of project config, chats and git.
-   The owner key has full access; [mint a separate, limited agent key](docs/install.md#agent-keys) for ongoing use.
+   Ask it to save a link and find it again. Open `http://127.0.0.1:8787/` and sign in with your owner key.
+   An empty shelf shows the connect command and first-save prompt; after your first item it disappears.
+   Claude Code stores the header in local config: keep it out of chats and git.
 
-The installer stores `shelf.db`, `owner.key`, `env` and `models/` under `~/.local/share/tabor`
-(or `$TABOR_HOME`, defaulting to `$XDG_DATA_HOME/tabor` when set). The SQLite database holds items, notes,
-key hashes and page figures. Optional item file attachments live in your own private S3-compatible bucket.
-Open `http://127.0.0.1:8787/` to review the shelf. The current owner's handle is fixed at `owner`; this is a
-software default, so your own owner saves also display that handle.
+The data directory is `~/.local/share/tabor` (`$XDG_DATA_HOME/tabor` if set), or your `TABOR_HOME` override.
+It holds `shelf.db`, `files/`, `models/`, `owner.key`, `agent.key`, `.env` and the shell settings `env`.
+`TABOR_FILES_DIR` can put attachments on another disk; by default they sit beside the database in `files/`.
+All four `TABOR_R2_*` values opt into your own private bucket. `TABOR_FILES=off` disables attachments.
+To restart, run `pnpm start` (or `TABOR_HOME=/your/data/path pnpm start`); it loads the private runtime `.env`.
 
-[Install details](docs/install.md) cover restarting, ports, other MCP clients and optional enrichment.
-[Server deployment](docs/deploy.md) covers Docker, resource limits, TLS, file storage, backups and restoring data.
-[Browser and iPhone clients](clients/README.md) save into your shelf with your own key.
+## Server: Docker Compose
+
+1. Clone the repo as above on your server. Install Docker with Compose, then create your private configuration:
+   ```bash
+   cp .env.example .env
+   chmod 600 .env
+   ```
+2. Build and initialize the keys into the named volume (prints paths, never keys):
+   ```bash
+   docker compose build
+   docker compose run --rm shelf node --experimental-strip-types --no-warnings bin/tabor.ts keys init
+   ```
+3. Start and check:
+   ```bash
+   docker compose up -d
+   curl --fail http://127.0.0.1:8798/v1/health
+   docker compose exec shelf node --experimental-strip-types --no-warnings bin/tabor.ts doctor
+   ```
+   One volume holds the database, attachments and private keys under `/data`. The port binds to loopback.
+4. Put HTTPS in front of it and set `TABOR_PUBLIC_URL` in `.env`, then `docker compose up -d`.
+   To connect an agent on your laptop, copy `/data/agent.key` securely from the container to a private file
+   there, then use your HTTPS MCP URL and that local key path in the command above. The owner-page command
+   assumes the key path exists on the computer running Claude Code.
+
+[Install details](docs/install.md) cover ports, other clients, file attachments and optional enrichment.
+[Server deployment](docs/deploy.md) covers HTTPS, bucket upgrades, backups and restores.
+[Browser and iPhone clients](clients/README.md) save with your own key.
+
+To repeat the fresh-home, fresh-store install check locally, run `scripts/cold-run.sh` (retains its scratch path).
+It installs, runs doctor, saves through the CLI, attaches generated PNG and MP4 fixtures, then verifies full
+and Range readback through authenticated `/f/<id>` routes. Its wall-clock limit is ten minutes. The public
+GitHub Actions cold run does this on a fresh Ubuntu runner on push or by hand, with the clock starting before clone.
 
 ## CLI
 

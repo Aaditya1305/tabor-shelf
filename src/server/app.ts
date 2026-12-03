@@ -16,6 +16,7 @@
 // The server holds no rule of its own: the store decides who may do what. Every tool call and REST call logs one line
 // {kind, tool, key, ok, ms, at}; a refused request logs {kind, method, path, status, auth, ua, at}, at most 30 a minute.
 // Never an argument, a body, a header value or a key.
+import { storageOptions } from "../setup/config.ts";
 import { ItemFiles, fileConfig, type FilesOptions } from "../store/files.ts";
 import { getCookie } from "hono/cookie";
 import { Hono, type Context } from "hono";
@@ -49,6 +50,7 @@ export interface LogLine { [k: string]: unknown }
 
 export interface ServerDeps {
   files?: FilesOptions | undefined;
+  setup?: { agentKeyFile: string; storage: string; publicUrl?: string | undefined } | undefined;
   shelf: Shelf;
   version: string;
   /** The commit the image was built from (TABOR_COMMIT), answered on /v1/health. Default "unknown". */
@@ -139,7 +141,9 @@ export function createApp(deps: ServerDeps): Hono & { page: Page } {
   const now = deps.now ?? Date.now;
   const log = deps.log ?? ((line: LogLine) => console.log(JSON.stringify(line)));
   const at = () => new Date(now()).toISOString();
-  const files = new ItemFiles(deps.shelf, { ...deps.files, config: deps.files ? deps.files.config : fileConfig(process.env, log), now });
+  const diskDb = deps.shelf.db.location();
+  const defaults = deps.files ?? (diskDb ? storageOptions(process.env, diskDb, log) : { config: fileConfig(process.env, log) });
+  const files = new ItemFiles(deps.shelf, { ...defaults, now });
   const limiter = new RateLimit(deps.ratePerMinute ?? RATE_PER_MINUTE, now);
   const refusedLog = new RateLimit(REFUSED_LOG_PER_MINUTE, now);
   const cors = deps.corsOrigins ?? [];
@@ -370,7 +374,8 @@ export function createApp(deps: ServerDeps): Hono & { page: Page } {
       const session = page.sessions.get(getCookie(c, COOKIE));
       const token = bearerToken(c.req.header("authorization"));
       const actor = session?.actor ?? (token ? deps.shelf.authenticate(token) : null);
-      const url = files.read(actor, c.req.param("id"));
+      const url = files.read(actor, c.req.param("id"), c.req.header("range"));
+      if (url instanceof Response) return url;
       return url ? c.redirect(url, 302) : c.json(errBody("not-found", "file: not found"), 404);
     } catch (e) { return fileError(c, e); }
   });
@@ -626,7 +631,7 @@ export function createApp(deps: ServerDeps): Hono & { page: Page } {
   });
 
   // The page writes its own routes under the base path, so it mounts on root.
-  const page = createPage({ shelf: deps.shelf, now, log, basePath, ticketUrl: deps.ticketUrl, fileOrigin: files.config ? new URL(files.config.endpoint).origin : undefined });
+  const page = createPage({ setup: deps.setup, shelf: deps.shelf, now, log, basePath, ticketUrl: deps.ticketUrl, fileOrigin: files.config ? new URL(files.config.endpoint).origin : undefined });
   root.route("/", page);
 
   return Object.assign(root, { page });

@@ -4,7 +4,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { buildShortcut, toPlist, outputPath, DEFAULT_BASE, KEY_QUESTION, KNOWN_SAFE_PLAIN, SAVE_PATH } from "../clients/ios-shortcut/build-shortcut.ts";
 
 type Any = any;
@@ -13,10 +14,8 @@ const file = outputPath();
 const raw = readFileSync(file, "utf8");
 
 /** Parsed by python's plistlib, an independent reader of Apple's XML plist format. */
-function parsed(): Any {
-  const out = execFileSync("python3", ["-I", "-c", "import plistlib,json,sys;print(json.dumps(plistlib.load(open(sys.argv[1],'rb'))))", file], { encoding: "utf8" });
-  return JSON.parse(out);
-}
+const parsedJson = (await promisify(execFile)("python3", ["-I", "-c", "import plistlib,json,sys;print(json.dumps(plistlib.load(open(sys.argv[1],'rb'))))", file], { encoding: "utf8" })).stdout;
+function parsed(): Any { return JSON.parse(parsedJson); }
 
 const actions = (): Any[] => parsed().WFWorkflowActions;
 const id = (a: Any): string => a.WFWorkflowActionIdentifier;
