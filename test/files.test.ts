@@ -164,6 +164,19 @@ test("CLI attaches a local file through its link and a URL through guarded fetch
     for(const line of out) assert.match(line,/^[0-7][0-9A-HJKMNP-TV-Z]{25}\n$/);
     assert.equal(h.shelf.fileRefs(h.item.id).length,2);
     assert.equal(await attach(h.item.id,join(dir,"absent"),io),1);
+    assert.match(errors.at(-1)!,/can't read .*absent: not a file here/);
+    // Each failure names what to fix (APP-81 stranger test): no URL, no key file, an unreadable key, a refused key.
+    const ioWith=(env:Record<string,string|undefined>)=>({...io,env});
+    assert.equal(await attach(h.item.id,file,ioWith({TABOR_SHELF_KEY_FILE:keyFile})),1);
+    assert.match(errors.at(-1)!,/TABOR_SHELF_URL isn't set\. In this shell run: source/);
+    assert.equal(await attach(h.item.id,file,ioWith({TABOR_SHELF_URL:"http://localhost"})),1);
+    assert.match(errors.at(-1)!,/no key file is set/);
+    assert.equal(await attach(h.item.id,file,ioWith({TABOR_SHELF_URL:"http://localhost",TABOR_SHELF_KEY_FILE:join(dir,"nokey")})),1);
+    assert.match(errors.at(-1)!,/can't read the key file .*nokey/);
+    const badKey=join(dir,"bad-key");writeFileSync(badKey,"tsk_"+"Z".repeat(43),{mode:0o600}); // Synthetic key fixture
+    assert.equal(await attach(h.item.id,file,ioWith({TABOR_SHELF_URL:"http://localhost",TABOR_SHELF_KEY_FILE:badKey})),1);
+    assert.match(errors.at(-1)!,/answered 401.*the key was refused/);
+    assert.ok(!errors.join("").includes("Z".repeat(43)));
     for(const secret of [h.keys.researcher!,h.bucket.config.accessKeyId,h.bucket.config.secretAccessKey]) assert.ok(![...out,...errors].join("").includes(secret));
   }finally{rmSync(dir,{recursive:true,force:true});await h.close();}
 });
