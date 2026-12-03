@@ -3,6 +3,7 @@
 Tabor shelf is one reference memory that you and your agents save into and search through an MCP server.
 Keep links, ideas, notes, reports and media together, with your own notes and the agents that saved them.
 Run it on your computer or a small server, and connect an MCP client to the same shelf.
+Setting it up with an AI agent? Point it at [AGENTS.md](AGENTS.md): what the shelf holds, its tools, and three ways to fit it to how you work.
 
 You need Linux or macOS (Windows through WSL), git, curl, **Node 24 or newer** (tested on 24 and 26) and **pnpm 11**.
 No Node yet? Install it from [nodejs.org](https://nodejs.org) or with a version manager (`fnm install 24`), then `corepack enable` gives you pnpm.

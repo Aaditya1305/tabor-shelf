@@ -48,11 +48,11 @@ export type OnScreenText = {
  */
 export type ShelfUrl = string;
 /**
- * link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.
+ * link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.
  */
 export type ItemKind = "link" | "idea" | "page";
 /**
- * Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.
+ * Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.
  */
 export type ItemState = "suggested" | "kept" | "tossed";
 /**
@@ -990,7 +990,7 @@ export interface ShelfBoardsResult {
   boards: ShelfBoard[];
 }
 /**
- * Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what his shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.
+ * Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what the owner's shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.
  */
 export interface ShelfCiteInput {
   /**
@@ -1082,7 +1082,7 @@ export interface ShelfContextItem {
   topics: Topic[];
   savedBy: Handles;
   /**
-   * The owner's own notes on it, from his saves and tags.
+   * The owner's own notes on it, from the owner's saves and tags.
    *
    * @maxItems 40
    */
@@ -1144,7 +1144,7 @@ export interface ShelfKeyUsage {
   citedWorkLast7d?: number;
 }
 /**
- * Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from his taste: it never shows in shelf_context, his review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on his page at the link.
+ * Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from the owner's taste: it never shows in shelf_context, the owner's review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on the owner's page at the link.
  */
 export interface ShelfPageSaveInput {
   /**
@@ -1169,7 +1169,7 @@ export interface ShelfPageSaveInput {
 export interface ShelfPageSaveResult {
   id: Ulid;
   /**
-   * The page's link: <the shelf's public address>/p/<id>. It opens on his signed-in shelf page.
+   * The page's link: <the shelf's public address>/p/<id>. It opens on the owner's signed-in shelf page.
    */
   url: string;
   ticket?: TicketKey;

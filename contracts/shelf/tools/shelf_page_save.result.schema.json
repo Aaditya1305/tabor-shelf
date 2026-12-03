@@ -14,7 +14,7 @@
       "format": "uri",
       "pattern": "^https?://",
       "maxLength": 2048,
-      "description": "The page's link: <the shelf's public address>/p/<id>. It opens on his signed-in shelf page."
+      "description": "The page's link: <the shelf's public address>/p/<id>. It opens on the owner's signed-in shelf page."
     },
     "ticket": { "$ref": "../common.schema.json#/$defs/ticketKey" }
   }

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_page_save.input.schema.json",
   "title": "ShelfPageSaveInput",
-  "description": "Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from his taste: it never shows in shelf_context, his review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on his page at the link.",
+  "description": "Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from the owner's taste: it never shows in shelf_context, the owner's review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on the owner's page at the link.",
   "x-schemaVersion": 1,
   "x-scope": "shelf:page",
   "type": "object",

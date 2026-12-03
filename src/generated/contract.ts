@@ -148,7 +148,7 @@ export const schemas: { readonly [name: string]: JsonSchema } = {
       },
       "kind": {
         "title": "ItemKind",
-        "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+        "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
         "enum": [
           "link",
           "idea",
@@ -165,7 +165,7 @@ export const schemas: { readonly [name: string]: JsonSchema } = {
       },
       "itemState": {
         "title": "ItemState",
-        "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+        "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
         "enum": [
           "suggested",
           "kept",
@@ -2471,7 +2471,7 @@ export const schemas: { readonly [name: string]: JsonSchema } = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_cite.input.schema.json",
     "title": "ShelfCiteInput",
-    "description": "Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what his shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.",
+    "description": "Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what the owner's shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.",
     "x-schemaVersion": 1,
     "x-scope": "shelf:write",
     "type": "object",
@@ -2676,7 +2676,7 @@ export const schemas: { readonly [name: string]: JsonSchema } = {
               "items": {
                 "$ref": "../common.schema.json#/$defs/note"
               },
-              "description": "The owner's own notes on it, from his saves and tags."
+              "description": "The owner's own notes on it, from the owner's saves and tags."
             },
             "digest": {
               "$ref": "../digest.schema.json"
@@ -2847,7 +2847,7 @@ export const schemas: { readonly [name: string]: JsonSchema } = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_page_save.input.schema.json",
     "title": "ShelfPageSaveInput",
-    "description": "Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from his taste: it never shows in shelf_context, his review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on his page at the link.",
+    "description": "Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from the owner's taste: it never shows in shelf_context, the owner's review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on the owner's page at the link.",
     "x-schemaVersion": 1,
     "x-scope": "shelf:page",
     "type": "object",
@@ -2910,7 +2910,7 @@ export const schemas: { readonly [name: string]: JsonSchema } = {
         "format": "uri",
         "pattern": "^https?://",
         "maxLength": 2048,
-        "description": "The page's link: <the shelf's public address>/p/<id>. It opens on his signed-in shelf page."
+        "description": "The page's link: <the shelf's public address>/p/<id>. It opens on the owner's signed-in shelf page."
       },
       "ticket": {
         "$ref": "../common.schema.json#/$defs/ticketKey"
@@ -4219,7 +4219,7 @@ export const tools: readonly ShelfTool[] = [
           "maxItems": 3,
           "uniqueItems": true,
           "items": {
-            "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+            "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
             "enum": [
               "suggested",
               "kept",
@@ -4373,7 +4373,7 @@ export const tools: readonly ShelfTool[] = [
                 "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
               },
               "kind": {
-                "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+                "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
                 "enum": [
                   "link",
                   "idea",
@@ -4381,7 +4381,7 @@ export const tools: readonly ShelfTool[] = [
                 ]
               },
               "state": {
-                "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+                "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
                 "enum": [
                   "suggested",
                   "kept",
@@ -5729,7 +5729,7 @@ export const tools: readonly ShelfTool[] = [
   {
     "name": "shelf_cite",
     "scope": "shelf:write",
-    "description": "Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what his shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.",
+    "description": "Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what the owner's shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -5934,7 +5934,7 @@ export const tools: readonly ShelfTool[] = [
                 "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
               },
               "kind": {
-                "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+                "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
                 "enum": [
                   "link",
                   "idea",
@@ -6063,7 +6063,7 @@ export const tools: readonly ShelfTool[] = [
                   "minLength": 1,
                   "maxLength": 2000
                 },
-                "description": "The owner's own notes on it, from his saves and tags."
+                "description": "The owner's own notes on it, from the owner's saves and tags."
               },
               "digest": {
                 "type": "object",
@@ -6342,7 +6342,7 @@ export const tools: readonly ShelfTool[] = [
               "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
             },
             "kind": {
-              "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+              "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
               "enum": [
                 "link",
                 "idea",
@@ -6350,7 +6350,7 @@ export const tools: readonly ShelfTool[] = [
               ]
             },
             "state": {
-              "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+              "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
               "enum": [
                 "suggested",
                 "kept",
@@ -7344,7 +7344,7 @@ export const tools: readonly ShelfTool[] = [
   {
     "name": "shelf_page_save",
     "scope": "shelf:page",
-    "description": "Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from his taste: it never shows in shelf_context, his review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on his page at the link.",
+    "description": "Save a written report as a page and get back its link, for a message that would run past its length: the message carries the link, the page carries the write-up. A page is kept apart from the owner's taste: it never shows in shelf_context, the owner's review queue, boards, enrichment or mentions, and search or recent show it only with kind page. The owner, keys that read the shelf, and the key that saved it can open it; it opens on the owner's page at the link.",
     "inputSchema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
@@ -7406,7 +7406,7 @@ export const tools: readonly ShelfTool[] = [
           "format": "uri",
           "pattern": "^https?://",
           "maxLength": 2048,
-          "description": "The page's link: <the shelf's public address>/p/<id>. It opens on his signed-in shelf page."
+          "description": "The page's link: <the shelf's public address>/p/<id>. It opens on the owner's signed-in shelf page."
         },
         "ticket": {
           "description": "A owner-services ticket key, such as APP-289.",
@@ -8082,7 +8082,7 @@ export const tools: readonly ShelfTool[] = [
           "maxItems": 3,
           "uniqueItems": true,
           "items": {
-            "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+            "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
             "enum": [
               "suggested",
               "kept",
@@ -8137,7 +8137,7 @@ export const tools: readonly ShelfTool[] = [
                 "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
               },
               "kind": {
-                "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+                "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
                 "enum": [
                   "link",
                   "idea",
@@ -8145,7 +8145,7 @@ export const tools: readonly ShelfTool[] = [
                 ]
               },
               "state": {
-                "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+                "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
                 "enum": [
                   "suggested",
                   "kept",
@@ -9082,7 +9082,7 @@ export const tools: readonly ShelfTool[] = [
                 "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
               },
               "state": {
-                "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+                "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
                 "enum": [
                   "suggested",
                   "kept",
@@ -9270,7 +9270,7 @@ export const tools: readonly ShelfTool[] = [
                     "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
                   },
                   "kind": {
-                    "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+                    "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
                     "enum": [
                       "link",
                       "idea",
@@ -9278,7 +9278,7 @@ export const tools: readonly ShelfTool[] = [
                     ]
                   },
                   "state": {
-                    "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+                    "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
                     "enum": [
                       "suggested",
                       "kept",
@@ -10381,7 +10381,7 @@ export const tools: readonly ShelfTool[] = [
               "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
             },
             "kind": {
-              "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+              "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
               "enum": [
                 "link",
                 "idea",
@@ -10389,7 +10389,7 @@ export const tools: readonly ShelfTool[] = [
               ]
             },
             "state": {
-              "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+              "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
               "enum": [
                 "suggested",
                 "kept",
@@ -11548,7 +11548,7 @@ export const tools: readonly ShelfTool[] = [
           "maxItems": 3,
           "uniqueItems": true,
           "items": {
-            "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+            "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
             "enum": [
               "suggested",
               "kept",
@@ -11620,7 +11620,7 @@ export const tools: readonly ShelfTool[] = [
                     "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
                   },
                   "kind": {
-                    "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+                    "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
                     "enum": [
                       "link",
                       "idea",
@@ -11628,7 +11628,7 @@ export const tools: readonly ShelfTool[] = [
                     ]
                   },
                   "state": {
-                    "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+                    "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
                     "enum": [
                       "suggested",
                       "kept",
@@ -12580,7 +12580,7 @@ export const tools: readonly ShelfTool[] = [
               "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
             },
             "kind": {
-              "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+              "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
               "enum": [
                 "link",
                 "idea",
@@ -12588,7 +12588,7 @@ export const tools: readonly ShelfTool[] = [
               ]
             },
             "state": {
-              "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+              "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
               "enum": [
                 "suggested",
                 "kept",
@@ -13535,7 +13535,7 @@ export const tools: readonly ShelfTool[] = [
               "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
             },
             "kind": {
-              "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+              "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
               "enum": [
                 "link",
                 "idea",
@@ -13543,7 +13543,7 @@ export const tools: readonly ShelfTool[] = [
               ]
             },
             "state": {
-              "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+              "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
               "enum": [
                 "suggested",
                 "kept",

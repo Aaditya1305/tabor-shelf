@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contracts.tabor-shelf.invalid/shelf/v1/tools/shelf_cite.input.schema.json",
   "title": "ShelfCiteInput",
-  "description": "Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what his shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.",
+  "description": "Record that a piece of work (a ticket, or a page by its URL) drew on shelf items, so the owner can see what the owner's shelf fed. Give work.ticket, work.url or both. Items your key can't see are skipped as not-found; citing the same item for the same work again is skipped as already-cited.",
   "x-schemaVersion": 1,
   "x-scope": "shelf:write",
   "type": "object",

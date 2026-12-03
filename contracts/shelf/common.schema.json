@@ -52,7 +52,7 @@
     },
     "kind": {
       "title": "ItemKind",
-      "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from his taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
+      "description": "link: a saved URL. idea: a bare idea in words, with no URL. page: an agent's written report (Markdown), kept apart from the owner's taste: never in shelf_context, review, boards, enrichment or mentions, and in search or recent only when asked for with kind page.",
       "enum": [
         "link",
         "idea",
@@ -69,7 +69,7 @@
     },
     "itemState": {
       "title": "ItemState",
-      "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for his keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
+      "description": "Where the item stands in the owner's review. suggested: saved by an agent, waiting for the owner's keep or toss. kept: saved by the owner (kept from the start) or kept in review. tossed: tossed in review. Search and recent show suggested and kept unless asked otherwise.",
       "enum": [
         "suggested",
         "kept",

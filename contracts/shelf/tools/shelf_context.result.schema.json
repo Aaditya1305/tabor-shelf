@@ -79,7 +79,7 @@
             "items": {
               "$ref": "../common.schema.json#/$defs/note"
             },
-            "description": "The owner's own notes on it, from his saves and tags."
+            "description": "The owner's own notes on it, from the owner's saves and tags."
           },
           "digest": {
             "$ref": "../digest.schema.json"
