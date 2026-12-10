@@ -13,7 +13,7 @@ export function modeBlock(tokensCss: string, slug: string): string {
 
 /** kit-mode.css: light by default, the dark mode's roles on the light mode's element under prefers-color-scheme: dark.
  *  :root[data-kit-mode] outranks tokens.css' bare [data-kit-mode] selector, so dark wins whatever the sheet order. */
-export function modeSheet(tokensCss: string): string {
+function modeSheet(tokensCss: string): string {
   return `/* Derived at start from the shelf tokens.css (src/server/page/kit-css.ts): ${DARK_MODE}'s roles when the phone is dark. */
 :root { color-scheme: light; }
 @media (prefers-color-scheme: dark) {

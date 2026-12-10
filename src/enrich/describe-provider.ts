@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { ModelFailure, type DirectFn } from "./describe.ts";
 
 type Env = Record<string, string | undefined>;
-export const CALL_TIMEOUT_MS = 60_000;
+const CALL_TIMEOUT_MS = 60_000;
 const RESPONSE_CAP = 1_000_000;
 
 /** The optional local adapter is absent from public releases. No login or subprocess fallback there. */

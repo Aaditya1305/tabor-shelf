@@ -10,7 +10,7 @@ import type { EnrichmentStore, EnrichmentUpdate, PendingItem } from "./interface
 
 export type RemoteFetch = (url: string, init: { method: string; headers: Record<string, string>; body?: string; signal?: AbortSignal }) => Promise<{ status: number; json(): Promise<unknown> }>;
 
-export interface RemoteStoreConfig {
+interface RemoteStoreConfig {
   url?: string | undefined;
   keyFile?: string | undefined;
   fetch?: RemoteFetch;
@@ -20,7 +20,7 @@ export interface RemoteStoreConfig {
 const CODE = /^[a-z][a-z0-9-]{1,63}$/;
 const ULID = /^[0-7][0-9A-HJKMNP-TV-Z]{25}$/;
 
-export class RemoteStoreError extends Error {
+class RemoteStoreError extends Error {
   readonly status: number;
   readonly code: string;
   constructor(status: number, code: string) {

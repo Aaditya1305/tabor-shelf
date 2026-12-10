@@ -6,11 +6,11 @@ import { knownHandles, splitKnown } from "./known.ts";
 import { enqueue } from "./outbox.ts";
 
 export { knownHandles, splitKnown } from "./known.ts";
-export { enqueue, getRow, listRows, migrateMentions, HANDLES_PER_COMMENT, NOTE_CAP, TITLE_CAP, type OutboxRow } from "./outbox.ts";
-export { createSender, commentBody, defang, envelopeId, type FetchLike, type SendOutcome, type SenderConfig } from "./send.ts";
+export { enqueue, getRow, listRows, migrateMentions, type OutboxRow } from "./outbox.ts";
+export { createSender, commentBody, type FetchLike } from "./send.ts";
 export { BACKOFF_MS, drain, MAX_ATTEMPTS, startMentionWorker, WAIT_MS, type LogLine } from "./worker.ts";
 
-export interface QueueInput {
+interface QueueInput {
   itemId: string;
   itemTitle?: string | undefined;
   /** The handles this call newly tagged (or a save's for list). */

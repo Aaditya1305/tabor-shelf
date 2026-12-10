@@ -37,7 +37,7 @@ type Args = Record<string, any>;
 type Run = (ctx: ToolContext, args: Args) => unknown | Promise<unknown>;
 
 /** Tools whose result carries saved third-party text; their descriptions say so. */
-export const CARRIES_THIRD_PARTY: ReadonlySet<ShelfToolName> = new Set([
+const CARRIES_THIRD_PARTY: ReadonlySet<ShelfToolName> = new Set([
   "shelf_save", "shelf_save_many", "shelf_search", "shelf_get", "shelf_recent", "shelf_tag", "shelf_set_visibility", "shelf_context",
   "shelf_board_items",
 ]);

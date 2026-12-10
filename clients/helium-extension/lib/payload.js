@@ -3,7 +3,7 @@
 
 export const NOTE_MAX = 2000;
 /** A handle: 2 to 32 lowercase letters, digits or hyphens, starting with a letter (part 1). */
-export const HANDLE_RE = /^[a-z][a-z0-9-]{1,31}$/;
+const HANDLE_RE = /^[a-z][a-z0-9-]{1,31}$/;
 
 const SAVEABLE_PROTOCOLS = new Set(["http:", "https:"]);
 

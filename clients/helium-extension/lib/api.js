@@ -2,7 +2,7 @@
 // fetch is passed in, so tests run it without a network. The key goes only in the Authorization header to the
 // configured base, and never into a result, a message or a log.
 
-export const TIMEOUT_MS = 10_000;
+const TIMEOUT_MS = 10_000;
 const OUTCOMES = new Set(["created", "added-saver", "already-saved"]);
 
 /** Turns an HTTP answer into one of: saved (with the outcome), retry (keep it queued) or refused (drop it, tell him).

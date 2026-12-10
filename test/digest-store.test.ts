@@ -292,3 +292,78 @@ test("meaning search indexes the tail of a long transcript despite a truncating 
     assert.ok(count > 1);
   } finally { f.shelf.close(); }
 });
+
+test("measured digest validates, round-trips, survives edits and is replaced by a re-put", async () => {
+  const { readFileSync } = await import("node:fs");
+  const good = JSON.parse(readFileSync(new URL("./fixtures/digest-measured-good.json", import.meta.url), "utf8"));
+  const bad = JSON.parse(readFileSync(new URL("./fixtures/digest-measured-bad.json", import.meta.url), "utf8"));
+  const f = setup();
+  try {
+    const claim = f.shelf.claimDigests(f.worker)[0]!;
+    for (const measured of [bad, { ...good, cuts: [5] }, { ...good, cuts: Array.from({ length: 601 }, (_, i) => (i + 1) / 200) }]) {
+      await assert.rejects(f.shelf.putDigest(f.worker, f.item.id, { lease: claim.lease, digest: { ...data(), measured } }), (e: any) => e.code === "invalid");
+    }
+    await f.shelf.putDigest(f.worker, f.item.id, { lease: claim.lease, digest: { ...data(), measured: good } });
+    assert.deepEqual(f.shelf.get({ actor: f.owner, id: f.item.id })!.digest!.data.measured, good);
+    assert.equal((await f.shelf.search({ actor: f.owner, q: "automobile", mode: "word" })).hits[0]!.item.id, f.item.id);
+    assert.deepEqual((await f.shelf.editDigest(f.owner, f.item.id, { hook: "Correction" })).data.measured, good);
+    await assert.rejects(f.shelf.editDigest(f.owner, f.item.id, { measured: good }), (e: any) => e.code === "invalid");
+    f.shelf.queueDigest(f.owner, f.item.id);
+    const next = f.shelf.claimDigests(f.worker)[0]!;
+    assert.equal((await f.shelf.putDigest(f.worker, f.item.id, { lease: next.lease, digest: data(2) })).data.measured, undefined);
+  } finally { f.shelf.close(); }
+});
+
+test("automatic video digest queues only eligible items and preserves completed jobs", async () => {
+  const f = makeShelf();
+  try {
+    const save = (name: string) => f.shelf.save({ actor: f.owner, url: `https://example.com/${name}` }).item!;
+    const video = save("video"), privateVideo = save("private"), tossed = save("tossed"), article = save("article"), done = save("done"), digested = save("digested");
+    for (const item of [video, privateVideo, tossed, done, digested]) f.shelf.db.prepare("UPDATE items SET cls_type = 'video' WHERE id = ?").run(item.id);
+    f.shelf.db.prepare("UPDATE items SET cls_type = 'article' WHERE id = ?").run(article.id);
+    f.shelf.setVisibility({ actor: f.owner, id: privateVideo.id, visibility: "private" });
+    f.shelf.review({ actor: f.owner, ids: [tossed.id], action: "toss" });
+    f.shelf.db.prepare("INSERT INTO digest_jobs(item_seq, state) SELECT seq, 'done' FROM items WHERE id = ?").run(done.id);
+    f.shelf.db.prepare("INSERT INTO digests(item_seq, record) SELECT seq, '{}' FROM items WHERE id = ?").run(digested.id);
+    assert.deepEqual(f.shelf.digestAuto(f.owner), { videos: false });
+    assert.deepEqual(f.shelf.digestJobs(f.owner).map(j => j.itemId), [done.id]);
+    f.shelf.setDigestAuto(f.owner, { videos: true });
+    assert.deepEqual(new Set(f.shelf.digestJobs(f.owner).map(j => j.itemId)), new Set([video.id, done.id]));
+    assert.equal(f.shelf.digestJobs(f.owner).find(j => j.itemId === done.id)!.state, "done");
+    f.shelf.setDigestAuto(f.owner, { videos: false });
+    const later = save("later");
+    f.shelf.db.prepare("UPDATE items SET cls_type = 'video' WHERE id = ?").run(later.id);
+    assert.ok(!f.shelf.digestJobs(f.owner).some(j => j.itemId === later.id));
+  } finally { f.shelf.close(); }
+});
+
+test("digest auto API is owner-only and validates its input", async () => {
+  const h = harness();
+  try {
+    for (const method of ["GET", "POST"]) {
+      const request = (key?: string) => h.app.request("/v1/digest/auto", { method, headers: { ...(key ? { authorization: `Bearer ${key}` } : {}), "content-type": "application/json" }, ...(method === "POST" ? { body: JSON.stringify({ videos: true }) } : {}) });
+      assert.equal((await request()).status, 401);
+      assert.equal((await request(h.keys.researcher)).status, 403);
+      assert.equal((await request(h.keys.owner)).status, 200);
+    }
+    assert.equal((await h.post("/v1/digest/auto", h.keys.owner!, { videos: "yes" })).status, 400);
+  } finally { h.shelf.close(); }
+});
+
+test("migration 10 applies to a copy of a v9 database", async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const { copyFileSync } = await import("node:fs");
+  const { MIGRATIONS, migrate } = await import("../src/store/migrations.ts");
+  const root = mkdtempSync(join(tmpdir(), "digest-v9-"));
+  try {
+    const original = join(root, "v9.db"), copy = join(root, "copy.db");
+    const db = new DatabaseSync(original);
+    db.exec("CREATE TABLE schema_migrations (version INTEGER PRIMARY KEY, name TEXT NOT NULL, applied_at TEXT NOT NULL)");
+    for (const m of MIGRATIONS.filter(m => m.version <= 9)) { db.exec(m.sql); db.prepare("INSERT INTO schema_migrations VALUES (?, ?, ?)").run(m.version, m.name, "2026-12-01"); }
+    db.close(); copyFileSync(original, copy);
+    const upgraded = new DatabaseSync(copy);
+    assert.deepEqual(migrate(upgraded), [10]);
+    assert.deepEqual(migrate(upgraded), []);
+    upgraded.close();
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

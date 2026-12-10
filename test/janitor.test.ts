@@ -14,7 +14,7 @@ import { DEFAULT_MODEL, loadConfig, ShelfKey } from "../src/agents/janitor/confi
 import { checkProposePlan, fileSummary, proposeSummary, type ProposePlan } from "../src/agents/janitor/plan.ts";
 import { fileTask, proposeTask, RULE_DATA, RULE_DELETE, RULE_NOTES, RULE_PLACE, RULE_SIZE, SYSTEM_PROMPT } from "../src/agents/janitor/prompt.ts";
 import { agentEnv, agentOptions, type QueryFn } from "../src/agents/janitor/run.ts";
-import { digestItem, readKept, shelfClient, unfiled } from "../src/agents/janitor/shelf.ts";
+import { digestItem, readKept, unfiled } from "../src/agents/janitor/shelf.ts";
 import { allowedTools, disallowedTools, mcpName } from "../src/agents/janitor/tools.ts";
 import { harness } from "./server-harness.ts";
 

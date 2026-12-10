@@ -10,13 +10,13 @@ import { clean } from "./shelf.ts";
 export const REASON_MAX = 200;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export interface Judged {
+interface Judged {
   reason: string;
   /** ISO time the model left the item. */
   at: string;
 }
 
-export interface JanitorState {
+interface JanitorState {
   version: 1;
   /** The approved proposal whose board set these judgments are against; null before the first pass. */
   proposalId: string | null;
@@ -117,7 +117,7 @@ export function recordLeft(state: JanitorState, stillUnfiled: string[], left: Ar
 
 // ---------------------------------------------------------------- the loop's pace
 
-export const BACKOFF_MS = [60_000, 5 * 60_000, 15 * 60_000] as const;
+const BACKOFF_MS = [60_000, 5 * 60_000, 15 * 60_000] as const;
 
 /** How long the loop waits before the next pass: the normal interval after a good pass, 1, 5, then 15 minutes after errors in a row. */
 export function nextWaitMs(errorsInARow: number, loopMs: number): number {

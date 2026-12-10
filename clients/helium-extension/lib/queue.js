@@ -11,7 +11,7 @@ export function backoffMs(attempts) {
 }
 
 /** What makes two queued saves the same save: the link or idea and the note and for list. */
-export function sameSave(a, b) {
+function sameSave(a, b) {
   return JSON.stringify([a.url ?? null, a.text ?? null, a.note ?? null, a.for ?? [], a.tags ?? []]) ===
     JSON.stringify([b.url ?? null, b.text ?? null, b.note ?? null, b.for ?? [], b.tags ?? []]);
 }

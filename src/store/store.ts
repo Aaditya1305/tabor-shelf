@@ -15,12 +15,12 @@ import { ulid } from "./ulid.ts";
 import { hashKey, newKey, sameHash, isValidScope, importScope, KEY_PATTERN, KEY_NAME_PATTERN, SOURCE_PATTERN } from "./keys.ts";
 import { cosine, fromBlob, toBlob, type Embedder } from "./embedder.ts";
 
-export const HANDLE_PATTERN = /^[a-z][a-z0-9-]{1,31}$/;
+const HANDLE_PATTERN = /^[a-z][a-z0-9-]{1,31}$/;
 const ULID_PATTERN = /^[0-7][0-9A-HJKMNP-TV-Z]{25}$/;
 const ERROR_CODE_PATTERN = /^[a-z][a-z0-9-]{1,63}$/;
 export const RRF_K = 60;
 /** Enrichment failures an item may have before it stays failed; retryable reasons come due again after a backoff. */
-export const ENRICH_ATTEMPTS = 3;
+const ENRICH_ATTEMPTS = 3;
 export const ENRICH_BACKOFF_MS = [5 * 60_000, 30 * 60_000] as const;
 const ENRICH_RETRYABLE: ReadonlySet<string> = new Set(["fetch-timeout", "model-error", "embed-error"]);
 const ALL_STATES: readonly ItemState[] = ["suggested", "kept", "tossed"];
@@ -28,7 +28,7 @@ const DEFAULT_STATES: readonly ItemState[] = ["suggested", "kept"];
 const SYSTEM = "(system)";
 const CLI = "(cli)";
 
-export type ShelfErrorCode = "forbidden" | "not-found" | "invalid" | "invalid-url" | "denied-host" | "needs-resolve" | "no-embedder" | "conflict" | "too-big" | "rate-limited" | "files-off" | "unsupported-type" | "storage-full" | "file-storage";
+type ShelfErrorCode = "forbidden" | "not-found" | "invalid" | "invalid-url" | "denied-host" | "needs-resolve" | "no-embedder" | "conflict" | "too-big" | "rate-limited" | "files-off" | "unsupported-type" | "storage-full" | "file-storage";
 export class ShelfError extends Error {
   readonly code: ShelfErrorCode;
   constructor(code: ShelfErrorCode, message: string) {
@@ -73,14 +73,14 @@ export interface SaveInput {
   via?: string;
 }
 
-export type SaveOutcome = "created" | "added-saver" | "already-saved";
+type SaveOutcome = "created" | "added-saver" | "already-saved";
 /** item is absent (hidden: true) when the link is already on the shelf but this key may not see it (private or tossed). */
 export interface SaveResult {
   outcome: SaveOutcome;
   item?: ShelfItem;
   hidden?: true;
 }
-export type SaveManyResult = ({ ok: true } & SaveResult) | { ok: false; error: { code: ShelfErrorCode; message: string } };
+type SaveManyResult = ({ ok: true } & SaveResult) | { ok: false; error: { code: ShelfErrorCode; message: string } };
 
 export interface Filters {
   kind?: ItemKind;
@@ -99,18 +99,18 @@ export interface Filters {
   board?: string;
 }
 
-export interface SearchInput extends Filters {
+interface SearchInput extends Filters {
   q: string;
   mode?: "hybrid" | "word" | "meaning";
   limit?: number;
 }
-export interface SearchHit {
+interface SearchHit {
   item: ShelfItem;
   score: number;
   /** The matching words in context, from the word index (word and hybrid modes). */
   snippet?: string;
 }
-export interface SearchResult {
+interface SearchResult {
   mode: "hybrid" | "word" | "meaning";
   hits: SearchHit[];
   /** How many visible items matched, before the limit. */
@@ -119,7 +119,7 @@ export interface SearchResult {
   meaningUnavailable?: true;
 }
 
-export interface EnrichmentPatch {
+interface EnrichmentPatch {
   state: "pending" | "done" | "failed";
   title?: string;
   description?: string;
@@ -128,7 +128,7 @@ export interface EnrichmentPatch {
   error?: string;
 }
 
-export interface KeyInfo {
+interface KeyInfo {
   name: string;
   handle: string;
   scopes: string[];
@@ -137,7 +137,7 @@ export interface KeyInfo {
 }
 
 /** One key's use, for the owner (shelf_keys). Never a key or its hash. */
-export interface KeyUsage {
+interface KeyUsage {
   name: string;
   handle: string;
   scopes: string[];
@@ -150,14 +150,14 @@ export interface KeyUsage {
 }
 
 /** One proposed board: a name, an intention and the items to file in it on approval. */
-export interface ProposedBoardInput {
+interface ProposedBoardInput {
   name: string;
   intention: string;
   itemIds: string[];
 }
 
 /** What a file or unfile did: the board, the items that moved, and the ones skipped with why. */
-export interface BoardFiling {
+interface BoardFiling {
   board: BoardRef;
   changed: string[];
   skipped: Array<{ id: string; reason: string }>;
@@ -165,21 +165,21 @@ export interface BoardFiling {
 
 /** A page (APP-72): an agent's written report. Title 1 to 200 characters on one line, body Markdown up to 100,000
  * characters, an optional ticket key, and up to 3 https image URLs the body may show. */
-export interface PageInput {
+interface PageInput {
   title: string;
   body: string;
   ticket?: string;
   images?: string[];
 }
-export const PAGE_TITLE_MAX = 200;
+const PAGE_TITLE_MAX = 200;
 export const PAGE_BODY_MAX = 100_000;
-export const PAGE_IMAGES_MAX = 3;
-export const TICKET_PATTERN = /^[A-Z][A-Z0-9]{0,15}-[1-9][0-9]{0,8}$/;
+const PAGE_IMAGES_MAX = 3;
+const TICKET_PATTERN = /^[A-Z][A-Z0-9]{0,15}-[1-9][0-9]{0,8}$/;
 /** An image a page may show: https only, no login, none of the characters that would end a CSP source or an attribute. */
 const PAGE_IMAGE_PATTERN = /^https:\/\/[^\s;,'"]+$/;
 
-export const BOARDS_MAX = 20;
-export const PROPOSAL_REFS_MAX = 2000;
+const BOARDS_MAX = 20;
+const PROPOSAL_REFS_MAX = 2000;
 const PROPOSAL_STATES: readonly ProposalState[] = ["pending", "approved", "rejected", "superseded"];
 
 type Row = Record<string, unknown>;
@@ -1159,6 +1159,23 @@ export class Shelf {
     }));
   }
 
+  digestAuto(actor: Actor): { videos: boolean } {
+    this.requireOwner(actor);
+    const row = this.db.prepare("SELECT value FROM digest_settings WHERE key = 'videos'").get() as Row | undefined;
+    return { videos: row?.value === 1 };
+  }
+
+  setDigestAuto(actor: Actor, input: unknown): { videos: boolean } {
+    return this.call("digest.auto", actor, null, () => this.tx(() => {
+      this.requireOwner(actor);
+      if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).length !== 1 || typeof (input as { videos?: unknown }).videos !== "boolean") throw new ShelfError("invalid", "auto needs videos: boolean");
+      const videos = (input as { videos: boolean }).videos;
+      this.db.prepare("INSERT INTO digest_settings(key, value) VALUES ('videos', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(videos ? 1 : 0);
+      this.syncDigestQueue();
+      return { videos };
+    }));
+  }
+
   digestRules(actor: Actor): Array<{ boardId: string; enabled: boolean }> {
     this.requireOwner(actor);
     return (this.db.prepare("SELECT board_id, enabled FROM digest_rules ORDER BY board_id").all() as Row[])
@@ -1190,6 +1207,11 @@ export class Shelf {
         EXISTS (SELECT 1 FROM tags t WHERE t.item_seq = i.seq AND t.handle = 'gemini') OR
         EXISTS (SELECT 1 FROM board_items bi JOIN boards b ON b.id = bi.board_id JOIN digest_rules r ON r.board_id = b.id
           WHERE bi.item_seq = i.seq AND b.archived_at IS NULL AND r.enabled = 1))`).run();
+    this.db.prepare(`INSERT OR IGNORE INTO digest_jobs(item_seq)
+      SELECT i.seq FROM items i WHERE i.kind = 'link' AND i.visibility = 'shared'
+        AND i.state IN ('kept', 'suggested') AND i.cls_type = 'video'
+        AND NOT EXISTS (SELECT 1 FROM digests d WHERE d.item_seq = i.seq)
+        AND EXISTS (SELECT 1 FROM digest_settings WHERE key = 'videos' AND value = 1)`).run();
     this.db.prepare(`UPDATE digest_jobs SET state = CASE WHEN attempts >= 3 THEN 'failed' ELSE 'pending' END,
       failure_reason = 'lease-expired', lease = NULL, lease_key = NULL, lease_expires_at = NULL
       WHERE state = 'leased' AND lease_expires_at <= ?`).run(this.iso());

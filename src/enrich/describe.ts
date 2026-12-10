@@ -9,8 +9,8 @@ import { vocabulary } from "../generated/contract.ts";
 import { EnrichError } from "./errors.ts";
 import { clean, type Meta, type Platform } from "./fetch-meta.ts";
 
-export const MODEL = "gpt-6-luna";
-export const EFFORT = "low";
+const MODEL = "gpt-6-luna";
+const EFFORT = "low";
 export const LIMITS = { description: 600, why: 140, title: 120, topics: 6 } as const;
 
 export const TYPES = vocabulary.types.map((t) => t.slug) as ItemType[];
@@ -19,7 +19,7 @@ const TYPE_SET = new Set<string>(TYPES);
 const TOPIC_SET = new Set<string>(TOPICS);
 
 export type Effort = "low" | "medium" | "high";
-export interface DirectOptions { model: string; effort: Effort; json: true; system: string }
+interface DirectOptions { model: string; effort: Effort; json: true; system: string }
 export interface DirectAnswer {
   text: string;
   value?: unknown;
@@ -67,7 +67,7 @@ const IDEA_CAP = 4000;
 const safeJson = (v: unknown) => JSON.stringify(v, null, 1).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 
 /** The data block's content: only fields the model needs, each cleaned and capped again (defense in depth). */
-export function itemData(input: DescribeInput): Record<string, unknown> {
+function itemData(input: DescribeInput): Record<string, unknown> {
   const fetched: Record<string, string> = {};
   for (const k of ["title", "author", "siteName", "text"] as const) {
     const v = clean(input.meta?.[k], k === "text" ? 2000 : 300);
@@ -104,7 +104,7 @@ ${safeJson(itemData(input))}
 
 // ---------------------------------------------------------------- checking the answer
 
-export interface Described {
+interface Described {
   description: string;
   classifiers: Classifiers;
   /** Only when the item had no title and the model gave one. */
@@ -114,7 +114,7 @@ export interface Described {
 type Check = { ok: true; value: Described; repaired: string[] } | { ok: false; reason: string; vocabulary: boolean; partial?: Described };
 
 /** One paragraph of plain text, cut at a sentence (or word) boundary to fit. */
-export function fitParagraph(s: string, max: number): string {
+function fitParagraph(s: string, max: number): string {
   if (s.length <= max) return s;
   const head = s.slice(0, max);
   const sentence = head.search(/[.!?](?=[^.!?]*$)/);
@@ -173,7 +173,7 @@ export interface DescribeResult extends Described {
   repaired: string[];
 }
 
-export interface DescribeDeps { direct?: DirectFn; model?: string; effort?: Effort; env?: Record<string, string | undefined> }
+interface DescribeDeps { direct?: DirectFn; model?: string; effort?: Effort; env?: Record<string, string | undefined> }
 
 /**
  * Describes one item: at most two calls. Throws EnrichError model-error when the call itself fails, and model-invalid

@@ -3,12 +3,13 @@
 Tabor shelf is one reference memory that you and your agents save into and search through an MCP server.
 Keep links, ideas, notes, reports and media together, with your own notes and the agents that saved them.
 Run it on your computer or a small server, and connect an MCP client to the same shelf.
+Want your agent to install it? [Copy the install prompt](INSTALL_PROMPT.md) into Claude Code, Codex or any agent with a shell.
 Setting it up with an AI agent? Point it at [AGENTS.md](AGENTS.md): what the shelf holds, its tools, and three ways to fit it to how you work.
 
 You need Linux or macOS (Windows through WSL), git, curl, **Node 24 or newer** (tested on 24 and 26) and **pnpm 11**.
 No Node yet? Install it from [nodejs.org](https://nodejs.org) or with a version manager (`fnm install 24`), then `corepack enable` gives you pnpm.
 Open a new terminal later? Run `source ~/.local/share/tabor/env` there first, so the CLI knows your shelf and key.
-Allow about 550 MB of disk for dependencies and the search model, and about 300 MB of free memory for local use.
+Allow about 1.5 GB of disk for dependencies and the search model, and about 300 MB of free memory for local use.
 The first install downloads about 500 MB of dependencies and a 23 MB MiniLM search model; it can take several minutes.
 
 ## Laptop: install and connect

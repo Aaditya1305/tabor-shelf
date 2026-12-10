@@ -1,7 +1,7 @@
 // Days are America/Los_Angeles days (APP-20 decision b): a bare YYYY-MM-DD in since or until names a Pacific day, as
 // on owner-services' read path. The store takes a bare date as a UTC day, so the server turns a bare date into the
 // exact instants that bound the Pacific day before it reaches the store; a full RFC 3339 time passes through as it is.
-export const HOME_TZ = "America/Los_Angeles";
+const HOME_TZ = "America/Los_Angeles";
 const BARE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 const fmt = new Intl.DateTimeFormat("en-US", {
@@ -16,7 +16,7 @@ function offsetAt(t: number): number {
 }
 
 /** The instant a Pacific day starts. */
-export function pacificMidnight(y: number, m: number, d: number): number {
+function pacificMidnight(y: number, m: number, d: number): number {
   const wall = Date.UTC(y, m - 1, d);
   let t = wall - offsetAt(wall);
   t = wall - offsetAt(t);

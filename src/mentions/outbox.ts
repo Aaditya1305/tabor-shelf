@@ -5,13 +5,13 @@ import type { DatabaseSync } from "node:sqlite";
 import { ulid } from "./ulid.ts";
 
 /** owner-services counts at most 10 handles per write (MENTIONS_PER_WRITE), so a tag call with more makes more comments. */
-export const HANDLES_PER_COMMENT = 10;
+const HANDLES_PER_COMMENT = 10;
 /** The saved title goes into the comment cut to this many characters, and only as a quoted, marked title. */
 export const TITLE_CAP = 80;
 /** The tagger's own note goes into the comment cut to this many characters. */
 export const NOTE_CAP = 280;
 
-export type OutboxState = "queued" | "sent" | "failed";
+type OutboxState = "queued" | "sent" | "failed";
 
 export interface OutboxRow {
   id: string;
@@ -69,7 +69,7 @@ export function cap(text: string, max: number): string {
   return chars.length <= max ? text : `${chars.slice(0, max - 1).join("")}…`;
 }
 
-export interface EnqueueInput {
+interface EnqueueInput {
   itemId: string;
   /** The item's saved title (third-party words); stored cut to TITLE_CAP and only ever quoted. */
   itemTitle?: string | undefined;
@@ -81,7 +81,7 @@ export interface EnqueueInput {
   idemKey: string;
 }
 
-export interface EnqueueResult {
+interface EnqueueResult {
   /** The rows for this call, new or already there. */
   ids: string[];
   /** false when the idempotency key was seen before and nothing new was queued. */
@@ -134,7 +134,7 @@ interface RawRow {
   last_error_code: string | null; created_at: string; sent_at: string | null;
 }
 
-export function toRow(r: RawRow): OutboxRow {
+function toRow(r: RawRow): OutboxRow {
   return {
     id: r.id, itemId: r.item_id, itemTitle: r.item_title, handles: JSON.parse(r.handles) as string[], taggedBy: r.tagged_by,
     note: r.note, idemKey: r.idem_key, ticket: r.ticket ?? null, state: r.state, attempts: Number(r.attempts), envelopeSeq: Number(r.envelope_seq),

@@ -18,7 +18,7 @@ interface Pending {
   timer: ReturnType<typeof setTimeout> | null;
 }
 
-export interface PendingOptions {
+interface PendingOptions {
   shelf: Shelf;
   now: () => number;
   undoMs?: number | undefined;

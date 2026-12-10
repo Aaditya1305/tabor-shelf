@@ -6,9 +6,9 @@
 // ShortLinkResolver before it's saved. The host and parameter rules are the tables below.
 import { createHash } from "node:crypto";
 
-export type Platform = "x" | "threads" | "instagram" | "tiktok" | "youtube" | "github" | "web";
+type Platform = "x" | "threads" | "instagram" | "tiktok" | "youtube" | "github" | "web";
 
-export interface Normalized {
+interface Normalized {
   /** The canonical URL, kept on the item and shown. */
   url: string;
   /** The identity; urlKey = sha256(key). */
@@ -22,15 +22,15 @@ export interface Normalized {
 
 /** Query parameters dropped everywhere, plus every utm_* name. `s` and `t` are not here: on an ordinary site they can
  * be content (WordPress search is ?s=). Platforms drop their own extras (PLATFORM_DROP). */
-export const TRACKING_PARAMS: ReadonlySet<string> = new Set([
+const TRACKING_PARAMS: ReadonlySet<string> = new Set([
   "fbclid", "gclid", "dclid", "gbraid", "wbraid", "msclkid", "yclid", "twclid", "li_fat_id", "mc_cid", "mc_eid",
   "igsh", "igshid", "si", "ref", "ref_src", "ref_url", "_hsenc", "_hsmi", "mkt_tok", "oly_anon_id", "oly_enc_id",
   "vero_id", "spm", "share_id", "sharer", "rcm",
 ]);
-export const TRACKING_PREFIXES: readonly string[] = ["utm_"];
+const TRACKING_PREFIXES: readonly string[] = ["utm_"];
 
 /** Extra parameters dropped on a platform's non-post URLs (a profile, a search page). */
-export const PLATFORM_DROP: Readonly<Record<string, readonly string[]>> = {
+const PLATFORM_DROP: Readonly<Record<string, readonly string[]>> = {
   "x.com": ["s", "t"],
   "threads.com": ["xmt"],
   "instagram.com": ["hl", "img_index"],
@@ -39,15 +39,15 @@ export const PLATFORM_DROP: Readonly<Record<string, readonly string[]>> = {
 };
 
 /** Redirect hosts: a link on one of these is needsResolve. */
-export const SHORT_LINK_HOSTS: ReadonlySet<string> = new Set([
+const SHORT_LINK_HOSTS: ReadonlySet<string> = new Set([
   "t.co", "vm.tiktok.com", "vt.tiktok.com", "bit.ly", "buff.ly", "lnkd.in", "ow.ly", "tinyurl.com", "dlvr.it", "l.threads.com", "l.instagram.com",
 ]);
 
 /** Hosts that serve X posts. */
-export const X_HOSTS: ReadonlySet<string> = new Set(["x.com", "twitter.com", "fxtwitter.com", "vxtwitter.com", "fixupx.com", "fixvx.com", "nitter.net"]);
+const X_HOSTS: ReadonlySet<string> = new Set(["x.com", "twitter.com", "fxtwitter.com", "vxtwitter.com", "fixupx.com", "fixvx.com", "nitter.net"]);
 
 /** Host prefixes dropped before any rule runs. */
-export const DROP_HOST_PREFIX = /^(www|m|mobile)\./;
+const DROP_HOST_PREFIX = /^(www|m|mobile)\./;
 
 export class UrlError extends Error {
   readonly code = "invalid-url";

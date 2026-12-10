@@ -1,7 +1,7 @@
 # Install and connect an agent
 
 Tabor shelf runs on your own computer or [server](deploy.md). You need Linux or macOS (Windows through WSL),
-git, curl, Node 24 or newer (tested on 24 and 26) and pnpm 11, about 550 MB of disk, and about 300 MB of free memory while it runs.
+git, curl, Node 24 or newer (tested on 24 and 26) and pnpm 11, about 1.5 GB of disk, and about 300 MB of free memory while it runs.
 Install pnpm separately if needed (`npm install -g pnpm@11`); the installer can also enable it through corepack
 when available. The first dependency download is about 500 MB and can sit quietly for several minutes.
 

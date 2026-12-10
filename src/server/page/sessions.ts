@@ -10,10 +10,10 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { Actor, Shelf } from "../../store/index.ts";
 
-export const SESSION_DAYS = 30;
+const SESSION_DAYS = 30;
 export const SESSION_MS = SESSION_DAYS * 86_400_000;
 /** At most this many live sessions; signing in past it drops the oldest. */
-export const SESSION_MAX = 20;
+const SESSION_MAX = 20;
 /** last_seen_at is refreshed at most this often. */
 export const SEEN_EVERY_MS = 3_600_000;
 

@@ -5,7 +5,7 @@ import type { ShelfKey } from "./config.ts";
 
 export type CallTool = (tool: string, args: Record<string, unknown>) => Promise<any>;
 
-export class ShelfCallError extends Error {
+class ShelfCallError extends Error {
   readonly code: string;
   constructor(message: string, code: string) {
     super(message);
@@ -41,7 +41,7 @@ export function shelfClient(base: string, key: ShelfKey, fetchFn: typeof fetch =
   };
 }
 
-export interface KeptRead {
+interface KeptRead {
   items: any[];
   /** Kept items the shelf says this key may see. */
   total: number;

@@ -6,7 +6,7 @@ export type Mode = "propose" | "file";
 
 export const mcpName = (tool: string) => `mcp__${SERVER_NAME}__${tool}`;
 
-export const READ_TOOLS = [
+const READ_TOOLS = [
   "shelf_recent",
   "shelf_search",
   "shelf_get",
@@ -16,13 +16,13 @@ export const READ_TOOLS = [
   "shelf_vocabulary",
 ] as const;
 
-export const WRITE_TOOL: Record<Mode, string> = {
+const WRITE_TOOL: Record<Mode, string> = {
   propose: "shelf_board_propose",
   file: "shelf_board_file",
 };
 
 /** Every other shelf tool a key might list: denied by name as well, in case the key ever holds more scopes. */
-export const NEVER_TOOLS = [
+const NEVER_TOOLS = [
   "shelf_board_unfile",
   "shelf_proposal_decide",
   "shelf_board_access",

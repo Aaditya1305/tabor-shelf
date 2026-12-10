@@ -17,7 +17,6 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Embedder, EnrichmentStore, PendingItem } from "../src/enrich/interface.ts";
 import { MemoryStore } from "../src/enrich/memory-store.ts";
-import { miniLmEmbedder, noEmbedder } from "../src/enrich/embedder.ts";
 import { DEFAULTS, runForever, runOnce, type Summary, type WorkerDeps, type WorkerOptions } from "../src/enrich/worker.ts";
 import type { DirectFn, Effort } from "../src/enrich/describe.ts";
 import { RemoteEnrichmentStore } from "../src/enrich/remote-store.ts";
@@ -38,6 +37,9 @@ const USAGE = `usage: enrich [--once] [--limit N] [--measure N] [--fixture FILE]
               [--embed minilm|none] [--model M] [--effort low|medium|high]`;
 
 class Usage extends Error {}
+
+/** A stand-in that writes no meaning: for --measure runs of the fetch and describe steps on an in-memory store only. */
+const noEmbedder: Embedder = { model: "none", dims: 1, embed: async (texts) => texts.map(() => new Float32Array([0])) };
 
 interface Args { once: boolean; limit?: number; measure?: number; fixture?: string; concurrency?: number; batch?: number; embed: "minilm" | "none"; model?: string; effort?: Effort }
 

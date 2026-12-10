@@ -29,7 +29,7 @@ export interface ProposalView {
   current: number;
 }
 
-export interface ShelfView {
+interface ShelfView {
   firstRun?: { command: string | undefined; storage: string } | undefined;
   tab: PageTab;
   q: string;
@@ -61,7 +61,7 @@ const ASSET_V = "7";
  *  own layout (index.ts serves each). */
 const STYLESHEETS = ["tokens.css", "kit-mode.css", "kit-sdk.css", "kit-button.css", "kit-field.css", "shelf.css"];
 
-export type ButtonStyle = "primary" | "secondary" | "quiet" | "danger";
+type ButtonStyle = "primary" | "secondary" | "quiet" | "danger";
 
 /** The kit Button's markup (existing control structure): class kit-button with a host class beside it, the style and size as
  *  data attributes. Every action on the page is touch size (44 px): he uses it mostly on his phone. */
@@ -198,7 +198,7 @@ function select(name: string, label: string, value: string, options: string[]): 
 
 const BOARDS_SHOWN = 6;
 
-function proposedBoard(v: ShelfView, b: ShelfBoardProposal["boards"][number], examples: ShelfItem[]): string {
+function proposedBoard(b: ShelfBoardProposal["boards"][number], examples: ShelfItem[]): string {
   const ex = examples.map((it) => {
     const t = rowTitle(it);
     return `<li>${t.html}</li>`;
@@ -216,7 +216,7 @@ function proposalCard(v: ShelfView, pv: ProposalView): string {
   const p = pv.proposal;
   const decide = (decision: "approve" | "reject", label: string, style: ButtonStyle) =>
     `<form method="post" action="${esc(v.base)}/proposal" data-proposal="${decision}">${hidden("csrf", v.csrf)}${hidden("id", p.id)}${hidden("decision", decision)}${hidden("back", v.back)}${button(style, esc(label))}</form>`;
-  const items = p.boards.map((b, i) => proposedBoard(v, b, pv.examples[i] ?? []));
+  const items = p.boards.map((b, i) => proposedBoard(b, pv.examples[i] ?? []));
   const first = items.slice(0, BOARDS_SHOWN).join("");
   const rest = items.slice(BOARDS_SHOWN);
   const total = new Set(p.boards.flatMap((b) => b.itemIds)).size;
@@ -320,7 +320,7 @@ ${empty}
 
 // ---------------------------------------------------------------- a page (APP-72)
 
-export interface ReportView {
+interface ReportView {
   base: string;
   now: number;
   /** The page; absent with missing: no page this session may see has that id. */

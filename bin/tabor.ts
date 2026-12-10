@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { home, dbPath } from '../src/setup/config.ts';
+import { home } from '../src/setup/config.ts';
 import { doctor } from '../src/setup/doctor.ts';
 import { initKeys } from '../src/setup/keys.ts';
 import { storageAdmin } from '../src/setup/storage-admin.ts';

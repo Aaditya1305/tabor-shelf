@@ -9,7 +9,7 @@ export const SOURCE_PATTERN = /^[a-z][a-z0-9-]{1,31}$/;
  * janitor's (spec part 10): propose board sets, file and unfile items; with shelf:read, never a write to items.
  * shelf:digest only claims/puts/fails a video log through /v1/digest. shelf:page
  * (APP-72) saves pages (agents' reports) and reads only the pages its own key saved; alone it reaches nothing else. */
-export const BASE_SCOPES = ["shelf:read", "shelf:write", "shelf:owner", "shelf:enrich", "shelf:digest", "shelf:curate", "shelf:page", "shelf:pages:read"] as const;
+const BASE_SCOPES = ["shelf:read", "shelf:write", "shelf:owner", "shelf:enrich", "shelf:digest", "shelf:curate", "shelf:page", "shelf:pages:read"] as const;
 const IMPORT_PREFIX = "shelf:import:";
 
 export function newKey(): string {

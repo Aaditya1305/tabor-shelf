@@ -18,6 +18,8 @@ export const DIGEST_FIELDS = ["hook", "beats", "onScreenText", "format", "whyItW
 export function validTimes(data: DigestInput): boolean {
   // 1 fps evals round their final beat to the next whole second. Allow one sampled-frame boundary.
   const end = data.fps ? Math.ceil(data.seconds * data.fps) / data.fps : data.seconds;
+  const m = data.measured;
+  if (m && !m.cuts.every((cut, i) => cut < m.lengthS && (i === 0 || cut > m.cuts[i - 1]!))) return false;
   return data.beats.every((b, i) => b.end >= b.start && b.end <= end && (i === 0 ? b.start === 0 : b.start >= data.beats[i - 1]!.end))
     && data.onScreenText.every((t) => t.time <= end);
 }

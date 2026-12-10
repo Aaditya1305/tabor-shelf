@@ -8,7 +8,7 @@
 
 import { esc, safeHref } from "./html.ts";
 
-export interface MarkdownOptions {
+interface MarkdownOptions {
   /** The page's images: an image in the body shows only when its URL is exactly one of these. */
   images?: readonly string[];
 }

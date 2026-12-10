@@ -3,7 +3,7 @@
 import type { Classifiers } from "../generated/types.ts";
 import type { EnrichmentStore, EnrichmentUpdate, PendingItem } from "./interface.ts";
 
-export interface MemoryItem extends PendingItem {
+interface MemoryItem extends PendingItem {
   enrichment: { state: "pending" | "done" | "failed"; at?: string; model?: string; error?: string };
   description?: string;
   classifiers?: Classifiers;

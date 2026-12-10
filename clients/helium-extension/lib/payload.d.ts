@@ -13,7 +13,6 @@ export interface SaveInput {
   tags?: string[];
 }
 export declare const NOTE_MAX: number;
-export declare const HANDLE_RE: RegExp;
 export declare function isSaveableUrl(raw: unknown): boolean;
 export declare function cleanNote(raw: unknown): string;
 export declare function cleanHandles(list: unknown): string[];

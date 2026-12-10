@@ -32,8 +32,8 @@ import { dirname, join } from "node:path";
 
 export const DEFAULT_BASE = "https://shelf.example.com/shelf";
 export const KEY_QUESTION = "Paste your Tabor key";
-export const BASE_QUESTION = "The shelf's address (no trailing slash)";
-export const OUTPUT_FILE = "Save to Tabor.plist";
+const BASE_QUESTION = "The shelf's address (no trailing slash)";
+const OUTPUT_FILE = "Save to Tabor.plist";
 
 // ---- plist values -------------------------------------------------------------------------------------------------
 

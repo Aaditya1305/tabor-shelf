@@ -9,8 +9,8 @@ import { isIP } from "node:net";
 import { isBlockedIp } from "../enrich/fetch-meta.ts";
 import type { ShortLinkResolver } from "../store/index.ts";
 
-export const RESOLVE_HOSTS: ReadonlySet<string> = new Set(["t.co", "vm.tiktok.com", "vt.tiktok.com"]);
-export const RESOLVE_TIMEOUT_MS = 5_000;
+const RESOLVE_HOSTS: ReadonlySet<string> = new Set(["t.co", "vm.tiktok.com", "vt.tiktok.com"]);
+const RESOLVE_TIMEOUT_MS = 5_000;
 
 /** TikTok's share sheet also hands over tiktok.com/t/<code> short links (the normalizer marks them needsResolve). */
 function isTikTokShort(u: URL): boolean {
@@ -37,9 +37,9 @@ export class ResolveError extends Error {
   }
 }
 
-export type Lookup = (host: string) => Promise<string[]>;
+type Lookup = (host: string) => Promise<string[]>;
 /** One request to a checked address; answers the status and the Location header, never a body. */
-export type Transport = (url: URL, method: "HEAD" | "GET", address: string, signal: AbortSignal) => Promise<{ status: number; location?: string | undefined }>;
+type Transport = (url: URL, method: "HEAD" | "GET", address: string, signal: AbortSignal) => Promise<{ status: number; location?: string | undefined }>;
 
 const defaultLookup: Lookup = async (host) => (await dnsLookup(host, { all: true, verbatim: true })).map((a) => a.address);
 
@@ -64,7 +64,7 @@ const defaultTransport: Transport = (url, method, address, signal) => new Promis
   req.end();
 });
 
-export interface ResolverOptions {
+interface ResolverOptions {
   lookup?: Lookup;
   transport?: Transport;
   timeoutMs?: number;

@@ -10,7 +10,7 @@ export function knownHandles(value: string | undefined = process.env.TABOR_MENTI
   return new Set(raw.map((h) => h.trim().toLowerCase()).filter((h) => HANDLE.test(h)));
 }
 
-export interface Split {
+interface Split {
   known: string[];
   unknown: string[];
 }

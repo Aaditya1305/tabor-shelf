@@ -5,12 +5,12 @@ import { join } from "node:path";
 import { inspect } from "node:util";
 
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
-export const DEFAULT_MAX_TURNS = 30;
-export const DEFAULT_MAX_ITEMS = 500;
+const DEFAULT_MAX_TURNS = 30;
+const DEFAULT_MAX_ITEMS = 500;
 /** shelf_board_propose takes at most 2,000 item ids in all. */
-export const MAX_ITEMS_CEILING = 2000;
+const MAX_ITEMS_CEILING = 2000;
 export const LOOP_MS = 2 * 60 * 1000;
-export const DEFAULT_RECONSIDER_DAYS = 14;
+const DEFAULT_RECONSIDER_DAYS = 14;
 
 export class JanitorConfigError extends Error {}
 
@@ -51,7 +51,7 @@ export interface JanitorConfig {
 }
 
 /** TABOR_JANITOR_STATE, else ~/.local/share/tabor-shelf/janitor-state.json. */
-export function statePath(env: Record<string, string | undefined>): string {
+function statePath(env: Record<string, string | undefined>): string {
   const set = env.TABOR_JANITOR_STATE?.trim();
   if (set) return set;
   return join(env.HOME?.trim() || homedir(), ".local", "share", "tabor-shelf", "janitor-state.json");

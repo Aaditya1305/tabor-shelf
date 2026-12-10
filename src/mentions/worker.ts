@@ -9,7 +9,7 @@ import type { SendOutcome } from "./send.ts";
 export const BACKOFF_MS = [60_000, 5 * 60_000, 30 * 60_000, 2 * 60 * 60_000] as const;
 export const MAX_ATTEMPTS = 5;
 /** How long a claimed row waits before another drain may take it, should this one die mid-send. */
-export const LEASE_MS = 10 * 60_000;
+const LEASE_MS = 10 * 60_000;
 /** How long a row waits for a tag ticket to be set before it looks again. */
 export const WAIT_MS = 5 * 60_000;
 
@@ -20,7 +20,7 @@ export interface LogLine {
   errorCode?: string;
 }
 
-export interface DrainOptions {
+interface DrainOptions {
   send: (row: OutboxRow) => Promise<SendOutcome>;
   now?: () => number;
   log?: (line: LogLine) => void;
@@ -28,7 +28,7 @@ export interface DrainOptions {
   limit?: number;
 }
 
-export interface DrainResult {
+interface DrainResult {
   sent: number;
   retrying: number;
   failed: number;
@@ -74,7 +74,7 @@ export async function drain(db: DatabaseSync, opts: DrainOptions): Promise<Drain
   return result;
 }
 
-export interface WorkerHandle {
+interface WorkerHandle {
   stop(): void;
   /** Runs a drain now (as a tag call does right after queuing), unless one is running. */
   kick(): Promise<void>;

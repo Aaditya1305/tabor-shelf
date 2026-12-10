@@ -42,7 +42,7 @@ export interface WorkerOptions {
   effort?: Effort;
 }
 
-export interface ItemResult {
+interface ItemResult {
   id: string;
   outcome: "done" | "failed" | "error";
   error?: ReasonCode;
@@ -64,7 +64,7 @@ export interface Summary {
 export const DEFAULTS = { batch: 10, concurrency: 2, attempts: 3, backoffMs: [2_000, 8_000] } as const;
 const EMBED_TEXT_CAP = 4000;
 
-export const defaultLog = (line: LogLine) => process.stderr.write(`${JSON.stringify(line)}\n`);
+const defaultLog = (line: LogLine) => process.stderr.write(`${JSON.stringify(line)}\n`);
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** What the embedding sees: title, description, the savers' notes and an idea's text. */
@@ -80,7 +80,7 @@ function sourceOf(item: PendingItem, fetched: FetchedMeta | undefined): string {
 }
 
 /** Enriches one item to a final state: done, or failed with a reason code. Never throws for an item's own failure. */
-export async function enrichOne(item: PendingItem, deps: WorkerDeps, opts: WorkerOptions = {}): Promise<ItemResult> {
+async function enrichOne(item: PendingItem, deps: WorkerDeps, opts: WorkerOptions = {}): Promise<ItemResult> {
   const log = deps.log ?? defaultLog;
   const sleep = deps.sleep ?? defaultSleep;
   const attempts = Math.max(1, opts.attempts ?? DEFAULTS.attempts);
@@ -190,7 +190,7 @@ export async function runOnce(deps: WorkerDeps, opts: WorkerOptions = {}): Promi
   return summarize(results, Math.round(performance.now() - t0));
 }
 
-export function summarize(results: ItemResult[], ms: number): Summary {
+function summarize(results: ItemResult[], ms: number): Summary {
   return {
     items: results.length,
     done: results.filter((r) => r.outcome === "done").length,

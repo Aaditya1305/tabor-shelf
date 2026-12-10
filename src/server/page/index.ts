@@ -34,7 +34,7 @@ import { newToken, sameToken, Sessions, SESSION_MS, type Session } from "./sessi
 
 export const COOKIE = "tabor_session";
 const PRE_COOKIE = "tabor_pre";
-export const PAGE_SIZE = 50;
+const PAGE_SIZE = 50;
 export const REVIEW_MAX = 100;
 /** Sign-in tries a minute, for the whole server: one owner, so a guesser is slowed for everyone. */
 const SIGNIN_PER_MINUTE = 10;
@@ -47,7 +47,7 @@ import { existsSync } from 'node:fs';
 import { connectLine, home } from '../../setup/config.ts';
 import { join } from 'node:path';
 
-export interface PageDeps {
+interface PageDeps {
   setup?: { agentKeyFile: string; storage: string; publicUrl?: string | undefined } | undefined;
   fileOrigin?: string | undefined;
   shelf: Shelf;
@@ -107,7 +107,7 @@ const ASSETS: Record<string, { body: string; type: string }> = {
 const errBody = (code: string, message: string) => ({ error: { code, message } });
 
 /** localhost, 127.x and [::1] get a cookie without Secure (plain http in local mode); every other host gets Secure. */
-export function isLocalHost(hostname: string): boolean {
+function isLocalHost(hostname: string): boolean {
   return hostname === "localhost" || /^127\.\d+\.\d+\.\d+$/.test(hostname) || hostname === "[::1]" || hostname === "::1";
 }
 

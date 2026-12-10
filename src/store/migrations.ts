@@ -2,7 +2,7 @@
 // running migrate() again is a no-op. Never edit a shipped migration: add the next number.
 import type { DatabaseSync } from "node:sqlite";
 
-export interface Migration {
+interface Migration {
   version: number;
   name: string;
   sql: string;
@@ -349,6 +349,11 @@ export const MIGRATIONS: readonly Migration[] = [
       );
       CREATE INDEX file_uploads_day ON file_uploads(key_name, day);
     `,
+  },
+  {
+    version: 10,
+    name: "owner automatic video digest setting",
+    sql: `CREATE TABLE digest_settings (key TEXT PRIMARY KEY, value INTEGER NOT NULL CHECK(value IN (0,1)));`,
   },
 ];
 

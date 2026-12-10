@@ -5,7 +5,7 @@
 import { createHash, createHmac } from "node:crypto";
 
 export type S3Config = { endpoint: string; bucket: string; accessKeyId: string; secretAccessKey: string; region?: string };
-export type S3Object = { key: string; size: number; at: number };
+type S3Object = { key: string; size: number; at: number };
 
 const sha256 = (b: string | Uint8Array) => createHash("sha256").update(b).digest("hex");
 const hmac = (k: string | Buffer, s: string) => createHmac("sha256", k).update(s).digest();
@@ -77,10 +77,10 @@ export function s3(cfg: S3Config, doFetch: typeof fetch = fetch) {
   };
 }
 
-export type S3 = ReturnType<typeof s3>;
+type S3 = ReturnType<typeof s3>;
 
 /** Query-string SigV4, host only; Range is deliberately unsigned so browsers can seek. */
-export function presignedGet(cfg: S3Config, input: URL, now = new Date(), expires = 600): string {
+function presignedGet(cfg: S3Config, input: URL, now = new Date(), expires = 600): string {
   const u = new URL(input);
   const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
   const date = amzDate.slice(0, 8), region = cfg.region ?? "auto";

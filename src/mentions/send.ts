@@ -12,7 +12,7 @@ import { cap, NOTE_CAP, type OutboxRow, TITLE_CAP } from "./outbox.ts";
 
 export type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal }) => Promise<{ status: number; json(): Promise<unknown> }>;
 
-export interface SenderConfig {
+interface SenderConfig {
   /** The public service's base URL (TABOR_KIT_URL). */
   url?: string | undefined;
   /** The file holding the shelf's own owner-services key (TABOR_KIT_KEY_FILE). Read at each send. */
@@ -36,14 +36,14 @@ export type SendOutcome =
   | { kind: "wait"; errorCode: string }
   | { kind: "fail"; errorCode: string; ticket?: string };
 
-export const SOURCE = "tabor-shelf";
+const SOURCE = "tabor-shelf";
 /** A ticket key as owner-services writes it: a space prefix, a dash and a number. */
 const TICKET_KEY = /^[A-Z][A-Z0-9]{0,15}-[1-9][0-9]{0,8}$/;
 /** Refusals owner-services clears on its own in time: its write rate limit. */
 const TRANSIENT_REFUSALS = new Set(["rate_limited"]);
 const CODE = /^[a-z][a-zA-Z0-9_.-]{0,63}$/;
 
-export function envelopeId(row: Pick<OutboxRow, "id" | "envelopeSeq">): string {
+function envelopeId(row: Pick<OutboxRow, "id" | "envelopeSeq">): string {
   return `${SOURCE}-${row.id}-${row.envelopeSeq}`;
 }
 
@@ -51,7 +51,7 @@ export function envelopeId(row: Pick<OutboxRow, "id" | "envelopeSeq">): string {
  * Makes text safe to quote in a comment: one line, no @ that could fire a mention (U+FF20 instead), no backticks that
  * could open a code span. Used on the saved title and on the note.
  */
-export function defang(text: string): string {
+function defang(text: string): string {
   return text.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").replace(/\s+/g, " ").replace(/@/g, "\uff20").replace(/`/g, "'").replace(/"/g, "\u201d").trim();
 }
 

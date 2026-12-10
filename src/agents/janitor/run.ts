@@ -12,7 +12,7 @@ import { allowedTools, disallowedTools, SERVER_NAME, type Mode } from "./tools.t
 
 export type QueryFn = (params: { prompt: string; options?: Options }) => Query;
 
-export interface RunDeps {
+interface RunDeps {
   config: JanitorConfig;
   call: CallTool;
   query: QueryFn;
@@ -56,7 +56,7 @@ export function agentOptions(config: JanitorConfig, mode: Mode, dryRun: boolean,
   };
 }
 
-export interface AgentOutcome {
+interface AgentOutcome {
   plan: unknown;
   toolCalls: string[];
   denied: string[];
@@ -68,7 +68,7 @@ export interface AgentOutcome {
 }
 
 /** Drives one query to its result. Throws on any result other than success with a structured answer. */
-export async function runAgent(deps: RunDeps, mode: Mode, dryRun: boolean, prompt: string): Promise<AgentOutcome> {
+async function runAgent(deps: RunDeps, mode: Mode, dryRun: boolean, prompt: string): Promise<AgentOutcome> {
   const q = deps.query({ prompt, options: agentOptions(deps.config, mode, dryRun, deps.cwd, deps.debug) });
   const toolCalls: string[] = [];
   let offered: string[] = [];
@@ -138,7 +138,7 @@ export async function runPropose(deps: RunDeps, dryRun: boolean): Promise<number
 }
 
 /** What one `file` pass did, for the loop's one line per pass. */
-export interface PassStats {
+interface PassStats {
   /** Kept items in no current board, before the pass. */
   unfiled: number;
   /** Of those, items not already judged "none fits" (unexpired): the ones the model is asked about. */
@@ -151,7 +151,7 @@ export interface PassStats {
 }
 
 /** The id of the newest approved proposal (the current board set), or null when none is approved. */
-export async function currentProposalId(call: CallTool): Promise<string | null> {
+async function currentProposalId(call: CallTool): Promise<string | null> {
   const p = (await call("shelf_proposals", { state: ["approved"], limit: 1 })).proposals?.[0];
   return typeof p?.id === "string" ? p.id : null;
 }

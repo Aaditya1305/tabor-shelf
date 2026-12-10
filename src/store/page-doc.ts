@@ -4,7 +4,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormatsModule from "ajv-formats";
 import type { WorkerPage, PageSummary } from "../generated/types.ts";
 
-export type { WorkerPage, PageSummary };
+export type { WorkerPage };
 export const PROTOTYPE_BYTES = 2_000_000;
 export const PROTOTYPE_REQUEST_BYTES = 2_500_000;
 const addFormats = addFormatsModule as unknown as (ajv: Ajv2020) => Ajv2020;

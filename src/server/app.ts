@@ -35,18 +35,17 @@ import { RateLimit } from "./rate.ts";
 import { COOKIE, checkBasePath, createPage, type Page } from "./page/index.ts";
 import type { ShelfResolver } from "./resolve.ts";
 import { bearerToken } from "./auth.ts";
-export { bearerToken } from "./auth.ts";
 
-export const RATE_PER_MINUTE = 120;
-export const BATCH_MAX = 20;
-export const REFUSED_LOG_PER_MINUTE = 30;
+const RATE_PER_MINUTE = 120;
+const BATCH_MAX = 20;
+const REFUSED_LOG_PER_MINUTE = 30;
 const MCP_BODY_MAX = 1024 * 1024;
 const REST_BODY_MAX = 64 * 1024;
 /** A page's body is up to 100,000 characters: as JSON that is at most this many bytes (the MCP tool's own cap). */
 const PAGE_BODY_BYTES = 512 * 1024;
 const ULID = /^[0-7][0-9A-HJKMNP-TV-Z]{25}$/;
 
-export interface LogLine { [k: string]: unknown }
+interface LogLine { [k: string]: unknown }
 
 export interface ServerDeps {
   files?: FilesOptions | undefined;
@@ -75,7 +74,7 @@ export interface ServerDeps {
   log?: ((line: LogLine) => void) | undefined;
 }
 
-export function authKind(header: string | undefined, known: boolean): "none" | "bearer-ok" | "bearer-unknown" | "bearer-empty" | "other-scheme" {
+function authKind(header: string | undefined, known: boolean): "none" | "bearer-ok" | "bearer-unknown" | "bearer-empty" | "other-scheme" {
   if (!header) return "none";
   if (!/^Bearer(\s|$)/i.test(header)) return "other-scheme";
   if (!header.slice(6).trim()) return "bearer-empty";
@@ -104,7 +103,7 @@ const restPageValid = addFormats(new Ajv2020({ strict: false })).compile(contrac
 
 /** Whether a /v1/save request asks for the plain reply: `?reply=text`, or an Accept that names text/plain and not JSON.
  * The iOS Shortcut uses the query: its URL field is a text field known to survive import on iOS 27 (APP-34). */
-export function wantsPlain(c: Context): boolean {
+function wantsPlain(c: Context): boolean {
   if (c.req.query("reply") === "text") return true;
   const accept = (c.req.header("accept") ?? "").toLowerCase();
   return /\btext\/plain\b/.test(accept) && !/\bapplication\/json\b/.test(accept);
@@ -584,6 +583,18 @@ export function createApp(deps: ServerDeps): Hono & { page: Page } {
       c.header("Cache-Control", "no-store");
       return c.json({ items });
     } catch (err) { return digestError(c, err); }
+  });
+  app.get("/v1/digest/auto", restLimit, (c) => {
+    const actor = authorize(c);
+    if (actor instanceof Response) return actor;
+    try { return c.json(deps.shelf.digestAuto(actor)); }
+    catch (err) { return digestError(c, err); }
+  });
+  app.post("/v1/digest/auto", restLimit, async (c) => {
+    const actor = authorize(c);
+    if (actor instanceof Response) return actor;
+    try { return c.json(deps.shelf.setDigestAuto(actor, await jsonBody(c))); }
+    catch (err) { return digestError(c, err); }
   });
   app.post("/v1/digest/:id", digestLimit, async (c) => {
     const actor = digestActor(c);

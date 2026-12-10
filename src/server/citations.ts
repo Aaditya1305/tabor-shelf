@@ -23,12 +23,12 @@ export function migrateCitations(db: DatabaseSync): void {
   `);
 }
 
-export interface CiteInput {
+interface CiteInput {
   work: { ticket?: string; url?: string };
   itemIds: string[];
   note?: string;
 }
-export interface CiteResult {
+interface CiteResult {
   recorded: number;
   skipped: Array<{ id: string; reason: "not-found" | "already-cited" }>;
 }
