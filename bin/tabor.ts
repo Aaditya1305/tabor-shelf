@@ -13,14 +13,31 @@ import { attach } from "./attach.ts";
 import { parseArgs } from "node:util";
 import { Shelf, ShelfError } from "../src/store/store.ts";
 
-const USAGE = "usage: tabor keys mint --name N --handle H --scopes a,b | keys list | keys revoke --name N  [--db path]";
+const USAGE = `Usage: tabor <command>
+
+  doctor                                      Check the local installation.
+  keys init                                   Initialize local key files.
+  keys mint --name N --handle H --scopes a,b   Mint a key.
+  keys list                                   List key names and scopes.
+  keys revoke --name N                        Revoke a key by name.
+  attach <item> <file|url>                     Attach a file or URL to an item.
+  storage connect [options]                   Connect external storage.
+  storage move --to s3                        Copy existing local files to S3.
+  help, -h, --help                            Show this help.
+
+Set TABOR_DB or pass --db <path> for keys mint, list, and revoke.`;
 
 function main(argv: string[]): number {
-  const { values, positionals } = parseArgs({
-    args: argv,
-    allowPositionals: true,
-    options: { name: { type: "string" }, handle: { type: "string" }, scopes: { type: "string" }, db: { type: "string" } },
-  });
+  const options = { name: { type: "string" }, handle: { type: "string" }, scopes: { type: "string" }, db: { type: "string" } } as const;
+  let parsed;
+  try {
+    parsed = parseArgs({ args: argv, allowPositionals: true, options });
+  } catch (error) {
+    const message = error instanceof Error ? error.message.split("\n")[0] : "invalid arguments";
+    process.stderr.write(`tabor: ${message}\n${USAGE}\n`);
+    return 2;
+  }
+  const { values, positionals } = parsed;
   const [group, cmd] = positionals;
   const path = values.db ?? process.env.TABOR_DB;
   if (group !== "keys" || !cmd) {
@@ -62,14 +79,20 @@ function main(argv: string[]): number {
   }
 }
 
-if (import.meta.main) {
+async function dispatch(args: string[]): Promise<number> {
+  if (args[0] === '--help' || args[0] === '-h' || args[0] === 'help') {
+    process.stdout.write(`${USAGE}\n`);
+    return 0;
+  }
   const file = join(home(), '.env');
   if (existsSync(file)) process.loadEnvFile(file);
-  const args = process.argv.slice(2);
-  if (args[0] === 'doctor') process.exitCode = await doctor();
-  else if (args[0] === 'storage') process.exitCode = await storageAdmin(args.slice(1));
-  else if (args[0] === 'keys' && args[1] === 'init') {
-    try { initKeys(); } catch (e) { console.error(e instanceof Error ? e.message : 'key initialization failed'); process.exitCode = 1; }
-  } else process.exitCode = args[0] === "attach" ? await attach(args[1], args[2]) : main(args);
-
+  if (args[0] === 'doctor') return doctor();
+  if (args[0] === 'storage') return storageAdmin(args.slice(1));
+  if (args[0] === 'keys' && args[1] === 'init') {
+    try { initKeys(); return 0; }
+    catch (e) { console.error(e instanceof Error ? e.message : 'key initialization failed'); return 1; }
+  }
+  return args[0] === "attach" ? attach(args[1], args[2]) : main(args);
 }
+
+if (import.meta.main) process.exitCode = await dispatch(process.argv.slice(2));
