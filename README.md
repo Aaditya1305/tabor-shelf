@@ -85,7 +85,7 @@ GitHub Actions cold run does this on a fresh Ubuntu runner on push or by hand, w
 ## CLI
 
 `scripts/install-shelf-cli.sh` installs a `shelf` wrapper in `~/.local/bin` for this checkout.
-Set `TABOR_SHELF_URL` to your shelf's address, including any base path, and `TABOR_SHELF_KEY_FILE` to your key file.
+The CLI defaults to `http://127.0.0.1:8787`. Set `TABOR_SHELF_URL` if your shelf uses a different address, including any base path. Set `TABOR_SHELF_KEY_FILE` to your key file.
 The installer writes both to `$TABOR_HOME/env`; source it in each new terminal.
 
 Use `shelf search <words>`, `shelf recent`, `shelf get <id>`, `shelf save <url-or-text> --note "..."`,

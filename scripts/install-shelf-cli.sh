@@ -4,7 +4,7 @@
 # reads no key and prints what it wrote. Running it again rewrites the same file.
 #
 # The lead's key goes in ~/.config/tabor-shelf/keys/<name> (mode 600), with TABOR_SHELF_AS=<name>, or anywhere with
-# TABOR_SHELF_KEY_FILE=<path>. TABOR_SHELF_URL overrides the live shelf's address.
+# TABOR_SHELF_KEY_FILE=<path>. TABOR_SHELF_URL overrides the default address, http://127.0.0.1:8787.
 set -euo pipefail
 
 case "${1:-}" in

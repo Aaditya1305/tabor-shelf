@@ -3,7 +3,7 @@
 // Two fetches: one that records the request and answers a canned result, and one that routes to the real app.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { BANNER, DEFAULT_URL, run, type Io } from "../bin/shelf.ts";
+import { BANNER, DEFAULT_URL, HELP, run, type Io } from "../bin/shelf.ts";
 import { THIRD_PARTY_RULE } from "../src/tools/third-party.ts";
 import { harness } from "./server-harness.ts";
 
@@ -80,6 +80,13 @@ test("the base URL comes from TABOR_SHELF_URL; the key from ~/.config/tabor-shel
   assert.equal(await run(["vocab", "--json"], f.io), 0);
   assert.equal(f.sent[0]!.url, "https://shelf.example.test/shelf/mcp");
   assert.equal(f.sent[0]!.auth, `Bearer ${KEY}`);
+});
+
+test("the default request and help point to the local shelf", async () => {
+  const f = fakeIo({ answer: {} });
+  assert.equal(await run(["vocab", "--json"], f.io), 0);
+  assert.equal(f.sent[0]!.url, "http://127.0.0.1:8787/mcp");
+  assert.match(HELP, /TABOR_SHELF_URL \(default http:\/\/127\.0\.0\.1:8787\)/);
 });
 
 test("a missing key is a clear error naming the expected path, and nothing is sent", async () => {
