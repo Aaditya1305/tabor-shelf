@@ -53,6 +53,9 @@ test("each command builds the right tools/call", async () => {
     [["context"], "shelf_context", {}],
     [["get", ITEM], "shelf_get", { id: ITEM }],
     [["recent", "--limit", "3", "--not-saved-by", "owner"], "shelf_recent", { limit: 3, notSavedBy: "owner" }],
+    [["boards"], "shelf_boards", {}],
+    [["boards", "--include-archived"], "shelf_boards", { includeArchived: true }],
+    [["board-items", "Ideas and research", "--state", "kept,suggested", "--limit", "3"], "shelf_board_items", { board: "Ideas and research", state: ["kept", "suggested"], limit: 3 }],
     [["save", "https://example.com/a?x=1", "--note", "nice easing", "--for", "writer,researcher", "--tag", "kit-lead"], "shelf_save",
       { url: "https://example.com/a?x=1", note: "nice easing", for: ["writer", "researcher"], tags: ["kit-lead"] }],
     [["save", "cards", "should", "flip", "on", "a", "spring"], "shelf_save", { text: "cards should flip on a spring" }],
@@ -73,6 +76,24 @@ test("each command builds the right tools/call", async () => {
     assert.equal(s.body.params.name, tool, argv.join(" "));
     assert.deepEqual(s.body.params.arguments, args, argv.join(" "));
   }
+});
+
+test("board commands label saved text and preserve the raw response with --json", async () => {
+  const board = { id: ITEM2, name: "Research notes", intention: "Keep references together", itemCount: 1 };
+  const listing = fakeIo({ answer: { boards: [board] } });
+  assert.equal(await run(["boards"], listing.io), 0);
+  assert.ok(listing.out().startsWith(BANNER));
+  assert.match(listing.out(), /Research notes/);
+
+  const answer = { board, items: [item()], total: 1, thirdParty: tp() };
+  const contents = fakeIo({ answer });
+  assert.equal(await run(["board-items", ITEM2], contents.io), 0);
+  assert.ok(contents.out().startsWith(BANNER));
+  assert.match(contents.out(), /Springs in UI/);
+
+  const json = fakeIo({ answer });
+  assert.equal(await run(["board-items", ITEM2, "--json"], json.io), 0);
+  assert.deepEqual(JSON.parse(json.out()), answer);
 });
 
 test("the base URL comes from TABOR_SHELF_URL; the key from ~/.config/tabor-shelf/keys/$TABOR_SHELF_AS", async () => {

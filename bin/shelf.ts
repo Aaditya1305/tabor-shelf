@@ -15,6 +15,8 @@ export const HELP = `shelf: the Tabor shelf from a terminal, with your own key.
   shelf context [--topic T] [--q words] [--for H] [--limit N]   the owner's taste pack: load before drafting or designing
   shelf search <words...> [--mode hybrid|word|meaning] [--type T] [--topic T] [--saved-by H] [--since D] [--limit N]
   shelf recent [--limit N] [--not-saved-by H]
+  shelf boards [--include-archived]
+  shelf board-items <id-or-name> [--state kept,suggested,tossed] [--limit N]
   shelf get <id>
   shelf save <url-or-text> [--note "..."] [--for h1,h2] [--tag h1,h2]
   shelf tag <id> <h1,h2> [--note "..."]
@@ -136,6 +138,36 @@ const COMMANDS: Record<string, Command> = {
     options: { limit: S, "not-saved-by": S },
     args: (_p, v) => defined({ limit: int(v.limit, "limit"), notSavedBy: v["not-saved-by"] }),
     text: (r) => [count(r.items.length, r.total, "items"), ...(r.items.length ? ["", ...blank(r.items.map((i: any) => itemLines(i)))] : [])],
+  },
+  boards: {
+    tool: "shelf_boards",
+    options: { "include-archived": { type: "boolean" } },
+    args: (p, v) => {
+      if (p.length) throw new CliError("boards takes no positional arguments (shelf --help)");
+      return defined({ includeArchived: v["include-archived"] });
+    },
+    text: (r) => [
+      `${r.boards.length} boards`,
+      ...r.boards.map((board: { id: string; name: string; intention: string; itemCount: number; archivedAt?: string }) =>
+        `${board.id}  ${clean(board.name, 120)}  ${board.itemCount} items${board.archivedAt ? "  archived" : ""}\n  ${clean(board.intention, 200)}`),
+    ],
+  },
+  "board-items": {
+    tool: "shelf_board_items",
+    options: { state: S, limit: S },
+    args: (p, v) => {
+      const board = need(p.join(" ").trim(), "a board id or name");
+      const state = list(v.state);
+      if (v.state !== undefined && (!state?.length || state.some((s) => !["kept", "suggested", "tossed"].includes(s))))
+        throw new CliError("--state accepts kept, suggested or tossed");
+      const limit = int(v.limit, "limit");
+      if (limit !== undefined && (limit < 1 || limit > 50)) throw new CliError("--limit must be between 1 and 50");
+      return defined({ board, state, limit });
+    },
+    text: (r) => [
+      `${clean(r.board.name, 120)}  ${count(r.items.length, r.total, "items")}`,
+      ...(r.items.length ? ["", ...blank(r.items.map((item: any) => itemLines(item)))] : []),
+    ],
   },
   save: {
     tool: "shelf_save",
@@ -333,10 +365,11 @@ export async function run(argv: string[], io: Io): Promise<number> {
   }
 }
 
-/** A result that names third-party fields and actually carries an item. */
+/** Whether the text view includes board names, intentions, or saved items. */
 function hasThirdParty(body: any): boolean {
+  if (body?.boards?.length) return true;
   if (!body?.thirdParty) return false;
-  return !!(body.item || body.hits?.length || body.items?.length);
+  return !!(body.board || body.item || body.hits?.length || body.items?.length);
 }
 
 if (import.meta.main) {
